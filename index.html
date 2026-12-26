@@ -158,7 +158,7 @@
       transition: transform .18s ease, color .18s ease;
     }
 
-    .category[open] summary::after {
+    .category[open] > summary::after {
       content: "⌄";
       color: var(--accent);
       transform: rotate(180deg);
@@ -221,6 +221,49 @@
       color: var(--accent);
       font-size: 14px;
       font-weight: 700;
+    }
+
+    .nested-folder {
+      margin-top: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--rosewood);
+      border-radius: 12px;
+      background: #fffafa;
+    }
+
+    .nested-folder summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 11px 13px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--rosewood-deep);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nested-folder summary::-webkit-details-marker { display: none; }
+
+    .nested-folder summary::after {
+      content: "→";
+      margin-left: auto;
+      color: var(--accent);
+      font-size: 14px;
+      transition: transform .18s ease;
+    }
+
+    .nested-folder[open] > summary::after {
+      content: "⌄";
+      transform: rotate(180deg);
+    }
+
+    .nested-folder-content {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--coral-soft);
+      background: var(--white);
     }
 
     .coming-soon {
@@ -311,6 +354,49 @@
               <span>8. Food &amp; Drink</span>
               <span class="html-arrow" aria-hidden="true">↗</span>
             </a>
+
+            <details class="nested-folder">
+              <summary>
+                <span aria-hidden="true">📁</span>
+                PDF Vocabulary Speaking Practice
+              </summary>
+              <div class="nested-folder-content">
+                <div class="html-list">
+                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%201%20Languages.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>1. Languages</span>
+                    <span class="html-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%202%20Work.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>2. Work</span>
+                    <span class="html-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%203%20Arts%20%26%20Leisure.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>3. Arts &amp; Leisure</span>
+                    <span class="html-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%204%20Relationships.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>4. Relationships</span>
+                    <span class="html-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%205%20Education%20%26%20Learning.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>5. Education</span>
+                    <span class="html-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%206%20Money%20%26%20Consumerism.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>6. Money &amp; Consumerism</span>
+                    <span class="html-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%207%20Behaviour%20%26%20Appearance.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>7. Behaviour &amp; Appearance</span>
+                    <span class="html-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%208%20Food%20%26%20Drink.pdf" target="_blank" rel="noopener noreferrer">
+                    <span>8. Food &amp; Drink</span>
+                    <span class="html-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </details>
           </nav>
         </div>
       </details>
@@ -318,4 +404,3 @@
   </main>
 </body>
 </html>
-```[cite: 1, 2]
