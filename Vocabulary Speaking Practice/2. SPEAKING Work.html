@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work - Advanced Vocabulary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+
+        .nav-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .9rem 1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .94rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 960px) { .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            padding: 0.08em 0.32em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        /* Section 2: selectable vocabulary chips */
+        .vocab-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            background: #fff5f5;
+            color: #783f45;
+            border: 1.5px solid #ffc9c9;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .16s ease;
+            user-select: none;
+        }
+        .vocab-chip:hover { border-color: #c6535c; transform: translateY(-1px); }
+        .vocab-chip.is-selected {
+            background: #9e384e;
+            color: #fff;
+            border-color: #7a2e43;
+        }
+
+        /* Section 3: lateral grid-paper arrow tags for collocations */
+        .collocation-arrow-box {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 76px;
+            padding: 0.7rem 2.15rem 0.7rem 0.95rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 120' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpattern id='g' width='12' height='12' patternUnits='userSpaceOnUse'%3E%3Cpath d='M12 0H0V12' fill='none' stroke='%23ebbcbd' stroke-width='1' stroke-opacity='0.65'/%3E%3C/pattern%3E%3CclipPath id='arrowClip'%3E%3Cpolygon points='2,2 288,2 318,60 288,118 2,118'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23arrowClip)'%3E%3Crect width='320' height='120' fill='%23fffdfd'/%3E%3Crect width='320' height='120' fill='url(%23g)'/%3E%3C/g%3E%3Cpolygon points='2,2 288,2 318,60 288,118 2,118' fill='none' stroke='%231f1b1c' stroke-width='1.35' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+        @media (max-width: 560px) {
+            .collocation-arrow-box {
+                background-image: none;
+                background-color: #fffdfd;
+                border: 1px solid #1f1b1c;
+                border-radius: 8px;
+                padding-right: 0.95rem;
+            }
+        }
+        .gap-input {
+            display: inline-block;
+            width: 7.5rem;
+            padding: 0.1rem 0.4rem;
+            margin: 0 0.15rem;
+            border: 1.5px solid #e5b7bc;
+            border-radius: 0.45rem;
+            background: #fffdfd;
+            color: #7a2e43;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+        .gap-input:focus {
+            outline: none;
+            border-color: #b0385b;
+            box-shadow: 0 0 0 2px rgba(176, 56, 91, 0.15);
+        }
+        .gap-input.is-revealed {
+            background: #ffe3e3;
+            border-color: #c6535c;
+        }
+    </style>
+</head>
+<body class="bg-[#fdf8f7] text-stone-800 font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack · Advanced Vocabulary</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Work</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Domínguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <nav class="nav-tabs" role="tablist" aria-label="Work speaking activities">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Talk about</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>Working Life</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-03" aria-selected="false" onclick="showSection('section-03')">
+                <span class="tab-badge">03</span><span>Collocations &amp; Dilemmas</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-04" aria-selected="false" onclick="showSection('section-04')">
+                <span class="tab-badge">04</span><span>Debatable Questions</span>
+            </button>
+        </nav>
+
+        <!-- 01 Talk about -->
+        <section id="section-01" class="page-view">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-coral-200">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">Talk About...</h2>
+                    <p class="mt-1 text-stone-600 max-w-none">
+                        Choose one prompt below, share your experience, and answer the follow-up questions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-7">
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                    <p class="text-stone-800 text-lg font-medium leading-relaxed">A <strong class="target-vocab">challenging</strong> situation.</p>
+                    <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">1</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                    <p class="text-stone-800 text-lg font-medium leading-relaxed">A task you find <strong class="target-vocab">monotonous</strong> and <strong class="target-vocab">tedious</strong>.</p>
+                    <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">2</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                    <p class="text-stone-800 text-lg font-medium leading-relaxed">A time you worked hard and the result was really <strong class="target-vocab">rewarding</strong>.</p>
+                    <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">3</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                    <p class="text-stone-800 text-lg font-medium leading-relaxed">The most <strong class="target-vocab">demanding</strong> activity you've ever had to do.</p>
+                    <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">4</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                    <p class="text-stone-800 text-lg font-medium leading-relaxed">A time you gave up because it felt like a <strong class="target-vocab">dead-end situation</strong>.</p>
+                    <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">5</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                    <p class="text-stone-800 text-lg font-medium leading-relaxed">A difficult, but <strong class="target-vocab">motivating</strong> task you chose to do.</p>
+                    <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">6</span></div>
+                </article>
+            </div>
+
+            <div class="rounded-2xl bg-[#fff5f5] border border-coral-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <span class="text-xs font-black uppercase tracking-widest text-rosewood-700">Follow-up prompts</span>
+                <div class="flex flex-wrap gap-3 text-stone-800 font-semibold">
+                    <span class="bg-white px-4 py-2 rounded-xl border border-coral-100 shadow-xs">Why did you feel like that?</span>
+                    <span class="bg-white px-4 py-2 rounded-xl border border-coral-100 shadow-xs">What happened in the end?</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Working Life -->
+        <section id="section-02" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">Working Life</h2>
+                <p class="mt-2 text-stone-700 leading-relaxed max-w-3xl">
+                    Now, it's your turn. Describe a job position you have had, currently have, or would like to have, and explain why it suited (or would suit) you / didn't suit you. Try to include <strong>at least one advantage and one drawback</strong>, and use <strong>at least five expressions</strong> from below.
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-coral-200 bg-white p-6 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 class="font-display text-xl font-bold uppercase text-stone-900">Target Vocabulary Checklist</h3>
+                    <span id="selected-count" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-coral-100 text-rosewood-700">0 / 5+ selected</span>
+                </div>
+                <div id="vocab-chips" class="flex flex-wrap gap-2.5">
+                    <button type="button" class="vocab-chip">career</button>
+                    <button type="button" class="vocab-chip">salary / wages / perks</button>
+                    <button type="button" class="vocab-chip">in charge of</button>
+                    <button type="button" class="vocab-chip">deal with</button>
+                    <button type="button" class="vocab-chip">responsible for</button>
+                    <button type="button" class="vocab-chip">off work</button>
+                    <button type="button" class="vocab-chip">part of a team</button>
+                    <button type="button" class="vocab-chip">opportunity to travel</button>
+                    <button type="button" class="vocab-chip">good prospects</button>
+                    <button type="button" class="vocab-chip">get promoted</button>
+                    <button type="button" class="vocab-chip">get a raise</button>
+                    <button type="button" class="vocab-chip">freelance</button>
+                    <button type="button" class="vocab-chip">hours</button>
+                    <button type="button" class="vocab-chip">temporary / permanent job</button>
+                    <button type="button" class="vocab-chip">short-term contract</button>
+                    <button type="button" class="vocab-chip">job security</button>
+                    <button type="button" class="vocab-chip">sacked / fired / made redundant</button>
+                    <button type="button" class="vocab-chip">run a business</button>
+                    <button type="button" class="vocab-chip">work part-time / full-time / shifts</button>
+                    <button type="button" class="vocab-chip">out of work</button>
+                    <button type="button" class="vocab-chip">voluntary work</button>
+                    <button type="button" class="vocab-chip">unpaid work</button>
+                    <button type="button" class="vocab-chip">work experience</button>
+                    <button type="button" class="vocab-chip">skills</button>
+                    <button type="button" class="vocab-chip">qualifications</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 Collocations & Job Hunt Dilemmas -->
+        <section id="section-03" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">Collocations: Job Searching &amp; Dilemmas</h2>
+                <p class="mt-1 text-stone-600">
+                    Discuss in pairs, complete the gap-fill activity, and solve the group dilemmas using the target collocations.
+                </p>
+            </div>
+
+            <!-- Part A: Pair warm-up + Gap-fill + Advice article -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="rounded-2xl border border-coral-200 bg-[#fff5f5] p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="tab-badge">1</span>
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Pair Discussion</span>
+                        </div>
+                        <ol class="list-decimal pl-5 space-y-2 text-stone-800 font-medium">
+                            <li>What would be your ideal job? Why?</li>
+                            <li>How many different ways of finding a job can you think of?</li>
+                        </ol>
+                        <p class="mt-3 text-sm text-stone-600">Compare your list with the class—who came up with the most ways?</p>
+                    </div>
+                    <div class="rounded-2xl border border-coral-200 bg-[#fff5f5] p-5">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="tab-badge">2</span>
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Gap-Fill &amp; Discussion</span>
+                        </div>
+                        <ol class="list-decimal pl-5 space-y-2.5 text-sm sm:text-base text-stone-800">
+                            <li>What are the challenges involved in <input type="text" class="gap-input" data-answer="identifying" aria-label="Gap 1"> your strong points for a CV or job application?</li>
+                            <li>What kind of information might <input type="text" class="gap-input" data-answer="warrant" aria-label="Gap 2"> a second look in a job application?</li>
+                            <li>What kind of job would <input type="text" class="gap-input" data-answer="play" aria-label="Gap 3"> to your particular strengths?</li>
+                            <li>What sort of things can leave a problematic digital <input type="text" class="gap-input" data-answer="footprint" aria-label="Gap 4">?</li>
+                            <li>What could <input type="text" class="gap-input" data-answer="jeopardise" aria-label="Gap 5"> a person's chance of success in a job application?</li>
+                            <li>Who would you use from your own network to help <input type="text" class="gap-input" data-answer="spread" aria-label="Gap 6"> the word about looking for a job?</li>
+                        </ol>
+                        <button type="button" id="toggle-key-btn" onclick="toggleAnswerKey()" class="mt-4 px-4 py-2 rounded-xl bg-rosewood-600 hover:bg-rosewood-700 text-white text-sm font-bold transition cursor-pointer">
+                            Show Answer Key
+                        </button>
+                    </div>
+                </div>
+
+                <article class="lg:col-span-7 rounded-2xl border border-coral-200 bg-white p-6 shadow-xs space-y-3 text-stone-700 leading-relaxed">
+                    <div class="flex items-center justify-between border-b border-coral-100 pb-3">
+                        <h3 class="font-display text-2xl font-bold text-stone-900">Help! I need a job. Suggestions, please!</h3>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rosewood-700 bg-coral-100 px-3 py-1 rounded-full">Reading</span>
+                    </div>
+                    <p>Finding a job can be confusing these days, and difficult. Research in the USA has shown that it can take between 100 and 200 job applications to get a job offer. There are many different ways of going about job searching and of course it depends on the job you're looking for. But perhaps the most important thing to remember is to be proactive—don't just sit back waiting for a job to drop in your lap, or just apply for one position and then wait and wait for a response that may never come. Use all the means available to you out there and above all, think creatively.</p>
+                    <p><strong>Work on your CV:</strong> Keep your CV up to date, with information that will warrant a second look. Tailor it to suit the job you're looking for.</p>
+                    <p><strong>Do a job search on dedicated job sites:</strong> A useful starting point to see what roles are out there.</p>
+                    <p><strong>Find a professional recruiter:</strong> Experts with networks who can help identify your strong selling points and play to your strengths.</p>
+                    <p><strong>Track down the right people:</strong> Do detective work, use networking platforms, and contact companies directly.</p>
+                    <p><strong>Use your immediate network:</strong> Spread the word amongst colleagues, friends, and family.</p>
+                    <p><strong>Be wary of your online history:</strong> Leaving a problematic digital footprint could jeopardise your chances. Set up alerts and track follow-ups.</p>
+                </article>
+            </div>
+
+            <!-- Part B: Job Hunt Dilemmas -->
+            <div class="border-t border-coral-200 pt-7">
+                <h3 class="font-display text-2xl font-bold uppercase text-stone-900 mb-2">Job Hunt Dilemmas</h3>
+                <p class="text-stone-600 mb-5">
+                    In groups, choose a situation and give advice using at least <strong>four</strong> collocations from the boxes.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+                    <div class="collocation-arrow-box"><span class="text-sm font-bold text-stone-900">identify (someone's) strong selling points</span></div>
+                    <div class="collocation-arrow-box"><span class="text-sm font-bold text-stone-900">play to (someone's) particular strengths</span></div>
+                    <div class="collocation-arrow-box"><span class="text-sm font-bold text-stone-900">warrant a second look</span></div>
+                    <div class="collocation-arrow-box"><span class="text-sm font-bold text-stone-900">jeopardise (someone's) chances</span></div>
+                    <div class="collocation-arrow-box"><span class="text-sm font-bold text-stone-900">spread the word</span></div>
+                    <div class="collocation-arrow-box"><span class="text-sm font-bold text-stone-900">leave a problematic digital footprint</span></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="rounded-2xl border border-coral-200 bg-[#fff5f5] p-5">
+                        <h4 class="font-display text-lg font-bold uppercase text-rosewood-700 mb-2">Situation 1</h4>
+                        <p class="text-stone-800">I'm a new graduate on the hunt for a job, but I lack the confidence to apply for any of the jobs I've seen. I'm worried I don't have enough experience.</p>
+                    </div>
+                    <div class="rounded-2xl border border-coral-200 bg-[#fff5f5] p-5">
+                        <h4 class="font-display text-lg font-bold uppercase text-rosewood-700 mb-2">Situation 2</h4>
+                        <p class="text-stone-800">My former classmate posted some photos of wild stuff we did when we were younger online and I think it's put people off hiring me.</p>
+                    </div>
+                    <div class="rounded-2xl border border-coral-200 bg-[#fff5f5] p-5">
+                        <h4 class="font-display text-lg font-bold uppercase text-rosewood-700 mb-2">Situation 3</h4>
+                        <p class="text-stone-800">I'm an employer looking to hire someone new at my company. I've advertised the position, but had only two applicants, and neither of them have much experience.</p>
+                    </div>
+                    <div class="rounded-2xl border border-coral-300 bg-white p-5">
+                        <h4 class="font-display text-lg font-bold uppercase text-rosewood-700 mb-2">Situation 4 (Create &amp; Swap)</h4>
+                        <textarea rows="3" placeholder="Write your own job-hunting dilemma here..." class="w-full rounded-xl border border-coral-200 p-3 text-sm text-stone-800 focus:outline-none focus:border-rosewood-600"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 Debatable Questions -->
+        <section id="section-04" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">Debatable Questions</h2>
+                <p class="mt-1 text-stone-600">
+                    Ask each other the following questions and try to recycle the target work vocabulary.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide">Set A</h3>
+                        <span class="text-xs font-semibold uppercase tracking-widest bg-white/60 px-3 py-1 rounded-full">10 Questions</span>
+                    </div>
+                    <ol class="divide-y divide-coral-100 list-decimal pl-10 pr-5 py-3 space-y-1 text-stone-800">
+                        <li class="py-2.5">Do you think a <strong class="target-vocab">challenging job</strong> is essential for personal growth, or can people develop just as much in less demanding roles?</li>
+                        <li class="py-2.5">How far do you think a person's <strong class="target-vocab">profession</strong> shapes their identity outside the workplace?</li>
+                        <li class="py-2.5">What would you find more motivating: <strong class="target-vocab">job security</strong> or the chance to move up the <strong class="target-vocab">career ladder</strong>?</li>
+                        <li class="py-2.5">Would you rather <strong class="target-vocab">run a business</strong> or work for an employer?</li>
+                        <li class="py-2.5">Is <strong class="target-vocab">unpaid work</strong> ever justified as a way of gaining experience, or does it unfairly exploit workers?</li>
+                        <li class="py-2.5">Would you sacrifice a <strong class="target-vocab">steady job</strong> for more interesting or meaningful work? Why or why not?</li>
+                        <li class="py-2.5">Would you rather have <strong class="target-vocab">maternity/paternity leave</strong> or extra pay instead?</li>
+                        <li class="py-2.5">What are the advantages and disadvantages of working <strong class="target-vocab">shifts</strong>?</li>
+                        <li class="py-2.5">Would you rather work <strong class="target-vocab">part-time</strong> in a job you enjoy or <strong class="target-vocab">full-time</strong> in a job you don't?</li>
+                        <li class="py-2.5">Would you rather <strong class="target-vocab">get a raise</strong> or more free time?</li>
+                    </ol>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-rosewood-600 text-white px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide">Set B</h3>
+                        <span class="text-xs font-semibold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full">10 Questions</span>
+                    </div>
+                    <ol class="divide-y divide-coral-100 list-decimal pl-10 pr-5 py-3 space-y-1 text-stone-800">
+                        <li class="py-2.5">What makes a job truly <strong class="target-vocab">rewarding</strong> in the long term: financial security, personal fulfilment, or social impact? Why?</li>
+                        <li class="py-2.5">What would you prefer: working <strong class="target-vocab">long hours</strong> four days a week or short hours five days?</li>
+                        <li class="py-2.5">Do you think <strong class="target-vocab">skills</strong> matter more than formal <strong class="target-vocab">qualifications</strong>?</li>
+                        <li class="py-2.5">Would you rather do <strong class="target-vocab">voluntary work</strong> for experience or paid work you dislike?</li>
+                        <li class="py-2.5">What's more important: good <strong class="target-vocab">job prospects</strong> or a high <strong class="target-vocab">salary</strong>?</li>
+                        <li class="py-2.5">Would you rather work <strong class="target-vocab">freelance</strong> for different clients or be <strong class="target-vocab">self-employed</strong> with your own company?</li>
+                        <li class="py-2.5">If you took <strong class="target-vocab">unpaid leave</strong> for a while, what would you do with your time?</li>
+                        <li class="py-2.5">Would you rather learn on the job or receive formal training first?</li>
+                        <li class="py-2.5">What do you think is better: a <strong class="target-vocab">temporary job</strong> or a boring <strong class="target-vocab">permanent</strong> one?</li>
+                        <li class="py-2.5">Would you rather work as <strong class="target-vocab">part of a team</strong> or be <strong class="target-vocab">in charge of</strong> decisions?</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(section => {
+                section.classList.toggle('hidden', section.id !== sectionId);
+            });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function updateVocabCounter() {
+            const count = document.querySelectorAll('#vocab-chips .vocab-chip.is-selected').length;
+            const label = document.getElementById('selected-count');
+            if (label) label.textContent = `${count} / 5+ selected`;
+        }
+
+        function toggleAnswerKey() {
+            const btn = document.getElementById('toggle-key-btn');
+            const inputs = document.querySelectorAll('.gap-input');
+            const showing = btn.dataset.showing === 'true';
+
+            inputs.forEach(input => {
+                if (!showing) {
+                    if (!input.dataset.userValue) input.dataset.userValue = input.value;
+                    input.value = input.dataset.answer;
+                    input.classList.add('is-revealed');
+                } else {
+                    input.value = input.dataset.userValue || '';
+                    input.classList.remove('is-revealed');
+                }
+            });
+
+            btn.dataset.showing = showing ? 'false' : 'true';
+            btn.textContent = showing ? 'Show Answer Key' : 'Hide Answer Key';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('section-01');
+            document.querySelectorAll('#vocab-chips .vocab-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    chip.classList.toggle('is-selected');
+                    updateVocabCounter();
+                });
+            });
+            document.querySelectorAll('.gap-input').forEach(input => {
+                input.addEventListener('input', () => {
+                    input.dataset.userValue = input.value;
+                    input.classList.remove('is-revealed');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
