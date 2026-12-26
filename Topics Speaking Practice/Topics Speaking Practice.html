@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPEAKING - C1 Topics</title>
+  <style>
+:root {
+  --bg-page: #faf7fb;
+  --bg-card: #ffffff;
+  --bg-header: #8e4b91;
+  --bg-header-accent: #743978;
+  --text-main: #2e2030;
+  --text-muted: #6d5c70;
+  --primary: #934f96;
+  --primary-hover: #7c3f80;
+  --primary-soft: #faf3fb;
+  --primary-border: #e3cbe6;
+  --accent: #b464a6;
+  --accent-hover: #9a4e8d;
+  --accent-soft: #fcf4fa;
+  --accent-border: #eccfe7;
+  --border: #e6dbe8;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 14px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.main-container {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.header-banner {
+  background: linear-gradient(125deg, #8b4d8f 0%, #a55da4 60%, #c47cb9 100%);
+  color: #ffffff;
+  padding: 24px 28px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(139, 77, 143, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.header-title-area {
+  flex: 1 1 320px;
+}
+
+.header-title-area h1 {
+  margin: 0 0 4px;
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.header-title-area .subtitle {
+  margin: 0;
+  color: #f7ecf8;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.header-actions-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn-pdf-download {
+  background: linear-gradient(135deg, #5e2a61 0%, #441b47 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(52, 18, 54, 0.32);
+  transition: all 0.2s ease;
+}
+
+.btn-pdf-download:hover {
+  background: linear-gradient(135deg, #4f2152 0%, #361338 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(52, 18, 54, 0.4);
+}
+
+.btn-pdf-download svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.print-only-meta {
+  display: none;
+}
+
+.tabs-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  border: 1px solid #d7b2da;
+  background: linear-gradient(135deg, #f3e3f5 0%, #ead1ed 100%);
+  color: #5b285e;
+  padding: 18px 20px;
+  border-radius: 12px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 2px 6px rgba(147, 79, 150, 0.12);
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #e8cce9 0%, #dcbae0 100%);
+  color: #461a49;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(147, 79, 150, 0.18);
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #8e4b91 0%, #a95ca6 100%);
+  color: #ffffff;
+  border-color: #7c3f80;
+  box-shadow: 0 4px 10px rgba(142, 75, 145, 0.28);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.topic-pane {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(46, 32, 48, 0.05);
+}
+
+.topic-pane h2 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.topic-pane .instructions {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.content-container {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 4px rgba(46, 32, 48, 0.05);
+}
+
+.section-subhead {
+  margin: 18px 0 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+  border-bottom: 1.5px solid var(--primary-border);
+  padding-bottom: 4px;
+}
+
+.section-subhead:first-child {
+  margin-top: 0;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.cards-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.prompt-card {
+  background: #fcf9fd;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.prompt-card h4 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.prompt-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.prompt-card li {
+  margin-bottom: 6px;
+  font-size: 0.93rem;
+}
+
+.prompt-card li:last-child {
+  margin-bottom: 0;
+}
+
+.dialogue-box {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.dialogue-box h4 {
+  margin: 0 0 6px;
+  color: var(--accent-hover);
+  font-size: 0.98rem;
+}
+
+.dialogue-box p {
+  margin: 0 0 8px;
+  font-size: 0.93rem;
+}
+
+.dialogue-box ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.dialogue-box li {
+  margin-bottom: 4px;
+  font-size: 0.93rem;
+}
+
+.vocab-box {
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+.vocab-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: var(--primary);
+}
+
+.vocab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   PRINT / PDF EXPORT STYLESHEET
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 13mm 13mm 15mm 13mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 9.5pt !important;
+    color: #2e2030 !important;
+  }
+
+  .main-container {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .header-banner {
+    border-radius: 12px !important;
+    padding: 18px 22px !important;
+    margin-bottom: 12px !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+  }
+
+  .btn-pdf-download,
+  .tabs-nav {
+    display: none !important;
+  }
+
+  .print-only-meta {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    background: #faf3fb !important;
+    border: 1px solid #e3cbe6 !important;
+    border-radius: 8px;
+    padding: 7px 12px;
+    margin-bottom: 12px;
+    font-size: 8.3pt;
+    color: #7c3f80 !important;
+    font-weight: 600;
+  }
+
+  .tab-panel,
+  .tab-panel:not(.active) {
+    display: block !important;
+    visibility: visible !important;
+    margin: 0 0 14px !important;
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  #panel-t1 {
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+
+  .topic-pane,
+  .prompt-card,
+  .dialogue-box,
+  .vocab-box {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+  </style>
+</head>
+<body>
+  <main class="main-container">
+    <div class="header-banner">
+      <div class="header-title-area">
+        <h1>SPEAKING</h1>
+        <p class="subtitle">Blanca Climent Domínguez</p>
+      </div>
+      <div class="header-actions-area">
+        <button type="button" class="btn-pdf-download" onclick="exportSpeakingPDF()" title="Download complete speaking dossier as a styled PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="print-only-meta">
+      <span>C1 Speaking Topics Dossier &bull; Monologues &amp; Dialogues</span>
+      <span id="pdf-export-date"></span>
+    </div>
+
+    <nav class="tabs-nav" role="tablist" aria-label="Speaking Topics">
+      <button type="button" class="tab-btn" data-tab="panel-t1" role="tab" aria-selected="false">01. Languages &amp; Books</button>
+      <button type="button" class="tab-btn" data-tab="panel-t2" role="tab" aria-selected="false">02. Work</button>
+      <button type="button" class="tab-btn" data-tab="panel-t3" role="tab" aria-selected="false">03. Arts &amp; Leisure</button>
+      <button type="button" class="tab-btn" data-tab="panel-t4" role="tab" aria-selected="false">04. Relationships &amp; People</button>
+      <button type="button" class="tab-btn" data-tab="panel-t5" role="tab" aria-selected="false">05. Education &amp; Learning</button>
+      <button type="button" class="tab-btn" data-tab="panel-t6" role="tab" aria-selected="false">06. Money &amp; Consumerism</button>
+      <button type="button" class="tab-btn" data-tab="panel-t7" role="tab" aria-selected="false">07. Behaviour &amp; Appearance</button>
+      <button type="button" class="tab-btn" data-tab="panel-t8" role="tab" aria-selected="false">08. Food &amp; Drink</button>
+    </nav>
+
+    <!-- TOPIC 1 -->
+    <section id="panel-t1" class="tab-panel" role="tabpanel">
+      <div class="topic-pane">
+        <h2>01. Languages &amp; Books</h2>
+        <p class="instructions">Prepare your monologue individually or practise the dialogue task with a partner.</p>
+      </div>
+      <div class="content-container">
+        <h3 class="section-subhead">Languages: Monologue</h3>
+        <div class="cards-grid-2">
+          <div class="prompt-card">
+            <h4>Student A</h4>
+            <ul>
+              <li>The importance of learning languages. Language barriers.</li>
+              <li>The best way to learn a language. Fluency vs accuracy.</li>
+              <li>Learning English in Spain: past, present and future.</li>
+              <li>Language learning and the Internet.</li>
+              <li>Which languages... are you immersed in? / do you have exposure to? / have you ever taken up or picked up? / do you master? / can you get by in?</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B</h4>
+            <ul>
+              <li>The dominance of English. Languages of the future. Most useful languages to learn. Why?</li>
+              <li>Efficiency of learning a language through immersion.</li>
+              <li>Multilingualism. Bilingual schools: utopia or reality?</li>
+              <li>Learning a language as a child vs as an adult.</li>
+              <li>Films in original version vs dubbed films.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Books: Monologue</h3>
+        <div class="cards-grid-2">
+          <div class="prompt-card">
+            <h4>Student A</h4>
+            <ul>
+              <li>A book you were so engrossed in that you couldn't put it down. What made it such a page-turner?</li>
+              <li>Preferred format: paperback, hardback, e-book / digital book? Advantages and disadvantages of reading on paper vs reading on a tablet/e-reader or reading online.</li>
+              <li>A book that came highly recommended to you. Did it live up to the expectations? What contributes to a book getting a good/bad review in your opinion?</li>
+              <li>Films based on books. Discuss a book adapted into a film. Did it effectively tell the story of the original text, or did it fall short? Why?</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B</h4>
+            <ul>
+              <li>Do you consider yourself a big reader? Do you often read something from cover to cover, or are you more inclined to flick through certain types of publications?</li>
+              <li>What makes a book a classic? Do you find classics heavy-going, or can they still be engaging for a contemporary audience?</li>
+              <li>Bedtime reading: books you find most suitable for winding down before sleep.</li>
+              <li>Role the public library plays in your reading habits. Do you often take out books?</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Languages: Dialogue</h3>
+        <div class="dialogue-box">
+          <h4>How to Improve My English</h4>
+          <p>You and your best friend need to improve your English together outside the class. Discuss the different options below and try to reach an agreement:</p>
+          <ul>
+            <li>Online resources</li>
+            <li>Look for a job abroad in the summer</li>
+            <li>Conversation exchange with native speakers living in your area</li>
+            <li>Conversation lessons with a native teacher</li>
+            <li>Watch OV movies</li>
+            <li>Other ideas</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 2 -->
+    <section id="panel-t2" class="tab-panel" role="tabpanel">
+      <div class="topic-pane">
+        <h2>02. Work</h2>
+        <p class="instructions">Prepare your monologue individually or practise the dialogue task with a partner. Use the vocabulary bank to enrich your speaking.</p>
+      </div>
+      <div class="content-container">
+        <h3 class="section-subhead">Work: Monologue</h3>
+        <div class="cards-grid-2">
+          <div class="prompt-card">
+            <h4>Student A</h4>
+            <ul>
+              <li>Unemployment. Effects on society.</li>
+              <li>Self-employment.</li>
+              <li>Job skills that should be taught at school.</li>
+              <li>Stress at work.</li>
+              <li>Women at work: ratios / positive discrimination / equal opportunities.</li>
+              <li>Retirement age / pensions / the future.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B</h4>
+            <ul>
+              <li>High salary or job fulfilment. What is more important?</li>
+              <li>Are some jobs grossly overpaid? (doctors, politicians, etc.)</li>
+              <li>The job market: compare past and present. The role of technology.</li>
+              <li>Working abroad. Brain drain.</li>
+              <li>Types of work: Flexi-time, teleworking, job juggling, civil servants, etc.</li>
+              <li>Working for a large/small organisation (promotion prospects, job security, relationships with colleagues, etc.)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="vocab-box">
+          <h4>Useful Vocabulary</h4>
+          <div class="vocab-chips">
+            <span class="chip">Wages / salary / perks / bonus</span>
+            <span class="chip">Qualifications / skills / training</span>
+            <span class="chip">Vocation</span>
+            <span class="chip">Work experience</span>
+            <span class="chip">Out of work / off work</span>
+            <span class="chip">Set up / run a business</span>
+            <span class="chip">To be on maternity leave / sick leave</span>
+            <span class="chip">To have good prospects</span>
+            <span class="chip">Get promoted to</span>
+            <span class="chip">Get a rise</span>
+            <span class="chip">Temporary / permanent job</span>
+            <span class="chip">Work part-time / full-time</span>
+            <span class="chip">To be sacked / fired from</span>
+            <span class="chip">To be made redundant</span>
+            <span class="chip">To be on the dole</span>
+            <span class="chip">Voluntary work</span>
+            <span class="chip">To work shifts</span>
+            <span class="chip">Work the day / the night shift</span>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Work: Dialogue</h3>
+        <div class="dialogue-box">
+          <h4>Retirement</h4>
+          <p>Many employees count down the days until they are eligible for retirement benefits. But the age could change again as lawmakers look to improve the programme's financial outlook. However, raising the full retirement age also comes with a host of other concerns. Use the prompts below to discuss it with the other candidate:</p>
+          <ul>
+            <li>Influence of demographic change on retirement age</li>
+            <li>Plan your retirement income: private pension schemes</li>
+            <li>Pensioners with mini-jobs</li>
+            <li>Social and health consequences depending on the job</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 3 -->
+    <section id="panel-t3" class="tab-panel" role="tabpanel">
+      <div class="topic-pane">
+        <h2>03. Arts &amp; Leisure</h2>
+        <p class="instructions">Prepare your monologue individually or practise the dialogue task with a partner.</p>
+      </div>
+      <div class="content-container">
+        <h3 class="section-subhead">Arts &amp; Leisure: Monologue</h3>
+        <div class="cards-grid">
+          <div class="prompt-card">
+            <h4>Student A</h4>
+            <ul>
+              <li>Sedentary lifestyle? The importance of hobbies.</li>
+              <li>Exhibitionism on social networks.</li>
+              <li>Going to the cinema. Films in original version.</li>
+              <li>Binge watching on streaming platforms.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B</h4>
+            <ul>
+              <li>Violence on TV / Internet games.</li>
+              <li>Teaching art. Does our education system encourage creativity?</li>
+              <li>Children and extra-curricular activities.</li>
+              <li>Free time and new technologies. Socializing vs isolation.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student C</h4>
+            <ul>
+              <li>Professional artists in your country you admire.</li>
+              <li>Your musical tastes and ways of listening to music. Changes over the last years.</li>
+              <li>Music &amp; Internet: music platforms, songs going viral, downloading, etc.</li>
+              <li>Piracy.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Arts &amp; Leisure: Dialogue</h3>
+        <div class="dialogue-box">
+          <h4>Arts in Your Town</h4>
+          <p>You and your partner are members of a citizens' association in your town which has 100,000 euros to promote different artistic activities. You think the association should promote some of these art expressions: theater, street art, music festivals and painting. Discuss which one(s) should be promoted:</p>
+          <ul>
+            <li>New theatre company – pastime and source of income.</li>
+            <li>Street performances and street art competition (why? where? when?)</li>
+            <li>Music festivals – why? Performances by local musicians.</li>
+            <li>New local art gallery. Organization of exhibitions.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 4 -->
+    <section id="panel-t4" class="tab-panel" role="tabpanel">
+      <div class="topic-pane">
+        <h2>04. Relationships &amp; People</h2>
+        <p class="instructions">Prepare your monologue individually or practise the dialogue task with a partner.</p>
+      </div>
+      <div class="content-container">
+        <h3 class="section-subhead">Relationships: Monologue</h3>
+        <div class="cards-grid">
+          <div class="prompt-card">
+            <h4>Student A</h4>
+            <ul>
+              <li>Important relationships in your life.</li>
+              <li>Relationships with neighbours.</li>
+              <li>Do different personalities and different beliefs make friendship impossible?</li>
+              <li>The right time to fly the nest.</li>
+              <li>Dating apps: pros and cons.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B</h4>
+            <ul>
+              <li>Relationships in the working environment.</li>
+              <li>What do you value most in a friend / colleague / neighbour?</li>
+              <li>Working parents and grandparents bringing up children.</li>
+              <li>Different types of friends at different stages of your life.</li>
+              <li>How does our modern society respond to the issue of elderly relatives / people?</li>
+              <li>How easy is it for parents and children to understand each other? Generation gap.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student C</h4>
+            <ul>
+              <li>Being an only child. Do children spend too much time alone?</li>
+              <li>Long-distance relationships.</li>
+              <li>Relationships and new technologies.</li>
+              <li>Modern societies are becoming more individualistic.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Relationships: Dialogue</h3>
+        <div class="dialogue-box">
+          <h4>Parental Control</h4>
+          <p>You and your partner have a daughter who loves technology, and you discuss whether you should monitor her online and mobile communications.</p>
+          <div class="cards-grid-2" style="margin-top: 10px; margin-bottom: 0;">
+            <div class="prompt-card">
+              <h4>Pros</h4>
+              <ul>
+                <li>Monitoring prevents cyberbullying.</li>
+                <li>Parents need to correct children who are wasting their time.</li>
+                <li>Monitoring raises digital awareness among parents.</li>
+                <li>Children are at risk of getting involved with violence, pornography, etc.</li>
+              </ul>
+            </div>
+            <div class="prompt-card">
+              <h4>Cons</h4>
+              <ul>
+                <li>Monitoring is lazy parenting and an invasion of privacy.</li>
+                <li>Other parental controls are more practical and reasonable to administer.</li>
+                <li>Monitoring is a hindrance to forming relationships both outside and inside the family.</li>
+                <li>Children can feel patronised. They need to be responsible themselves.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 5 -->
+    <section id="panel-t5" class="tab-panel" role="tabpanel">
+      <div class="topic-pane">
+        <h2>05. Education &amp; Learning</h2>
+        <p class="instructions">Prepare your monologue individually or practise either dialogue task with a partner.</p>
+      </div>
+      <div class="content-container">
+        <h3 class="section-subhead">Education &amp; Learning: Monologue</h3>
+        <div class="cards-grid">
+          <div class="prompt-card">
+            <h4>Student A — Education</h4>
+            <ul>
+              <li>Our school system: difference between past and present, future expectations and what you would change.</li>
+              <li>Prospects of young people when leaving school. Going to University: a waste of time nowadays?</li>
+              <li>Education and technology: Online courses vs face-to-face classes, tablets at school, etc.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B — Childhood &amp; Bringing-up</h4>
+            <ul>
+              <li>Emotional ties/bonds during the early years, and how they shape a child's personality and behavior.</li>
+              <li>Schooldays: the best days of our life?</li>
+              <li>Importance of extra-curricular activities.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student C — Success</h4>
+            <ul>
+              <li>What does being successful mean? Required qualities to be successful in life: hard work vs luck.</li>
+              <li>Childhood dreams: accomplished? Achievements and regrets in your life.</li>
+              <li>Advantages and disadvantages of becoming successful at a young age?</li>
+              <li>Successful people you admire. Celebrities and success. Pros and cons.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Education &amp; Learning: Dialogues</h3>
+        <div class="cards-grid-2">
+          <div class="dialogue-box" style="margin-bottom: 0;">
+            <h4>Private or State?</h4>
+            <p>You and your partner are taking part in a debate about private vs state schools:</p>
+            <ul>
+              <li>Quality of education: academic standards, discipline, class size, etc.</li>
+              <li>Cost.</li>
+              <li>Cultural and socio-economic diversity vs pupils of similar social background.</li>
+              <li>Rate of conflicts and dropouts.</li>
+              <li>Extra-curricular activities.</li>
+            </ul>
+          </div>
+          <div class="dialogue-box" style="margin-bottom: 0;">
+            <h4>Funds for the School</h4>
+            <p>You and two classmates at university have been chosen to take part in a committee to suggest ways to invest new funding from the government:</p>
+            <ul>
+              <li>More teachers, smaller groups.</li>
+              <li>Better facilities: air conditioning, library, up-to-date technological resources, etc.</li>
+              <li>Offer extra activities: sports and languages.</li>
+              <li>Bigger spaces for play and relaxation.</li>
+              <li>Better food in the canteen.</li>
+              <li>More grants. Help disadvantaged students.</li>
+              <li>Cultural trips and exchanges with foreign universities.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 6 -->
+    <section id="panel-t6" class="tab-panel" role="tabpanel">
+      <div class="topic-pane">
+        <h2>06. Money &amp; Consumerism</h2>
+        <p class="instructions">Includes Money &amp; Consumerism as well as Advertising monologues and dialogues.</p>
+      </div>
+      <div class="content-container">
+        <h3 class="section-subhead">Money &amp; Consumerism: Monologue</h3>
+        <div class="cards-grid">
+          <div class="prompt-card">
+            <h4>Student A</h4>
+            <ul>
+              <li>Money &amp; happiness: Can money buy happiness?</li>
+              <li>Your shopping habits.</li>
+              <li>How the crisis has changed our lifestyle, spending habits or attitude to money.</li>
+              <li>Effects of excessive consumerism on the environment.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B</h4>
+            <ul>
+              <li>Online shopping: advantages and disadvantages.</li>
+              <li>Can money buy happiness? Do you know any shopaholics?</li>
+              <li>Big chains and shopping malls vs downtown local businesses.</li>
+              <li>The role of governments and banks.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student C</h4>
+            <ul>
+              <li>Children/teenagers and consumerism.</li>
+              <li>What you would do if you became a millionaire.</li>
+              <li>Handling money: differences between men and women.</li>
+              <li>The economic situation and social protests: reasons why people demonstrate. Is it worth protesting?</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Money &amp; Consumerism: Dialogue</h3>
+        <div class="dialogue-box">
+          <h4>Hosting the Olympics: A Good Investment?</h4>
+          <p>Discuss whether you think hosting the Olympics is actually good for the host city / country or not:</p>
+          <div class="cards-grid-2" style="margin-top: 10px; margin-bottom: 0;">
+            <div class="prompt-card">
+              <h4>Pros</h4>
+              <ul>
+                <li>Tourism: boosting local economies.</li>
+                <li>Increasing the host country's global trade and stature.</li>
+                <li>Creating a sense of national pride.</li>
+              </ul>
+            </div>
+            <div class="prompt-card">
+              <h4>Cons</h4>
+              <ul>
+                <li>Financial drain on host cities.</li>
+                <li>Building expensive infrastructure and buildings that fall into disuse.</li>
+                <li>Displacing and burdening residents of the host country and city.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Advertising: Monologue</h3>
+        <div class="cards-grid-2">
+          <div class="prompt-card">
+            <h4>Student A</h4>
+            <ul>
+              <li>Influence of advertising. Good or bad?</li>
+              <li>Advertising and children: should advertisers be allowed to advertise to children/influence them?</li>
+              <li>What makes an ad memorable? Think of: originality and creativity; words and music; settings and locations; how persuasive it is.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B</h4>
+            <ul>
+              <li>Your favourite advertisement.</li>
+              <li>Misleading advertising.</li>
+              <li>Most effective media for advertisements: TV, radio, social media.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Advertising: Dialogue</h3>
+        <div class="dialogue-box">
+          <h4>How to Advertise a Cycle Ride</h4>
+          <p>You and your best friend are organising a cycle ride to raise money for a good cause. Discuss the different options below and decide which means would be most effective and why:</p>
+          <ul>
+            <li>Posters / fliers</li>
+            <li>Local radio</li>
+            <li>Local TV / newspapers</li>
+            <li>Social media</li>
+            <li>Bulk SMS messages / WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 7 -->
+    <section id="panel-t7" class="tab-panel" role="tabpanel">
+      <div class="topic-pane">
+        <h2>07. Behaviour &amp; Appearance</h2>
+        <p class="instructions">Prepare your monologue individually or practise the dialogue task with a partner.</p>
+      </div>
+      <div class="content-container">
+        <h3 class="section-subhead">Behaviour &amp; Appearance: Monologue</h3>
+        <div class="cards-grid-2">
+          <div class="prompt-card">
+            <h4>Student A</h4>
+            <ul>
+              <li>Your strengths and weaknesses. How to overcome them. What or who has helped to shape your personality?</li>
+              <li>Falling in love: good looks or a great personality?</li>
+              <li>Positive and negative attitudes in life. Consequences.</li>
+              <li>Education and personality. How can education shape our personality?</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B</h4>
+            <ul>
+              <li>Your personality traits. Who do you take after? How has your personality changed over the years?</li>
+              <li>Birth order: does it affect personality?</li>
+              <li>Personality and work. Are some personality types better for some job positions?</li>
+              <li>How can travelling shape our personality? Different cultures and backgrounds.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Behaviour &amp; Appearance: Dialogue</h3>
+        <div class="dialogue-box">
+          <h4>Nature or Nurture</h4>
+          <p>You and your partner (candidate B) are debating whether our personality is determined by genetics or environment:</p>
+          <ul>
+            <li>Genes vs environment and life experiences. How much do they influence our personality?</li>
+            <li>The role of social and cultural influences.</li>
+            <li>The implications of the nature vs. nurture debate for parenting and child development.</li>
+            <li>Can our personality change over time, and if so, is it due to nature or nurture?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOPIC 8 -->
+    <section id="panel-t8" class="tab-panel" role="tabpanel">
+      <div class="topic-pane">
+        <h2>08. Food &amp; Drink</h2>
+        <p class="instructions">Prepare your monologue individually or practise the dialogue task with a partner.</p>
+      </div>
+      <div class="content-container">
+        <h3 class="section-subhead">Food &amp; Drink: Monologue</h3>
+        <div class="cards-grid-2">
+          <div class="prompt-card">
+            <h4>Student A</h4>
+            <ul>
+              <li>Fast/junk food, obesity and food disorders vs healthy eating habits.</li>
+              <li>Genetically modified food (pesticides, additives, etc.) vs organic food.</li>
+              <li>Typical dishes in different countries.</li>
+              <li>Dieting: Different kinds of diets. Your opinion.</li>
+            </ul>
+          </div>
+          <div class="prompt-card">
+            <h4>Student B</h4>
+            <ul>
+              <li>Food trends – veganism, Slow Food, macrobiotic diet, etc.</li>
+              <li>Avoidance of food waste.</li>
+              <li>A different food experience.</li>
+              <li>Takeaway vs homemade.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">Food &amp; Drink: Dialogue</h3>
+        <div class="dialogue-box">
+          <h4>New Restaurant</h4>
+          <p>You and your partner want to open a new restaurant together. Discuss the options and decide on the key features. Agree on a clear concept for the restaurant:</p>
+          <ul>
+            <li>Type of cuisine.</li>
+            <li>Price range (budget, mid-range, luxury).</li>
+            <li>Location.</li>
+            <li>Target customers.</li>
+            <li>Unique selling point (e.g. eco-friendly, fusion food, fast service).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const isAlreadyActive = btn.classList.contains('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-selected', 'false');
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+
+    if (!isAlreadyActive) {
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const targetId = btn.getAttribute('data-tab');
+      const targetPanel = document.getElementById(targetId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+        targetPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  });
+});
+
+function exportSpeakingPDF() {
+  const dateEl = document.getElementById('pdf-export-date');
+  if (dateEl) {
+    const now = new Date();
+    dateEl.textContent = 'Exported: ' + now.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    });
+  }
+  window.print();
+}
+  </script>
+</body>
+</html>
