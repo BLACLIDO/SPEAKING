@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food &amp; Drink - Advanced Vocabulary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fdf8f7; color: #1b1e2b; }
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+        .nav-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .9rem 1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .96rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 820px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            padding: 0.08em 0.28em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .section-02-vocab .target-vocab {
+            background: #ffe8ea;
+            border: 1px solid #f4a3a3;
+            color: #6b2d39;
+            padding: 0.14em 0.55em;
+            border-radius: 0.5em;
+        }
+        .vocab-chip {
+            display: inline-flex; align-items: center; gap: .35rem;
+            padding: .36rem .74rem; border-radius: 9999px;
+            background: #fff5f5; color: #783f45; border: 1.5px solid #ffc9c9;
+            font-size: .84rem; font-weight: 700;
+        }
+        .prompt-pill {
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            padding: .95rem 1rem; border-radius: 16px;
+            background: #fff5f5; border: 1.5px solid #ffc9c9;
+            color: #1b1e2b; font-size: .92rem; font-weight: 700; line-height: 1.35;
+        }
+        .section-02-vocab .prompt-pill {
+            background: linear-gradient(135deg, #ffc9c9, #f4a3a3);
+            border-color: #7a2e43; color: #6b2d39;
+            box-shadow: 0 6px 14px rgba(122, 46, 67, 0.22);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack &middot; Advanced Vocabulary</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Food &amp; Drink</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Dom&iacute;nguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <nav class="nav-tabs" role="tablist" aria-label="Speaking activities">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Recipe Sharing</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>Dish-cussion Time</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-03" aria-selected="false" onclick="showSection('section-03')">
+                <span class="tab-badge">03</span><span>The Foodie Exchange</span>
+            </button>
+        </nav>
+
+        <!-- 01 Recipe Sharing -->
+        <section id="section-01" class="page-view">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">01 Recipe Sharing</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Explain a recipe using at least five target words from utensils, preparation, or textures.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 text-sm">
+                    <h3 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">Ingredients</h3>
+                    <p class="text-stone-700">Ex. &ldquo;Grate the cheese, mince the garlic, and use fresh produce.&rdquo;</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 text-sm">
+                    <h3 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">Preparation</h3>
+                    <p class="text-stone-700">Ex. &ldquo;Sprinkle herbs over the tender chicken, and strain the sauce.&rdquo;</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 text-sm">
+                    <h3 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">Taste / Texture</h3>
+                    <p class="text-stone-700">Ex. &ldquo;The pastry is crispy, the filling savoury and never bland.&rdquo;</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 text-sm">
+                    <h3 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">Tips</h3>
+                    <p class="text-stone-700">Ex. &ldquo;Rare meat should remain tender.&rdquo;</p>
+                </article>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl border border-coral-200 overflow-hidden shadow-sm">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-4">
+                        <h3 class="font-display text-2xl font-bold uppercase">Utensils</h3>
+                    </div>
+                    <div class="p-5 flex flex-wrap gap-2">
+                        <span class="vocab-chip">baking tray</span>
+                        <span class="vocab-chip">chopping board</span>
+                        <span class="vocab-chip">colander</span>
+                        <span class="vocab-chip">food processor</span>
+                        <span class="vocab-chip">frying pan</span>
+                        <span class="vocab-chip">mixing bowl</span>
+                        <span class="vocab-chip">saucepan</span>
+                        <span class="vocab-chip">scales</span>
+                        <span class="vocab-chip">sieve</span>
+                        <span class="vocab-chip">spatula</span>
+                        <span class="vocab-chip">whisk</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-coral-200 overflow-hidden shadow-sm">
+                    <div class="bg-rosewood-600 text-white px-6 py-4">
+                        <h3 class="font-display text-2xl font-bold uppercase">How Food Is Prepared</h3>
+                    </div>
+                    <div class="p-5 flex flex-wrap gap-2">
+                        <span class="vocab-chip">bake</span>
+                        <span class="vocab-chip">barbecue</span>
+                        <span class="vocab-chip">boil</span>
+                        <span class="vocab-chip">chop</span>
+                        <span class="vocab-chip">deep-fry</span>
+                        <span class="vocab-chip">grate</span>
+                        <span class="vocab-chip">grill</span>
+                        <span class="vocab-chip">mash</span>
+                        <span class="vocab-chip">melt</span>
+                        <span class="vocab-chip">mince</span>
+                        <span class="vocab-chip">peel</span>
+                        <span class="vocab-chip">poach</span>
+                        <span class="vocab-chip">roast</span>
+                        <span class="vocab-chip">scramble</span>
+                        <span class="vocab-chip">slice</span>
+                        <span class="vocab-chip">steam</span>
+                        <span class="vocab-chip">stew</span>
+                        <span class="vocab-chip">stuff</span>
+                        <span class="vocab-chip">toast</span>
+                        <span class="vocab-chip">whip</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-coral-200 overflow-hidden shadow-sm">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-4">
+                        <h3 class="font-display text-2xl font-bold uppercase">Actions</h3>
+                    </div>
+                    <div class="p-5 flex flex-wrap gap-2">
+                        <span class="vocab-chip">stir</span>
+                        <span class="vocab-chip">season</span>
+                        <span class="vocab-chip">beat</span>
+                        <span class="vocab-chip">mix</span>
+                        <span class="vocab-chip">drain</span>
+                        <span class="vocab-chip">heat up</span>
+                        <span class="vocab-chip">sprinkle</span>
+                        <span class="vocab-chip">strain</span>
+                        <span class="vocab-chip">top sth off</span>
+                        <span class="vocab-chip">simmer</span>
+                        <span class="vocab-chip">pour</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-coral-200 overflow-hidden shadow-sm">
+                    <div class="bg-rosewood-600 text-white px-6 py-4">
+                        <h3 class="font-display text-2xl font-bold uppercase">Taste &amp; State</h3>
+                    </div>
+                    <div class="p-5 flex flex-wrap gap-2">
+                        <span class="vocab-chip">bland</span>
+                        <span class="vocab-chip">crispy</span>
+                        <span class="vocab-chip">inedible</span>
+                        <span class="vocab-chip">nutritional</span>
+                        <span class="vocab-chip">in/out of season</span>
+                        <span class="vocab-chip">rare</span>
+                        <span class="vocab-chip">medium rare</span>
+                        <span class="vocab-chip">well-done</span>
+                        <span class="vocab-chip">savoury</span>
+                        <span class="vocab-chip">stale</span>
+                        <span class="vocab-chip">tasteless</span>
+                        <span class="vocab-chip">tender</span>
+                        <span class="vocab-chip">nourishing</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Dish-cussion Time -->
+        <section id="section-02" class="page-view hidden section-02-vocab">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">02 Dish-cussion Time</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Pick four food prompts and use at least three expressions from the target vocabulary.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-8">
+                <div class="prompt-pill">Cooking classes should be part of school education</div>
+                <div class="prompt-pill">Organic food is not worth the extra cost</div>
+                <div class="prompt-pill">Meal delivery is making people forget how to cook</div>
+                <div class="prompt-pill">Healthy eating is too expensive for most people</div>
+                <div class="prompt-pill">Eating out is more about socializing than the food itself</div>
+                <div class="prompt-pill">Small local restaurants beat tourist spots for food</div>
+                <div class="prompt-pill">Healthy eating is boring compared to indulgent meals</div>
+                <div class="prompt-pill">Overeating on holidays is unavoidable</div>
+                <div class="prompt-pill">People value taste over nutrition when choosing food</div>
+                <div class="prompt-pill">Cooking at home is more satisfying than eating out</div>
+                <div class="prompt-pill">You can eat whatever you want as long as you exercise regularly</div>
+                <div class="prompt-pill">Street food is often more authentic than fine dining</div>
+            </div>
+
+            <div class="bg-coral-50 rounded-2xl p-6 border border-coral-200">
+                <h3 class="font-display text-xl font-bold uppercase text-rosewood-700 mb-3">Target Vocabulary</h3>
+                <div class="flex flex-wrap gap-2.5 leading-loose">
+                    <span class="target-vocab">catch on</span>
+                    <span class="target-vocab">digest</span>
+                    <span class="target-vocab">fix up</span>
+                    <span class="target-vocab">fill up on</span>
+                    <span class="target-vocab">walk off</span>
+                    <span class="target-vocab">wash down</span>
+                    <span class="target-vocab">easier said than done</span>
+                    <span class="target-vocab">part and parcel of</span>
+                    <span class="target-vocab">a soft spot for</span>
+                    <span class="target-vocab">go through the roof</span>
+                    <span class="target-vocab">your own thing</span>
+                    <span class="target-vocab">do the job</span>
+                    <span class="target-vocab">know the ropes</span>
+                    <span class="target-vocab">go hand in hand with</span>
+                    <span class="target-vocab">off the beaten track</span>
+                    <span class="target-vocab">slip my mind</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 The Foodie Exchange -->
+        <section id="section-03" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">03 The Foodie Exchange</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Ask each other the questions and weave the highlighted expressions into your answers.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl border border-coral-200 overflow-hidden shadow-sm">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-4">
+                        <h3 class="font-display text-2xl font-bold uppercase">Eating Habits</h3>
+                    </div>
+                    <ul class="p-6 space-y-4 text-sm text-stone-800 list-disc pl-10">
+                        <li>When you're served a delicious meal, do you usually <span class="target-vocab">go for a second helping</span>, or do you <span class="target-vocab">stick to one plate</span>?</li>
+                        <li>Do your eating habits change <span class="target-vocab">every now and then</span>, for example when you're travelling or stressed?</li>
+                        <li>Do you usually cook meals <span class="target-vocab">from scratch</span>, or do you rely on pre-made food?</li>
+                        <li>Have you ever eaten something that had <span class="target-vocab">gone off</span> / bad / mouldy or that was just <span class="target-vocab">inedible</span> for some reason? What happened?</li>
+                        <li>When you're <span class="target-vocab">in the mood for</span> something specific, what do you usually <span class="target-vocab">crave</span>?</li>
+                        <li>Do you think it <span class="target-vocab">stands to reason</span> that people who cook at home eat more healthily than those who eat out regularly? Why or why not?</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-coral-200 overflow-hidden shadow-sm">
+                    <div class="bg-rosewood-600 text-white px-6 py-4">
+                        <h3 class="font-display text-2xl font-bold uppercase">Comforts &amp; Cravings</h3>
+                    </div>
+                    <ul class="p-6 space-y-4 text-sm text-stone-800 list-disc pl-10">
+                        <li>What's your favourite <span class="target-vocab">comfort food</span> when you're stressed or tired?</li>
+                        <li>Is there a particular dish you really <span class="target-vocab">yearn for</span> when you're far from home?</li>
+                        <li>Which meal or flavour immediately <span class="target-vocab">comes to mind</span> when you think of childhood?</li>
+                        <li>Is it common in your country to go out just <span class="target-vocab">for a bite to eat</span>, or do people usually prefer full meals at restaurants?</li>
+                        <li><span class="target-vocab">How come</span> fast food is still so popular even though most people know it isn't very healthy?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(s => s.classList.toggle('hidden', s.id !== sectionId));
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        document.addEventListener('DOMContentLoaded', () => showSection('section-01'));
+    </script>
+</body>
+</html>
+```[cite: 3]
