@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money &amp; Consumerism - Advanced Vocabulary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald (for editorial index style) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fdf8f7; color: #1b1e2b; }
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+        .nav-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-bottom: 1.5rem; }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .6rem; padding: .88rem .95rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .9rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 30px; height: 30px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .82rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 900px) { .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            padding: 0.08em 0.28em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .s2-card {
+            background-color: #fffafa;
+            border: 1px solid #f3d5d5;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(120, 63, 69, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .s2-statement {
+            background: linear-gradient(135deg, #fdecec 0%, #f9dada 100%);
+            border-bottom: 1px solid #efbebe;
+            padding: 0.95rem 1.2rem;
+            color: #632333;
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+        .s2-statement .target-vocab {
+            background: #fff5f5;
+            color: #7a2e43;
+            border: 1px solid #e7b5b5;
+        }
+        .s2-questions {
+            padding: 0.9rem 1.25rem 1.05rem;
+            background-color: #fffdfd;
+        }
+        .vocab-chip {
+            display: inline-flex; align-items: center; gap: .35rem;
+            padding: .4rem .78rem; border-radius: 9999px;
+            background: #fff5f5; color: #783f45; border: 1.5px solid #ffc9c9;
+            font-size: .86rem; font-weight: 700; cursor: pointer; transition: all .15s ease;
+        }
+        .vocab-chip:hover { border-color: #c6535c; background: #ffe3e3; }
+        .vocab-chip.is-selected {
+            background: #b0385b; color: #fff; border-color: #7a2e43;
+            box-shadow: 0 4px 10px rgba(122, 46, 67, 0.22);
+        }
+        .sarah-quote {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);
+            border-left: 6px solid #7a2e43;
+            border-top: 1px solid #ffc9c9;
+            border-right: 1px solid #ffc9c9;
+            border-bottom: 1px solid #ffc9c9;
+            padding: 1.35rem 1.6rem;
+            border-radius: 0 18px 18px 0;
+            color: #5a1e30;
+            font-size: 1.25rem;
+            line-height: 1.55;
+            font-weight: 700;
+            font-style: italic;
+            box-shadow: 0 8px 20px rgba(122, 46, 67, 0.12);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack &middot; Advanced Vocabulary</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Money &amp; Consumerism</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Dom&iacute;nguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <nav class="nav-tabs" role="tablist" aria-label="Speaking activities">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Money in Today's Society</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>The Secret Millionaire</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-03" aria-selected="false" onclick="showSection('section-03')">
+                <span class="tab-badge">03</span><span>Idioms</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-04" aria-selected="false" onclick="showSection('section-04')">
+                <span class="tab-badge">04</span><span>Small Businesses</span>
+            </button>
+        </nav>
+
+        <!-- 01 Money in today's society -->
+        <section id="section-01" class="page-view">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">01 Money in Today's Society</h2>
+                <p class="mt-1 text-stone-600 max-w-none">With a partner say what you think the bold phrases mean and discuss which aspects are true in your country.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article class="s2-card">
+                    <p class="s2-statement">1. We live in a <span class="target-vocab">consumer society</span>, which is dominated by spending money on <span class="target-vocab">material possessions</span>.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>Do people in your country spend too much money on things they don't really need?</li>
+                        <li>Why do people buy so many material goods?</li>
+                        <li>Do you think social media influences consumer behavior? How?</li>
+                        <li>Is it more important to have experiences or possessions? Why?</li>
+                        <li>Do young people spend money differently from older generations?</li>
+                    </ul>
+                </article>
+                <article class="s2-card">
+                    <p class="s2-statement">2. The <span class="target-vocab">standard of living</span> in many European countries is lower than it was ten years ago.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>In what ways has life become more difficult?</li>
+                        <li>Which groups of people are most affected?</li>
+                        <li>What has become more expensive in the last ten years?</li>
+                        <li>Do you think the situation will improve in the future?</li>
+                    </ul>
+                </article>
+                <article class="s2-card">
+                    <p class="s2-statement">3. People's <span class="target-vocab">income</span> has gone up, but <span class="target-vocab">inflation</span> is high, so the <span class="target-vocab">cost of living</span> has also risen.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>Have salaries increased in your country recently?</li>
+                        <li>What everyday expenses have increased the most?</li>
+                        <li>How do people cope with rising prices?</li>
+                        <li>Do you think wages should increase faster than inflation?</li>
+                    </ul>
+                </article>
+                <article class="s2-card">
+                    <p class="s2-statement">4. House prices are rising and people can't <span class="target-vocab">afford</span> to buy a home.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>Is it easy or difficult to buy a home in your country?</li>
+                        <li>Why are house prices increasing?</li>
+                        <li>Do young people prefer renting or buying? Why?</li>
+                        <li>Should the government help first-time buyers? How?</li>
+                    </ul>
+                </article>
+                <article class="s2-card">
+                    <p class="s2-statement">5. <span class="target-vocab">Online banking</span> allows people to manage their accounts, e.g. check their <span class="target-vocab">balance</span> and make transfers and payments.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>Is online banking popular in your country?</li>
+                        <li>Do you trust online banking systems? Why / Why not?</li>
+                        <li>What are the advantages and disadvantages?</li>
+                        <li>Do older people find it difficult to use?</li>
+                    </ul>
+                </article>
+                <article class="s2-card">
+                    <p class="s2-statement">6. People who have <span class="target-vocab">loans</span> have to pay high <span class="target-vocab">interest rates</span>.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>Are interest rates currently high in your country?</li>
+                        <li>How do high interest rates affect families and businesses?</li>
+                        <li>Is it risky to take out a loan today? Why?</li>
+                        <li>When is it a good idea to borrow money?</li>
+                    </ul>
+                </article>
+                <article class="s2-card">
+                    <p class="s2-statement">7. A lot of people are <span class="target-vocab">in debt</span> and have problems getting a <span class="target-vocab">mortgage</span> to buy their first home.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>Why do people get into debt?</li>
+                        <li>Is debt common in your country?</li>
+                        <li>Are banks strict when giving mortgages?</li>
+                        <li>Should young people avoid taking large loans?</li>
+                    </ul>
+                </article>
+                <article class="s2-card">
+                    <p class="s2-statement">8. Some people make money by buying and selling <span class="target-vocab">shares</span> on the <span class="target-vocab">stock market</span>.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>Is investing in the stock market common in your country?</li>
+                        <li>Do you think investing is risky? Why?</li>
+                        <li>Should schools teach students about investing?</li>
+                        <li>Would you invest your money? Why / Why not?</li>
+                    </ul>
+                </article>
+                <article class="s2-card">
+                    <p class="s2-statement">9. Our <span class="target-vocab">currency</span> is unstable and <span class="target-vocab">exchange rates</span> fluctuate a lot.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>How does currency instability affect ordinary people?</li>
+                        <li>Does it affect travel or imported goods?</li>
+                        <li>Is it better to use a strong international currency like the Euro? Why / Why not?</li>
+                        <li>What causes exchange rates to change?</li>
+                    </ul>
+                </article>
+                <article class="s2-card">
+                    <p class="s2-statement">10. A lot of small businesses <span class="target-vocab">went bankrupt</span> during the <span class="target-vocab">recession</span>.</p>
+                    <ul class="s2-questions list-disc pl-8 pr-5 text-xs text-stone-700 space-y-1">
+                        <li>What types of businesses suffered the most?</li>
+                        <li>Has your country experienced a recession recently?</li>
+                        <li>Did the government support small businesses?</li>
+                        <li>How can small businesses survive economic crises?</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- 02 The secret Millionaire -->
+        <section id="section-02" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">02 The Secret Millionaire</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Work in pairs. Make up a one-minute story using at least four words from below. Be creative and ensure the story flows.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white rounded-3xl border border-coral-200 overflow-hidden shadow-sm">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-4"><h3 class="font-display text-2xl font-bold uppercase">Rich</h3></div>
+                    <div class="p-6 flex flex-wrap gap-2">
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">rich</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">affluent</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">loaded</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">wealthy</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">well-off</button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl border border-coral-200 overflow-hidden shadow-sm">
+                    <div class="bg-rosewood-600 text-white px-6 py-4"><h3 class="font-display text-2xl font-bold uppercase">Poor</h3></div>
+                    <div class="p-6 flex flex-wrap gap-2">
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">poor</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">broke</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">hard up</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">penniless</button>
+                    </div>
+                </div>
+            </div>
+            <blockquote class="sarah-quote mb-4">
+                "Everyone in town thought Sarah was poor, struggling to pay her bills, but the truth was far more surprising..."
+            </blockquote>
+            <textarea rows="4" class="w-full rounded-2xl border border-coral-200 bg-white p-4 text-sm focus:outline-none focus:border-rosewood-600" placeholder="Write your pair story notes here..."></textarea>
+        </section>
+
+        <!-- 03 Idioms related to money -->
+        <section id="section-03" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">03 Idioms</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Work in pairs. Each student chooses four idioms and describes four situations or types of people in which they can be used.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-coral-200 p-6 shadow-sm">
+                <h3 class="font-display text-2xl font-bold uppercase text-stone-900 mb-4">Idioms Related to Money</h3>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">have more money than sense</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">be tight-fisted</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">be in the red</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">cost a fortune</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">cost an arm and a leg</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">be good value for money</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">spend money like water</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">live beyond their means</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">make ends meet</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">money doesn't grow on trees</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">be a rip-off</button>
+                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">tighten our belts</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 Small businesses -->
+        <section id="section-04" class="page-view hidden">
+            <div class="mb-6 pb-4 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">04 Small Businesses &mdash; Loan Proposal</h2>
+                <p class="mt-1 text-stone-600 max-w-none">The local town council is looking for fresh ideas for small businesses and is prepared to offer a loan. Work in small groups and discuss the questions below to develop your business proposal.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm items-start">
+                <!-- Left column: choose an area and develop the idea -->
+                <div class="space-y-5">
+                    <div class="bg-[#fdf6f6] rounded-3xl p-6 border border-[#ebd3d3]">
+                        <h3 class="font-display text-xl font-bold uppercase text-rosewood-700 mb-4">A. Interested Areas</h3>
+                        <p class="text-stone-700 mb-3">Choose one of these ideas or come up with a different business that interests you.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div class="rounded-2xl bg-white border border-rosewood-200 p-3 flex gap-3 items-center">
+                                <span class="text-2xl" aria-hidden="true">☕</span>
+                                <span class="font-semibold text-stone-800">A café, restaurant or food truck</span>
+                            </div>
+                            <div class="rounded-2xl bg-white border border-rosewood-200 p-3 flex gap-3 items-center">
+                                <span class="text-2xl" aria-hidden="true">🛍️</span>
+                                <span class="font-semibold text-stone-800">An online shop or specialist store</span>
+                            </div>
+                            <div class="rounded-2xl bg-white border border-rosewood-200 p-3 flex gap-3 items-center">
+                                <span class="text-2xl" aria-hidden="true">🛵</span>
+                                <span class="font-semibold text-stone-800">A delivery service</span>
+                            </div>
+                            <div class="rounded-2xl bg-white border border-rosewood-200 p-3 flex gap-3 items-center">
+                                <span class="text-2xl" aria-hidden="true">🧵</span>
+                                <span class="font-semibold text-stone-800">A handmade or locally produced product</span>
+                            </div>
+                            <div class="rounded-2xl bg-white border border-rosewood-200 p-3 flex gap-3 items-center">
+                                <span class="text-2xl" aria-hidden="true">💻</span>
+                                <span class="font-semibold text-stone-800">An IT, web design or digital marketing service</span>
+                            </div>
+                            <div class="rounded-2xl bg-white border border-rosewood-200 p-3 flex gap-3 items-center">
+                                <span class="text-2xl" aria-hidden="true">📚</span>
+                                <span class="font-semibold text-stone-800">Private tutoring or training classes</span>
+                            </div>
+                            <div class="rounded-2xl bg-white border border-rosewood-200 p-3 flex gap-3 items-center">
+                                <span class="text-2xl" aria-hidden="true">🐾</span>
+                                <span class="font-semibold text-stone-800">A pet-care or home-cleaning service</span>
+                            </div>
+                            <div class="rounded-2xl bg-white border border-rosewood-200 p-3 flex gap-3 items-center">
+                                <span class="text-2xl" aria-hidden="true">📸</span>
+                                <span class="font-semibold text-stone-800">A photography, events or tourism business</span>
+                            </div>
+                        </div>
+                        
+                    </div>
+
+                    <div class="bg-[#fdf6f6] rounded-3xl p-6 border border-[#ebd3d3]">
+                        <h3 class="font-display text-xl font-bold uppercase text-rosewood-700 mb-3">Develop Your Business Idea</h3>
+                        <p class="text-stone-700 mb-3">Discuss the following questions:</p>
+                        <ol class="list-decimal pl-5 text-stone-800 space-y-2">
+                            <li>What is your business going to be?</li>
+                            <li>Will it be online or will you have a physical café, shop, etc.?</li>
+                            <li>What similar businesses already exist in the area?</li>
+                            <li>What will make your business different?</li>
+                            <li>Who are your potential customers?</li>
+                            <li>How many people will you need to employ?</li>
+                            <li>How much will you charge for your products or services?</li>
+                            <li>How will you promote your business?</li>
+                            <li>Why do you think it will be successful?</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Right column: financial questions, clearly separated -->
+                <div class="bg-[#fdf6f6] rounded-3xl p-6 border border-[#ebd3d3]">
+                    <h3 class="font-display text-xl font-bold uppercase text-rosewood-700 mb-2">B. Financial Planning</h3>
+                    <p class="text-stone-700 mb-4">Think about the money you will need to start and run your business.</p>
+
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-2xl p-5 border border-rosewood-200 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-rosewood-100 text-rosewood-800 font-bold flex items-center justify-center">1</span>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-stone-900 text-base mb-2">Budget and essential costs</h4>
+                                    <p class="text-stone-800 leading-relaxed">What would your initial <span class="target-vocab">budget</span> look like? How would you allocate the money, and what would your main <span class="target-vocab">essential costs</span> be?</p>
+                                    <p class="mt-2 text-xs text-stone-600"><span class="font-semibold uppercase tracking-wide text-rosewood-700">Examples</span> · rent · equipment · materials · salaries · electricity · insurance · advertising</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-rosewood-200 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-rosewood-100 text-rosewood-800 font-bold flex items-center justify-center">2</span>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-stone-900 text-base mb-2">Funding</h4>
+                                    <p class="text-stone-800 leading-relaxed">Would you use your personal <span class="target-vocab">savings</span> or take out a <span class="target-vocab">loan</span>? If you borrowed money, how would you plan to pay it back? Would you opt for monthly <span class="target-vocab">instalments</span>?</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-rosewood-200 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-rosewood-100 text-rosewood-800 font-bold flex items-center justify-center">3</span>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-stone-900 text-base mb-2">Professional fees</h4>
+                                    <p class="text-stone-800 leading-relaxed">What <span class="target-vocab">professional fees</span> might you have to pay when setting up your business?</p>
+                                    <p class="mt-2 text-xs text-stone-600"><span class="font-semibold uppercase tracking-wide text-rosewood-700">Examples</span> · legal fees · accountancy fees · consultancy fees</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-rosewood-200 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-rosewood-100 text-rosewood-800 font-bold flex items-center justify-center">4</span>
+                                <div class="min-w-0">
+                                    <h4 class="font-bold text-stone-900 text-base mb-2">Additional charges</h4>
+                                    <p class="text-stone-800 leading-relaxed">What additional <span class="target-vocab">charges</span> might you have to pay when setting up and running your business?</p>
+                                    <p class="mt-2 text-xs text-stone-600"><span class="font-semibold uppercase tracking-wide text-rosewood-700">Examples</span> · bank charges · delivery charges · maintenance charges · payment processing charges</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(s => s.classList.toggle('hidden', s.id !== sectionId));
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        function toggleChip(el) {
+            el.classList.toggle('is-selected');
+        }
+        document.addEventListener('DOMContentLoaded', () => showSection('section-01'));
+    </script>
+</body>
+</html>

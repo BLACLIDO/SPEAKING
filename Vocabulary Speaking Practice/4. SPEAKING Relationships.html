@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationships &amp; People - Advanced Vocabulary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald (for editorial index style) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fdf8f7; color: #1b1e2b; }
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+        .nav-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .9rem 1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .94rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 960px) { .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            padding: 0.08em 0.28em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .vocab-chip {
+            display: inline-flex; align-items: center; gap: .35rem;
+            padding: .42rem .8rem; border-radius: 9999px;
+            background: #fff5f5; color: #783f45; border: 1.5px solid #ffc9c9;
+            font-size: .86rem; font-weight: 700; cursor: pointer; transition: all .15s ease;
+            user-select: none;
+        }
+        .vocab-chip:hover { border-color: #c6535c; background: #ffe3e3; }
+        .vocab-chip.is-selected {
+            background: #b0385b; color: #fff; border-color: #7a2e43;
+            box-shadow: 0 4px 10px rgba(122, 46, 67, 0.22);
+        }
+
+        /* Target vocabulary highlighted in coral/rosewood palette for drag-and-drop */
+        .draggable-vocab-chip {
+            display: inline-flex; align-items: center; gap: .35rem;
+            padding: .45rem .88rem; border-radius: 9999px;
+            background: linear-gradient(135deg, #ffe3e3, #ffc9c9);
+            color: #7a2e43;
+            border: 2px solid #b0385b;
+            font-size: .86rem; font-weight: 800;
+            cursor: grab; user-select: none;
+            box-shadow: 0 3px 8px rgba(176, 56, 91, 0.16);
+            transition: all .15s ease;
+        }
+        .draggable-vocab-chip:hover {
+            background: linear-gradient(135deg, #ffc9c9, #ff9e9e);
+            transform: translateY(-1px);
+            border-color: #7a2e43;
+        }
+        .draggable-vocab-chip:active { cursor: grabbing; }
+        .draggable-vocab-chip.is-selected {
+            background: #b0385b;
+            color: #ffffff;
+            border-color: #7a2e43;
+            box-shadow: 0 4px 12px rgba(122, 46, 67, 0.3);
+        }
+
+        .sticky-vocab-box {
+            position: sticky;
+            top: 1rem;
+            z-index: 25;
+            backdrop-filter: blur(6px);
+            background: rgba(255, 245, 245, 0.96);
+            box-shadow: 0 10px 24px rgba(120, 63, 69, 0.14);
+        }
+        .gap-dropzone {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 195px;
+            min-height: 34px;
+            padding: .2rem .7rem;
+            margin: 0 .15rem;
+            border: 2px dashed #c6535c;
+            border-radius: .6rem;
+            background: #fff5f5;
+            color: #783f45;
+            font-weight: 700;
+            cursor: pointer;
+            vertical-align: middle;
+            transition: all .15s ease;
+        }
+        .gap-dropzone.drag-over {
+            background: #ffc9c9;
+            border-color: #7a2e43;
+            border-style: solid;
+            transform: scale(1.02);
+        }
+        .gap-dropzone.is-filled {
+            border-style: solid;
+            border-color: #b0385b;
+            background: #ffe3e3;
+            color: #7a2e43;
+        }
+        .gap-dropzone.is-revealed {
+            border-style: solid;
+            border-color: #7a2e43;
+            background: #7a2e43;
+            color: #fff;
+        }
+        .gap-placeholder {
+            font-size: .8rem;
+            font-weight: 600;
+            color: #a65e5e;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack &middot; Advanced Vocabulary</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Relationships &amp; People</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Dom&iacute;nguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <nav class="nav-tabs" role="tablist" aria-label="Speaking activities">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Let's Talk</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>Complicated Love Story</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-03" aria-selected="false" onclick="showSection('section-03')">
+                <span class="tab-badge">03</span><span>What Do You Think?</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-04" aria-selected="false" onclick="showSection('section-04')">
+                <span class="tab-badge">04</span><span>Fill-in-the-Gaps</span>
+            </button>
+        </nav>
+
+        <!-- 01 Let's talk -->
+        <section id="section-01" class="page-view">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">01 Let's Talk</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Family questions, 21st-century UK family expressions, and discussion statements.</p>
+            </div>
+
+            <div class="mb-8">
+                <h3 class="font-display text-2xl font-bold uppercase text-stone-900 mb-4">1. Ask Each Other</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                        <p class="text-sm text-stone-800">Who do you <span class="target-vocab">take after</span> in your family? In what way?</p>
+                        <div class="mt-3 flex justify-end"><span class="tab-badge">1</span></div>
+                    </article>
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                        <p class="text-sm text-stone-800">Who are you <span class="target-vocab">closest to</span> in your family?</p>
+                        <div class="mt-3 flex justify-end"><span class="tab-badge">2</span></div>
+                    </article>
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                        <p class="text-sm text-stone-800">Is there anyone in your family you don't <span class="target-vocab">get on with</span>?</p>
+                        <div class="mt-3 flex justify-end"><span class="tab-badge">3</span></div>
+                    </article>
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                        <p class="text-sm text-stone-800">Are there any subjects on which you don't <span class="target-vocab">see eye to eye</span> with other members of your family?</p>
+                        <div class="mt-3 flex justify-end"><span class="tab-badge">4</span></div>
+                    </article>
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                        <p class="text-sm text-stone-800">Are there any people in your family who aren't <span class="target-vocab">on speaking terms</span>?</p>
+                        <div class="mt-3 flex justify-end"><span class="tab-badge">5</span></div>
+                    </article>
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                        <p class="text-sm text-stone-800">Are there any physical characteristics which <span class="target-vocab">run in your family</span>?</p>
+                        <div class="mt-3 flex justify-end"><span class="tab-badge">6</span></div>
+                    </article>
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                        <p class="text-sm text-stone-800">How often do you have family <span class="target-vocab">get-togethers</span>? Do you enjoy them?</p>
+                        <div class="mt-3 flex justify-end"><span class="tab-badge">7</span></div>
+                    </article>
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                        <p class="text-sm text-stone-800">Is there a <span class="target-vocab">black sheep</span> in your family?</p>
+                        <div class="mt-3 flex justify-end"><span class="tab-badge">8</span></div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-coral-50 rounded-2xl p-6 border border-coral-200 space-y-3">
+                    <h3 class="font-display text-2xl font-bold uppercase text-stone-900">2. 21st Century Families in the UK</h3>
+                    <p class="text-sm text-stone-600">What do the bold expressions mean? Compare with your country.</p>
+                    <ul class="space-y-3 text-sm text-stone-800 list-disc pl-5">
+                        <li>The <strong>nuclear family</strong> is no longer the norm. Due to divorce and remarriage, the modern family often consists of <strong>step-parents</strong>, <strong>half-brothers and sisters</strong>, and <strong>stepbrothers and stepsisters</strong>.</li>
+                        <li>One in four families is a <strong>single-parent family</strong>. According to a recent survey, 91% of single parents are women. Many children grow up today without a <strong>father figure</strong>.</li>
+                        <li>Members of <strong>extended families</strong> no longer live close to each other in the same town, but are often spread out around the country or even abroad.</li>
+                        <li>Due to the fact that people are living longer, many more children have <strong>great-grandparents</strong> or even <strong>great-great-grandparents</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-coral-50 rounded-2xl p-6 border border-coral-200 space-y-3">
+                    <h3 class="font-display text-2xl font-bold uppercase text-stone-900">3. Discuss These Ideas</h3>
+                    <ul class="space-y-2.5 text-sm text-stone-800 list-disc pl-5">
+                        <li>Parents should never try to be their children's friends.</li>
+                        <li>People who are very dedicated to their work rarely manage to have a happy family life.</li>
+                        <li>It's better to be an only child than to have siblings. You get all your parents' attention.</li>
+                        <li>When children are young, it's better for one parent not to work and to look after them.</li>
+                        <li>Your parents brought you up, so it's your responsibility to look after them when they are old.</li>
+                        <li>Marrying very young almost inevitably ends badly.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 The complicated love story -->
+        <section id="section-02" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">02 The Complicated Love Story</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Starting with the opening line, build a story using the target vocabulary and guiding questions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide">Student A</h3>
+                        <span class="text-xs font-semibold uppercase tracking-widest bg-white/60 px-3 py-1 rounded-full">Emma &amp; Alex</span>
+                    </div>
+                    <div class="p-6 space-y-4 text-sm">
+                        <blockquote class="bg-coral-50 border-l-4 border-rosewood-600 p-3.5 rounded-r-xl italic text-stone-800">
+                            "Emma didn't expect to meet a guy like Alex at a party."
+                        </blockquote>
+                        <div>
+                            <h4 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">Beginning</h4>
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">fall for</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">cheat on</button>
+                            </div>
+                            <p class="text-stone-700">How do they feel when they meet? What do they do? Who warns Emma that Alex might not be an honest guy?</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">Middle</h4>
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">befriend</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">fit in</button>
+                            </div>
+                            <p class="text-stone-700">How does Alex try to gain Emma's trust? How does he try to befriend her friends?</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">End</h4>
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">come between sb</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">put sth aside</button>
+                            </div>
+                            <p class="text-stone-700">Why do Emma and Alex fight? How do they make up?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-rosewood-600 text-white px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide">Student B</h3>
+                        <span class="text-xs font-semibold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full">Lily &amp; Ryan</span>
+                    </div>
+                    <div class="p-6 space-y-4 text-sm">
+                        <blockquote class="bg-coral-50 border-l-4 border-rosewood-600 p-3.5 rounded-r-xl italic text-stone-800">
+                            "Lily never thought a simple study group would change her life."
+                        </blockquote>
+                        <div>
+                            <h4 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">Beginning</h4>
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">flirt</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">dump</button>
+                            </div>
+                            <p class="text-stone-700">How do Lily and Ryan meet? Why has Ryan recently broken up with his ex-girlfriend?</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">Middle</h4>
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">relate to</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">bond</button>
+                            </div>
+                            <p class="text-stone-700">What problem does Lily face that Ryan seems to relate to? How does this help them to bond?</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider mb-1">End</h4>
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">fall out</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">make up</button>
+                            </div>
+                            <p class="text-stone-700">Do they argue because of jealousy, a misunderstanding, something Ryan hides...? Who helps them talk things through?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 What do you think? -->
+        <section id="section-03" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">03 What Do You Think?</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Give your opinion about the following statements and relationship idioms.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800">Have you ever met someone and <span class="target-vocab">hit it off</span> immediately?</p>
+                    <div class="mt-4 flex justify-end"><span class="tab-badge">1</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800">Who is usually <span class="target-vocab">a shoulder to cry on</span> in your life?</p>
+                    <div class="mt-4 flex justify-end"><span class="tab-badge">2</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800">Is <span class="target-vocab">breaking the ice</span> easier online or face-to-face?</p>
+                    <div class="mt-4 flex justify-end"><span class="tab-badge">3</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800">Have you ever been in a situation in which you had to <span class="target-vocab">put your foot down</span>?</p>
+                    <div class="mt-4 flex justify-end"><span class="tab-badge">4</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800">Is there anybody in your life you feel you need to <span class="target-vocab">keep an eye on</span>?</p>
+                    <div class="mt-4 flex justify-end"><span class="tab-badge">5</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800">Do you know anybody you get on with <span class="target-vocab">like a house on fire</span>?</p>
+                    <div class="mt-4 flex justify-end"><span class="tab-badge">6</span></div>
+                </article>
+                <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm flex flex-col justify-between md:col-span-2">
+                    <p class="text-stone-800">Have you ever felt somebody was <span class="target-vocab">sticking their nose into</span> your business?</p>
+                    <div class="mt-4 flex justify-end"><span class="tab-badge">7</span></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 04 Fill-in-the-gaps Speaking Activity -->
+        <section id="section-04" class="page-view hidden">
+            <div class="mb-6 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">04 Fill-in-the-Gaps Speaking Activity</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Drag and drop the highlighted target expressions into the gaps (or click an expression and then click a gap), then discuss each follow-up speaking prompt in pairs or groups.</p>
+            </div>
+
+            <!-- Sticky Vocabulary Bank -->
+            <div class="sticky-vocab-box rounded-2xl p-5 border border-coral-200 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="font-bold text-rosewood-700 uppercase text-xs tracking-wider">Target Expressions (Drag &amp; Drop)</h3>
+                    <span class="text-xs text-stone-500">Tip: Click a placed gap to clear it</span>
+                </div>
+                <div id="vocab-bank" class="flex flex-wrap gap-2 mb-4">
+                    <button type="button" class="draggable-vocab-chip" draggable="true" data-expr="in confidence" onclick="selectBankChip(this)">in confidence</button>
+                    <button type="button" class="draggable-vocab-chip" draggable="true" data-expr="gave someone your word" onclick="selectBankChip(this)">gave someone your word</button>
+                    <button type="button" class="draggable-vocab-chip" draggable="true" data-expr="worn out" onclick="selectBankChip(this)">worn out</button>
+                    <button type="button" class="draggable-vocab-chip" draggable="true" data-expr="taking anything for granted" onclick="selectBankChip(this)">taking anything for granted</button>
+                    <button type="button" class="draggable-vocab-chip" draggable="true" data-expr="take issue with someone/something" onclick="selectBankChip(this)">take issue with someone/something</button>
+                    <button type="button" class="draggable-vocab-chip" draggable="true" data-expr="didn't think much of" onclick="selectBankChip(this)">didn't think much of</button>
+                    <button type="button" class="draggable-vocab-chip" draggable="true" data-expr="speak your mind" onclick="selectBankChip(this)">speak your mind</button>
+                    <button type="button" class="draggable-vocab-chip" draggable="true" data-expr="public" onclick="selectBankChip(this)">public</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-stone-700 border-t border-coral-200 pt-3">
+                    <div><strong>speak your mind:</strong> say what you really think</div>
+                    <div><strong>in confidence:</strong> as a secret</div>
+                    <div><strong>not think much of sb/sth:</strong> have a low opinion of</div>
+                    <div><strong>give sb your word:</strong> promise</div>
+                    <div><strong>take issue with sb/sth:</strong> complain about / object to</div>
+                    <div><strong>take it for granted (that):</strong> believe to be true (without really knowing)</div>
+                    <div><strong>make sth public:</strong> tell everyone</div>
+                    <div><strong>be worn out:</strong> really tired</div>
+                </div>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm space-y-2.5">
+                    <p class="font-semibold text-stone-900"><strong>1.</strong> Someone told you something
+                        <span class="gap-dropzone" data-answer="in confidence" data-value="" tabindex="0"><span class="gap-placeholder">drop expression...</span></span>
+                        and you promised to keep it a secret.
+                    </p>
+                    <p class="text-xs sm:text-sm text-rosewood-700 bg-coral-50 rounded-xl px-3.5 py-2">
+                        <strong>Speaking prompt:</strong> Describe a time you kept&mdash;or struggled to keep&mdash;a secret.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm space-y-2.5">
+                    <p class="font-semibold text-stone-900"><strong>2.</strong> You are extremely tired after a long day of work &mdash; you are really
+                        <span class="gap-dropzone" data-answer="worn out" data-value="" tabindex="0"><span class="gap-placeholder">drop expression...</span></span>.
+                    </p>
+                    <p class="text-xs sm:text-sm text-rosewood-700 bg-coral-50 rounded-xl px-3.5 py-2">
+                        <strong>Speaking prompt:</strong> Talk about a time you were really exhausted. What caused it, and how did you recharge?
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm space-y-2.5">
+                    <p class="font-semibold text-stone-900"><strong>3.</strong> You assumed something was true without checking &mdash; describe a situation in which you learnt we shouldn't be
+                        <span class="gap-dropzone" data-answer="taking anything for granted" data-value="" tabindex="0"><span class="gap-placeholder">drop expression...</span></span>.
+                    </p>
+                    <p class="text-xs sm:text-sm text-rosewood-700 bg-coral-50 rounded-xl px-3.5 py-2">
+                        <strong>Speaking prompt:</strong> Share a situation where assuming something without checking caused a surprise or mix-up.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm space-y-2.5">
+                    <p class="font-semibold text-stone-900"><strong>4.</strong> You disagree strongly with a colleague's idea and decide to
+                        <span class="gap-dropzone" data-answer="take issue with someone/something" data-value="" tabindex="0"><span class="gap-placeholder">drop expression...</span></span>.
+                    </p>
+                    <p class="text-xs sm:text-sm text-rosewood-700 bg-coral-50 rounded-xl px-3.5 py-2">
+                        <strong>Speaking prompt:</strong> Talk about a situation where you had to push back on a plan or idea. How did it go?
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm space-y-2.5">
+                    <p class="font-semibold text-stone-900"><strong>5.</strong> You met someone you
+                        <span class="gap-dropzone" data-answer="didn't think much of" data-value="" tabindex="0"><span class="gap-placeholder">drop expression...</span></span>
+                        at first.
+                    </p>
+                    <p class="text-xs sm:text-sm text-rosewood-700 bg-coral-50 rounded-xl px-3.5 py-2">
+                        <strong>Speaking prompt:</strong> Describe your first impressions and whether your opinion changed over time.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm space-y-2.5">
+                    <p class="font-semibold text-stone-900"><strong>6.</strong> You feel strongly about something and decide to
+                        <span class="gap-dropzone" data-answer="speak your mind" data-value="" tabindex="0"><span class="gap-placeholder">drop expression...</span></span>.
+                    </p>
+                    <p class="text-xs sm:text-sm text-rosewood-700 bg-coral-50 rounded-xl px-3.5 py-2">
+                        <strong>Speaking prompt:</strong> Give an example of when you spoke your mind&mdash;was it worth it?
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm space-y-2.5">
+                    <p class="font-semibold text-stone-900"><strong>7.</strong> Someone makes
+                        <span class="gap-dropzone" data-answer="public" data-value="" tabindex="0"><span class="gap-placeholder">drop expression...</span></span>
+                        private information on social media.
+                    </p>
+                    <p class="text-xs sm:text-sm text-rosewood-700 bg-coral-50 rounded-xl px-3.5 py-2">
+                        <strong>Speaking prompt:</strong> What happened (or what might happen), and where do you draw the line online?
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="button" onclick="showAnswersInGaps()" class="px-5 py-2.5 rounded-xl bg-rosewood-600 text-white font-bold text-xs uppercase tracking-wider hover:bg-rosewood-700 transition">
+                    Show Answers in Gaps
+                </button>
+                <button type="button" onclick="clearGaps()" class="px-4 py-2.5 rounded-xl bg-coral-100 text-rosewood-700 font-bold text-xs uppercase tracking-wider hover:bg-coral-200 transition">
+                    Clear Gaps
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let draggedExpr = null;
+        let selectedExpr = null;
+
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(s => s.classList.toggle('hidden', s.id !== sectionId));
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function toggleChip(el) {
+            el.classList.toggle('is-selected');
+        }
+
+        function selectBankChip(chip) {
+            const expr = chip.dataset.expr;
+            if (selectedExpr === expr) {
+                selectedExpr = null;
+                chip.classList.remove('is-selected');
+                return;
+            }
+            document.querySelectorAll('#vocab-bank .draggable-vocab-chip').forEach(c => c.classList.remove('is-selected'));
+            selectedExpr = expr;
+            chip.classList.add('is-selected');
+        }
+
+        function setGapValue(zone, expr, isRevealed = false) {
+            zone.dataset.value = expr;
+            zone.classList.remove('is-revealed', 'is-filled');
+            if (expr) {
+                zone.textContent = expr;
+                zone.classList.add(isRevealed ? 'is-revealed' : 'is-filled');
+            } else {
+                zone.innerHTML = '<span class="gap-placeholder">drop expression...</span>';
+            }
+        }
+
+        function showAnswersInGaps() {
+            document.querySelectorAll('.gap-dropzone').forEach(zone => {
+                setGapValue(zone, zone.dataset.answer, true);
+            });
+            document.querySelectorAll('#vocab-bank .draggable-vocab-chip').forEach(c => c.classList.remove('is-selected'));
+            selectedExpr = null;
+        }
+
+        function clearGaps() {
+            document.querySelectorAll('.gap-dropzone').forEach(zone => {
+                setGapValue(zone, '', false);
+            });
+            document.querySelectorAll('#vocab-bank .draggable-vocab-chip').forEach(c => c.classList.remove('is-selected'));
+            selectedExpr = null;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('section-01');
+
+            document.querySelectorAll('#vocab-bank .draggable-vocab-chip').forEach(chip => {
+                chip.addEventListener('dragstart', () => {
+                    draggedExpr = chip.dataset.expr;
+                    chip.classList.add('is-selected');
+                });
+                chip.addEventListener('dragend', () => {
+                    draggedExpr = null;
+                    if (selectedExpr !== chip.dataset.expr) {
+                        chip.classList.remove('is-selected');
+                    }
+                });
+            });
+
+            document.querySelectorAll('.gap-dropzone').forEach(zone => {
+                zone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+                zone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    if (draggedExpr) {
+                        setGapValue(zone, draggedExpr, false);
+                    }
+                });
+                zone.addEventListener('click', () => {
+                    if (selectedExpr) {
+                        setGapValue(zone, selectedExpr, false);
+                        document.querySelectorAll('#vocab-bank .draggable-vocab-chip').forEach(c => c.classList.remove('is-selected'));
+                        selectedExpr = null;
+                    } else if (zone.dataset.value) {
+                        setGapValue(zone, '', false);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

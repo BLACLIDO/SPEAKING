@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behaviour &amp; Appearance - Advanced Vocabulary</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald (for editorial index style) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #fdf8f7; color: #1b1e2b; }
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+        .nav-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.5rem; }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .9rem 1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .94rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 960px) { .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            padding: 0.08em 0.28em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .vocab-chip {
+            display: inline-flex; align-items: center; gap: .35rem;
+            padding: .42rem .8rem; border-radius: 9999px;
+            background: #fff5f5; color: #783f45; border: 1.5px solid #ffc9c9;
+            font-size: .88rem; font-weight: 700; cursor: pointer; transition: all .15s ease;
+        }
+        .vocab-chip:hover { border-color: #c6535c; background: #ffe3e3; }
+        .vocab-chip.is-selected {
+            background: #b0385b; color: #fff; border-color: #7a2e43;
+            box-shadow: 0 4px 10px rgba(122, 46, 67, 0.22);
+        }
+        .syllable { background: transparent; border: 0; padding: .18rem .12rem; border-radius: .25rem; cursor: pointer; color: inherit; transition: all .15s ease; }
+        .syllable:hover { background: #fff0f1; }
+        .syllable.is-stressed { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; background: #ffe3e3; color: #783f45; font-weight: 900; }
+        .syllable.is-answer { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; background: #b0385b; color: #fff; font-weight: 900; }
+        .syllable-word { white-space: nowrap; }
+        .drag-word { display:inline-block; padding:.45rem .8rem; border:1.5px solid #ffc9c9; border-radius:999px; background:#fff5f5; color:#783f45; font-weight:800; cursor:grab; }
+        .drag-word.dragging { opacity:.4; }
+        .drag-word.is-answer { background:#b0385b; color:#fff; border-color:#7a2e43; }
+        .sound-bin { min-height:110px; padding:.7rem; border:1.5px dashed #c6535c; border-radius:12px; background:#fffafa; color:#783f45; }
+        .sound-bin.drag-over { background:#ffe3e3; border-style:solid; }
+        .drop-area { display:flex; flex-wrap:wrap; gap:.35rem; min-height:42px; margin-top:.5rem; }
+        .drop-area .drag-word { font-size:.75rem; }
+        .gap-input {
+            border: none;
+            border-bottom: 2px solid #c6535c;
+            background: #fff5f5;
+            color: #783f45;
+            font-weight: 700;
+            padding: .15rem .45rem;
+            border-radius: .35rem .35rem 0 0;
+            min-width: 120px;
+            outline: none;
+        }
+        .gap-input:focus { background: #ffe3e3; }
+        .gap-input.is-answer { background: #ffe3e3; color: #7a2e43; border-bottom-color: #b0385b; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack &middot; Advanced Vocabulary</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Behaviour &amp; Appearance</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Dom&iacute;nguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <nav class="nav-tabs" role="tablist" aria-label="Speaking activities">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Parent/Partner</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>Find Someone Who</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-03" aria-selected="false" onclick="showSection('section-03')">
+                <span class="tab-badge">03</span><span>Character Description</span>
+            </button>
+        </nav>
+
+        <!-- 01 Parent/Partner + Pronunciation -->
+        <section id="section-01" class="page-view">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">01 Parent/Partner</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Choose useful adjectives, phrases and idioms to describe people.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide">Good Parent / Partner</h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <p class="text-sm text-stone-700 leading-relaxed">
+                            Look at the adjectives from the list that describe personality. Select three that you think would make someone a <strong>good parent</strong>, and three that would make them a <strong>good partner</strong>. Compare with a partner, then decide together which adjectives might make someone a difficult parent or partner.
+                        </p>
+                        <div id="adj-chips" class="flex flex-wrap gap-2">
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">affectionate</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">ambitious</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">assertive</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">bossy</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">honest</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">loyal</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">mature</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">moody</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">open-minded</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">outgoing</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">patient</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">reliable</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">sensitive</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">stubborn</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">bright</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">conscientious</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">determined</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">steady</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">thorough</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">gentle</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">resourceful</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">awkward</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">sarcastic</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">self-sufficient</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">spontaneous</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">straightforward</button>
+                            <button type="button" class="vocab-chip" onclick="toggleChip(this)">sympathetic</button>
+                        </div>
+                        <div class="pt-4 border-t border-coral-100">
+                            <h4 class="font-bold text-rosewood-700 mb-3">Phrases Box</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">a bit of a</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">a bit too</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">comes across</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">deep down</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">on the surface</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">on the whole</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">tends to</button>
+                            </div>
+                            <h4 class="font-bold text-rosewood-700 mt-5 mb-3">Idioms</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">have a heart of gold</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">be down to earth</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">be a cold fish</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">be a real pain in the neck</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">be a soft touch</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">have a quick temper</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">be full of oneself</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">not to hurt a fly</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">never lift a finger</button>
+                                <button type="button" class="vocab-chip" onclick="toggleChip(this)">the life and soul of the party</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-rosewood-600 text-white px-6 py-4 flex items-center justify-between">
+                        <h3 class="font-display text-2xl font-bold uppercase tracking-wide">Pronunciation</h3>
+                    </div>
+                    <div class="p-6 space-y-6 text-sm">
+                        <!-- Activity a -->
+                        <div class="pb-5 border-b border-coral-100">
+                            <h4 class="font-bold text-rosewood-700 mb-2">a. Identify the stressed syllable</h4>
+                            <p class="text-stone-600 mb-3">Click the syllable you think is stressed in each word. Click again to change your choice.</p>
+                            <ol class="grid grid-cols-2 gap-2 list-decimal list-inside text-stone-800" id="stress-activity">
+                                <li><span class="syllable-word"><button class="syllable" type="button">con</button><button class="syllable" type="button" data-correct="true">sci</button><button class="syllable" type="button">en</button><button class="syllable" type="button">tious</button></span></li>
+                                <li><span class="syllable-word"><button class="syllable" type="button">re</button><button class="syllable" type="button" data-correct="true">source</button><button class="syllable" type="button">ful</button></span></li>
+                                <li><span class="syllable-word"><button class="syllable" type="button">sar</button><button class="syllable" type="button" data-correct="true">cas</button><button class="syllable" type="button">tic</button></span></li>
+                                <li><span class="syllable-word"><button class="syllable" type="button" data-correct="true">tho</button><button class="syllable" type="button">rough</button></span></li>
+                                <li><span class="syllable-word"><button class="syllable" type="button">spon</button><button class="syllable" type="button" data-correct="true">ta</button><button class="syllable" type="button">neous</button></span></li>
+                                <li><span class="syllable-word"><button class="syllable" type="button" data-correct="true">straight</button><button class="syllable" type="button">for</button><button class="syllable" type="button">ward</button></span></li>
+                                <li><span class="syllable-word"><button class="syllable" type="button" data-correct="true">stea</button><button class="syllable" type="button">dy</button></span></li>
+                                <li><span class="syllable-word"><button class="syllable" type="button">self</button><button class="syllable" type="button">suf</button><button class="syllable" type="button" data-correct="true">fi</button><button class="syllable" type="button">cient</button></span></li>
+                            </ol>
+                            <div class="mt-4">
+                                <button type="button" id="btn-ans-a" onclick="toggleStressAnswers(this)" class="px-4 py-1.5 rounded-xl bg-rosewood-600 hover:bg-rosewood-700 text-white font-bold text-xs uppercase tracking-wide transition">Answer Key</button>
+                            </div>
+                        </div>
+
+                        <!-- Activity b -->
+                        <div class="pb-5 border-b border-coral-100">
+                            <h4 class="font-bold text-rosewood-700 mb-2">b. Vowel sound in the stressed syllables</h4>
+                            <p class="text-stone-600 mb-3">Drag each word into the correct sound category.</p>
+                            <div id="vowel-words" class="flex flex-wrap gap-2 mb-4">
+                                <span class="drag-word" draggable="true" data-word="conscientious" data-answer="e">conscientious</span>
+                                <span class="drag-word" draggable="true" data-word="resourceful" data-answer="ɔː">resourceful</span>
+                                <span class="drag-word" draggable="true" data-word="sarcastic" data-answer="æ">sarcastic</span>
+                                <span class="drag-word" draggable="true" data-word="thorough" data-answer="ʌ">thorough</span>
+                                <span class="drag-word" draggable="true" data-word="spontaneous" data-answer="eɪ">spontaneous</span>
+                                <span class="drag-word" draggable="true" data-word="straightforward" data-answer="ɔː">straightforward</span>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-2" id="sound-bins">
+                                <div class="sound-bin" data-sound="e"><strong>/e/</strong> <span class="text-xs text-stone-500">as in egg</span><div class="drop-area"></div></div>
+                                <div class="sound-bin" data-sound="æ"><strong>/æ/</strong> <span class="text-xs text-stone-500">as in cat</span><div class="drop-area"></div></div>
+                                <div class="sound-bin" data-sound="ʌ"><strong>/ʌ/</strong> <span class="text-xs text-stone-500">as in up</span><div class="drop-area"></div></div>
+                                <div class="sound-bin" data-sound="eɪ"><strong>/eɪ/</strong> <span class="text-xs text-stone-500">as in train</span><div class="drop-area"></div></div>
+                                <div class="sound-bin" data-sound="ɔː"><strong>/ɔː/</strong> <span class="text-xs text-stone-500">as in horse</span><div class="drop-area"></div></div>
+                            </div>
+                            <div class="mt-4">
+                                <button type="button" id="btn-ans-b" onclick="toggleVowelAnswers(this)" class="px-4 py-1.5 rounded-xl bg-rosewood-600 hover:bg-rosewood-700 text-white font-bold text-xs uppercase tracking-wide transition">Answer Key</button>
+                            </div>
+                        </div>
+
+                        <!-- Activity c -->
+                        <div>
+                            <h4 class="font-bold text-rosewood-700 mb-2">c. Phonetics challenge</h4>
+                            <ul class="space-y-2 text-stone-800" id="phonetics-list">
+                                <li><strong>1.</strong> /&#712;&aelig;nks&#601;s/ &mdash; <input class="gap-input w-full sm:w-72" placeholder="word &amp; meaning" data-answer="anxious = feeling worried or nervous"></li>
+                                <li><strong>2.</strong> /&#712;la&#618;vli/ &mdash; <input class="gap-input w-full sm:w-72" placeholder="word &amp; meaning" data-answer="lively = full of life and energy"></li>
+                                <li><strong>3.</strong> /&#712;n&#601;&#650;zi/ &mdash; <input class="gap-input w-full sm:w-72" placeholder="word &amp; meaning" data-answer="nosy = too interested in other people's affairs"></li>
+                                <li><strong>4.</strong> /&#712;s&#601;&#650;&#643;&#601;bl/ &mdash; <input class="gap-input w-full sm:w-72" placeholder="word &amp; meaning" data-answer="sociable = enjoying spending time with other people"></li>
+                                <li><strong>5.</strong> /&#712;st&#618;nd&#658;i/ &mdash; <input class="gap-input w-full sm:w-72" placeholder="word &amp; meaning" data-answer="stingy = not generous, especially with money"></li>
+                            </ul>
+                            <div class="mt-4">
+                                <button type="button" id="btn-ans-c" onclick="togglePhoneticsAnswers(this)" class="px-4 py-1.5 rounded-xl bg-rosewood-600 hover:bg-rosewood-700 text-white font-bold text-xs uppercase tracking-wide transition">Answer Key</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Find Someone Who -->
+        <section id="section-02" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">02 Find Someone Who...</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Move around the classroom and ask classmates the question in each box. Use different people, answer using the target vocabulary and try to talk to as many classmates.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">1</span>
+                    <p class="text-sm text-stone-800">&hellip;knows someone who <span class="target-vocab">means well</span> but worries too much about others.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">2</span>
+                    <p class="text-sm text-stone-800">&hellip;has ever <span class="target-vocab">crossed their mind</span> to try a completely new hobby.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">3</span>
+                    <p class="text-sm text-stone-800">&hellip;had to <span class="target-vocab">change their tune</span> about an issue after hearing new arguments.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">4</span>
+                    <p class="text-sm text-stone-800">&hellip;has ever had to <span class="target-vocab">tell someone off</span>.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">5</span>
+                    <p class="text-sm text-stone-800">&hellip;prefers to <span class="target-vocab">take the easy way</span> rather than dealing with a problem.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">6</span>
+                    <p class="text-sm text-stone-800">&hellip;easily <span class="target-vocab">opens up</span> about personal things.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">7</span>
+                    <p class="text-sm text-stone-800">&hellip;has ever <span class="target-vocab">struck a nerve</span> with someone without meaning to.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">8</span>
+                    <p class="text-sm text-stone-800">&hellip;has <span class="target-vocab">paid someone a compliment</span> to cheer them up.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">9</span>
+                    <p class="text-sm text-stone-800">&hellip;can share a moment when a strong feeling suddenly <span class="target-vocab">came over them</span>.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">10</span>
+                    <p class="text-sm text-stone-800">&hellip;remembers a time when they had to <span class="target-vocab">get a grip on themselves</span>.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">11</span>
+                    <p class="text-sm text-stone-800">&hellip;has ever <span class="target-vocab">hit the roof</span> when something unfair happened.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">12</span>
+                    <p class="text-sm text-stone-800">&hellip;has ever been <span class="target-vocab">put off</span> by a movie, food or activity.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">13</span>
+                    <p class="text-sm text-stone-800">&hellip;has ever <span class="target-vocab">resented or borne a grudge</span> against someone for something they did.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">14</span>
+                    <p class="text-sm text-stone-800">&hellip;can <span class="target-vocab">assert themselves</span> even if others disagree.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">15</span>
+                    <p class="text-sm text-stone-800">&hellip;has seen a plan or project <span class="target-vocab">go downhill</span> unexpectedly.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">16</span>
+                    <p class="text-sm text-stone-800">&hellip;remembers the last time <span class="target-vocab">sth/sb really caught their eye</span>.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">17</span>
+                    <p class="text-sm text-stone-800">&hellip;<span class="target-vocab">got the impression</span> that something was easier or harder than expected after trying it.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">18</span>
+                    <p class="text-sm text-stone-800">&hellip;is <span class="target-vocab">inclined to procrastinate</span>.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">19</span>
+                    <p class="text-sm text-stone-800">&hellip;has ever <span class="target-vocab">had the nerve</span> to take on a challenge that seemed difficult at first.</p>
+                </article>
+                <article class="bg-coral-50 rounded-2xl p-4 border border-coral-200 space-y-2">
+                    <span class="tab-badge">20</span>
+                    <p class="text-sm text-stone-800">&hellip;sometimes <span class="target-vocab">splits hairs</span> when discussing small details.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 03 Character Description -->
+        <section id="section-03" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase">Character Description</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Work in pairs or small groups. Describe people you know, or invent a character. Talk about their personality, behaviour, background, etc. Use at least six words from the list below.</p>
+            </div>
+            <div class="rounded-2xl p-7 md:p-9 border border-coral-200 bg-coral-50 text-stone-900 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 max-w-5xl mx-auto text-lg md:text-xl font-bold">
+                    <ul class="list-disc pl-7 space-y-2 marker:text-rosewood-700">
+                        <li>Be set in their ways</li>
+                        <li>Be cut out to be sth</li>
+                        <li>Put themselves ahead of others</li>
+                        <li>Put others ahead of themselves</li>
+                        <li>Be a bundle of nerves</li>
+                        <li>Fear the worst</li>
+                    </ul>
+                    <ul class="list-disc pl-7 space-y-2 marker:text-rosewood-700">
+                        <li>Be good company</li>
+                        <li>Be the centre of attention</li>
+                        <li>Have a big mouth</li>
+                        <li>Keep a low profile</li>
+                        <li>Make a fuss of</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(s => s.classList.toggle('hidden', s.id !== sectionId));
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        function toggleChip(el) {
+            el.classList.toggle('is-selected');
+        }
+
+        // Inline Answer Key toggles
+        let stressShown = false;
+        function toggleStressAnswers(btn) {
+            stressShown = !stressShown;
+            document.querySelectorAll('#stress-activity .syllable[data-correct="true"]').forEach(el => {
+                el.classList.toggle('is-answer', stressShown);
+            });
+            btn.textContent = stressShown ? 'Hide Answers' : 'Answer Key';
+        }
+
+        let vowelShown = false;
+        function toggleVowelAnswers(btn) {
+            vowelShown = !vowelShown;
+            const bank = document.getElementById('vowel-words');
+            document.querySelectorAll('.drag-word').forEach(word => {
+                if (vowelShown) {
+                    const targetSound = word.dataset.answer;
+                    const binArea = document.querySelector(`.sound-bin[data-sound="${targetSound}"] .drop-area`);
+                    if (binArea) binArea.appendChild(word);
+                    word.classList.add('is-answer');
+                } else {
+                    bank.appendChild(word);
+                    word.classList.remove('is-answer');
+                }
+            });
+            btn.textContent = vowelShown ? 'Hide Answers' : 'Answer Key';
+        }
+
+        let phoneticsShown = false;
+        function togglePhoneticsAnswers(btn) {
+            phoneticsShown = !phoneticsShown;
+            document.querySelectorAll('#phonetics-list input[data-answer]').forEach(input => {
+                if (phoneticsShown) {
+                    input.dataset.userVal = input.value;
+                    input.value = input.dataset.answer;
+                    input.classList.add('is-answer');
+                    input.readOnly = true;
+                } else {
+                    input.value = input.dataset.userVal || '';
+                    input.classList.remove('is-answer');
+                    input.readOnly = false;
+                }
+            });
+            btn.textContent = phoneticsShown ? 'Hide Answers' : 'Answer Key';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('section-01');
+            document.querySelectorAll('.syllable').forEach(btn => btn.addEventListener('click', () => {
+                btn.parentElement.querySelectorAll('.syllable').forEach(x => x.classList.remove('is-stressed'));
+                btn.classList.add('is-stressed');
+            }));
+            document.querySelectorAll('.drag-word').forEach(word => {
+                word.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', word.dataset.word); word.classList.add('dragging'); });
+                word.addEventListener('dragend', () => word.classList.remove('dragging'));
+            });
+            document.querySelectorAll('.sound-bin').forEach(bin => {
+                bin.addEventListener('dragover', e => { e.preventDefault(); bin.classList.add('drag-over'); });
+                bin.addEventListener('dragleave', () => bin.classList.remove('drag-over'));
+                bin.addEventListener('drop', e => {
+                    e.preventDefault(); bin.classList.remove('drag-over');
+                    const word = document.querySelector('.drag-word[data-word="' + e.dataTransfer.getData('text/plain') + '"]');
+                    if (word) bin.querySelector('.drop-area').appendChild(word);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
