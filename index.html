@@ -32,6 +32,129 @@
       font-family: "Segoe UI", Arial, sans-serif;
     }
 
+    body.locked { overflow: hidden; }
+    body.locked .container {
+      filter: blur(10px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(66, 28, 36, .48);
+      backdrop-filter: blur(6px);
+    }
+
+    .lock-overlay[hidden] { display: none; }
+
+    .lock-card {
+      width: min(100%, 410px);
+      padding: 30px 28px;
+      border-radius: 22px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 50px rgba(66, 28, 36, .28);
+      text-align: center;
+    }
+
+    .lock-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--coral-soft);
+      color: var(--rosewood-deep);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .lock-card h2 {
+      margin: 0 0 8px;
+      color: var(--rosewood-deep);
+      font-size: 1.45rem;
+    }
+
+    .lock-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: .93rem;
+      line-height: 1.5;
+    }
+
+    .lock-form { display: grid; gap: 10px; }
+
+    .lock-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 12px 46px 12px 14px;
+      border: 1.5px solid var(--coral-border);
+      border-radius: 12px;
+      font-size: 1rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .lock-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(198, 83, 92, .18);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 8px;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--rosewood-deep);
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+
+    .toggle-pass:hover {
+      background: var(--coral-soft);
+    }
+
+    .toggle-pass:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .lock-btn {
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      color: #fff;
+      font-size: .96rem;
+      font-weight: 700;
+      background: linear-gradient(125deg, #7a2e43 0%, #b0385b 55%, #cf4c5d 100%);
+    }
+
+    .lock-error {
+      min-height: 20px;
+      margin-top: 10px;
+      color: #b42318;
+      font-size: .86rem;
+      font-weight: 600;
+    }
+
     .container {
       width: min(100%, 900px);
       margin: 0 auto;
@@ -127,9 +250,7 @@
       transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
 
-    .category--full {
-      grid-column: 1 / -1;
-    }
+    .category--full { grid-column: 1 / -1; }
 
     .category:hover {
       transform: translateY(-3px);
@@ -168,10 +289,6 @@
       transform: rotate(180deg);
     }
 
-    .category summary:hover::after {
-      color: var(--accent);
-    }
-
     .folder-icon {
       display: grid;
       flex: 0 0 46px;
@@ -194,10 +311,7 @@
       border-top: 1px solid var(--coral-soft);
     }
 
-    .html-list {
-      display: grid;
-      gap: 8px;
-    }
+    .html-list { display: grid; gap: 8px; }
 
     .html-link {
       display: flex;
@@ -227,49 +341,6 @@
       font-weight: 700;
     }
 
-    .nested-folder {
-      margin-top: 6px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--rosewood);
-      border-radius: 12px;
-      background: #fffafa;
-    }
-
-    .nested-folder summary {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 11px 13px;
-      cursor: pointer;
-      list-style: none;
-      color: var(--rosewood-deep);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .nested-folder summary::-webkit-details-marker { display: none; }
-
-    .nested-folder summary::after {
-      content: "→";
-      margin-left: auto;
-      color: var(--accent);
-      font-size: 14px;
-      transition: transform .18s ease;
-    }
-
-    .nested-folder[open] > summary::after {
-      content: "⌄";
-      transform: rotate(180deg);
-    }
-
-    .nested-folder-content {
-      padding: 10px 12px 12px;
-      border-top: 1px solid var(--coral-soft);
-      background: var(--white);
-    }
-
     .coming-soon {
       padding: 16px 18px;
       color: var(--muted);
@@ -296,7 +367,23 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
+  <div class="lock-overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <div class="lock-badge">Protected index</div>
+      <h2 id="lockTitle">Speaking Practice</h2>
+      <p>Enter the access password to view this index.</p>
+      <form class="lock-form" id="lockForm">
+        <div class="lock-field">
+          <input class="lock-input" id="lockInput" type="password" autocomplete="current-password" placeholder="Password" required>
+          <button class="toggle-pass" id="togglePass" type="button" aria-label="Show password" aria-pressed="false">👁</button>
+        </div>
+        <button class="lock-btn" type="submit">Unlock</button>
+      </form>
+      <div class="lock-error" id="lockError" aria-live="polite"></div>
+    </div>
+  </div>
+
   <main class="container">
     <header class="banner">
       <div class="banner-content">
@@ -341,8 +428,8 @@
         </summary>
         <div class="category-content">
           <nav class="html-list" aria-label="Vocabulary speaking HTML packs">
-            <a class="html-link" href="Vocabulary%20Speaking%20Practice/1.%20SPEAKING%20Languages.html" target="_blank" rel="noopener noreferrer">
-              <span>1. Languages</span>
+            <a class="html-link" href="Vocabulary%20Speaking%20Practice/1.%20SPEAKING%20Languages%20%26%20Communication.html" target="_blank" rel="noopener noreferrer">
+              <span>1. Languages &amp; Communication</span>
               <span class="html-arrow" aria-hidden="true">↗</span>
             </a>
             <a class="html-link" href="Vocabulary%20Speaking%20Practice/2.%20SPEAKING%20Work.html" target="_blank" rel="noopener noreferrer">
@@ -353,12 +440,12 @@
               <span>3. Arts &amp; Leisure</span>
               <span class="html-arrow" aria-hidden="true">↗</span>
             </a>
-            <a class="html-link" href="Vocabulary%20Speaking%20Practice/4.%20SPEAKING%20Relationships.html" target="_blank" rel="noopener noreferrer">
-              <span>4. Relationships</span>
+            <a class="html-link" href="Vocabulary%20Speaking%20Practice/4.%20SPEAKING%20Relationships%20%26%20People.html" target="_blank" rel="noopener noreferrer">
+              <span>4. Relationships &amp; People</span>
               <span class="html-arrow" aria-hidden="true">↗</span>
             </a>
-            <a class="html-link" href="Vocabulary%20Speaking%20Practice/5.%20SPEAKING%20Education.html" target="_blank" rel="noopener noreferrer">
-              <span>5. Education</span>
+            <a class="html-link" href="Vocabulary%20Speaking%20Practice/5.%20SPEAKING%20Education%20%26%20Learning.html" target="_blank" rel="noopener noreferrer">
+              <span>5. Education &amp; Learning</span>
               <span class="html-arrow" aria-hidden="true">↗</span>
             </a>
             <a class="html-link" href="Vocabulary%20Speaking%20Practice/6.%20SPEAKING%20Money%20%26%20Consumerism.html" target="_blank" rel="noopener noreferrer">
@@ -373,53 +460,57 @@
               <span>8. Food &amp; Drink</span>
               <span class="html-arrow" aria-hidden="true">↗</span>
             </a>
-
-            <details class="nested-folder">
-              <summary>
-                <span aria-hidden="true">📁</span>
-                PDF Vocabulary Speaking Practice
-              </summary>
-              <div class="nested-folder-content">
-                <div class="html-list">
-                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%201%20Languages.pdf" target="_blank" rel="noopener noreferrer">
-                    <span>1. Languages</span>
-                    <span class="html-arrow" aria-hidden="true">↗</span>
-                  </a>
-                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%202%20Work.pdf" target="_blank" rel="noopener noreferrer">
-                    <span>2. Work</span>
-                    <span class="html-arrow" aria-hidden="true">↗</span>
-                  </a>
-                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%203%20Arts%20%26%20Leisure.pdf" target="_blank" rel="noopener noreferrer">
-                    <span>3. Arts &amp; Leisure</span>
-                    <span class="html-arrow" aria-hidden="true">↗</span>
-                  </a>
-                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%204%20Relationships.pdf" target="_blank" rel="noopener noreferrer">
-                    <span>4. Relationships</span>
-                    <span class="html-arrow" aria-hidden="true">↗</span>
-                  </a>
-                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%205%20Education%20%26%20Learning.pdf" target="_blank" rel="noopener noreferrer">
-                    <span>5. Education</span>
-                    <span class="html-arrow" aria-hidden="true">↗</span>
-                  </a>
-                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%206%20Money%20%26%20Consumerism.pdf" target="_blank" rel="noopener noreferrer">
-                    <span>6. Money &amp; Consumerism</span>
-                    <span class="html-arrow" aria-hidden="true">↗</span>
-                  </a>
-                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%207%20Behaviour%20%26%20Appearance.pdf" target="_blank" rel="noopener noreferrer">
-                    <span>7. Behaviour &amp; Appearance</span>
-                    <span class="html-arrow" aria-hidden="true">↗</span>
-                  </a>
-                  <a class="html-link" href="Vocabulary%20Speaking%20Practice/PDF%20Vocabulary%20Speaking%20Practice/Unit%208%20Food%20%26%20Drink.pdf" target="_blank" rel="noopener noreferrer">
-                    <span>8. Food &amp; Drink</span>
-                    <span class="html-arrow" aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </details>
           </nav>
         </div>
       </details>
     </div>
   </main>
+
+  <script>
+    (function () {
+      const EXPECTED_PASSWORD = "speaking1c1";
+      const STORAGE_KEY = "speaking_index_unlocked_v1";
+
+      const overlay = document.getElementById("lockOverlay");
+      const form = document.getElementById("lockForm");
+      const input = document.getElementById("lockInput");
+      const togglePass = document.getElementById("togglePass");
+      const errorEl = document.getElementById("lockError");
+
+      function unlock() {
+        document.body.classList.remove("locked");
+        overlay.hidden = true;
+        sessionStorage.setItem(STORAGE_KEY, "1");
+      }
+
+      if (sessionStorage.getItem(STORAGE_KEY) === "1") {
+        document.body.classList.remove("locked");
+        overlay.hidden = true;
+      } else {
+        input.focus();
+      }
+
+      togglePass.addEventListener("click", () => {
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        togglePass.textContent = isHidden ? "🙈" : "👁";
+        togglePass.setAttribute("aria-pressed", String(isHidden));
+        togglePass.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        input.focus();
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        errorEl.textContent = "";
+        const normalized = input.value.trim().toLowerCase();
+        if (normalized === EXPECTED_PASSWORD) {
+          unlock();
+        } else {
+          errorEl.textContent = "Incorrect password.";
+          input.select();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
