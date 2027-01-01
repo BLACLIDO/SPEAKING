@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reported Speech - Advanced Grammar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1180px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+
+        /* Main 3-part navigation tabs matching Index 01, 02, 03 */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: .75rem;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .95rem 1.1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .95rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 820px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        /* Pair role selector cards (side-by-side collapsible trigger) */
+        .role-selector-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .75rem;
+            padding: 1.15rem 1.5rem;
+            border-radius: 16px;
+            border: 2px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all .2s ease;
+            box-shadow: 0 4px 12px rgba(120, 63, 69, .06);
+        }
+        .role-selector-btn:hover {
+            border-color: #c6535c;
+            background: #ffe3e3;
+            transform: translateY(-1px);
+        }
+        .role-selector-btn.active {
+            background: #783f45;
+            border-color: #783f45;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(120, 63, 69, .24);
+        }
+        .role-chevron {
+            font-family: 'Inter', sans-serif;
+            font-size: .85rem;
+            transition: transform .2s ease;
+        }
+        .role-selector-btn.active .role-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Target grammar & vocabulary styling */
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            text-decoration: none;
+            border-bottom: 0;
+            padding: 0.08em 0.35em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        /* Selectable reporting verb chips */
+        .vocab-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: .3rem .62rem;
+            border-radius: 9999px;
+            border: 1.5px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-weight: 700;
+            font-size: .74rem;
+            cursor: pointer;
+            transition: all .16s ease;
+            user-select: none;
+        }
+        .vocab-chip:hover {
+            border-color: #c6535c;
+            background: #ffe3e3;
+            transform: translateY(-1px);
+        }
+        .vocab-chip.selected {
+            background: #783f45;
+            border-color: #783f45;
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(120, 63, 69, .22);
+        }
+
+        /* Clean notes / writing inputs */
+        .note-input {
+            width: 100%;
+            background: #fff5f5;
+            border: 1px solid #ffc9c9;
+            border-radius: .75rem;
+            padding: .55rem .8rem;
+            font-size: .88rem;
+            color: #1b1e2b;
+            outline: none;
+            transition: border-color .18s ease;
+        }
+        .note-input:focus {
+            border-color: #c6535c;
+            background: #fff;
+        }
+    </style>
+</head>
+<body class="bg-[#fdf8f7] text-stone-800 font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <!-- Banner -->
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack · Advanced Grammar</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Reported Speech</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Domínguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <!-- Primary 3-Section Navigation -->
+        <nav class="nav-tabs" role="tablist" aria-label="Reported speech sections">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Reported Speech - Practice</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>Reported Speech Interview</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-03" aria-selected="false" onclick="showSection('section-03')">
+                <span class="tab-badge">03</span><span>A Full Report</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 01: REPORTED SPEECH - PRACTICE (COLLAPSIBLE PAIR) -->
+        <!-- ========================================================= -->
+        <section id="section-01" class="page-view">
+            <div class="mb-6 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Reported Speech Practice</h2>
+                <p class="mt-1 text-stone-600 max-w-none">
+                    Choose your role below. Read your <strong class="target-vocab">sentences</strong> aloud for your partner to report using the verb in brackets. Start all your sentences with <strong class="target-vocab">She</strong>, then check your partner's speech using their answer key.
+                </p>
+            </div>
+
+            <!-- Side-by-side Student A / Student B selector buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <button type="button" id="role-btn-a" class="role-selector-btn" aria-expanded="false" onclick="toggleStudentRole('A')">
+                    <span>Student A</span>
+                    <span class="role-chevron" aria-hidden="true">▾</span>
+                </button>
+                <button type="button" id="role-btn-b" class="role-selector-btn" aria-expanded="false" onclick="toggleStudentRole('B')">
+                    <span>Student B</span>
+                    <span class="role-chevron" aria-hidden="true">▾</span>
+                </button>
+            </div>
+
+            <!-- STUDENT A PANEL (2 Columns side by side) -->
+            <div id="student-a-view" class="hidden pt-2">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <!-- Column 1: Student A Prompts -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Your Sentences to Read Aloud</h3>
+                            <span class="badge-pill m-0 shrink-0">Items 1–13</span>
+                        </div>
+                        <div id="student-a-prompts" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Column 2: Student B Answer Key (Always visible) -->
+                    <div class="bg-[#fff5f5] border-2 border-coral-300 rounded-3xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-2xl font-bold text-rosewood-700 uppercase">Student B's Answer Key</h3>
+                            <span class="badge-pill m-0 shrink-0">Items 14–25</span>
+                        </div>
+                        <div id="key-for-a-list" class="space-y-2.5 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STUDENT B PANEL (2 Columns side by side) -->
+            <div id="student-b-view" class="hidden pt-2">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <!-- Column 1: Student B Prompts -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Your Sentences to Read Aloud</h3>
+                            <span class="badge-pill m-0 shrink-0">Items 14–25</span>
+                        </div>
+                        <div id="student-b-prompts" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Column 2: Student A Answer Key (Always visible) -->
+                    <div class="bg-[#fff5f5] border-2 border-coral-300 rounded-3xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display text-2xl font-bold text-rosewood-700 uppercase">Student A's Answer Key</h3>
+                            <span class="badge-pill m-0 shrink-0">Items 1–13</span>
+                        </div>
+                        <div id="key-for-b-list" class="space-y-2.5 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 02: REPORTED SPEECH INTERVIEW                     -->
+        <!-- ========================================================= -->
+        <section id="section-02" class="page-view hidden">
+            <div class="mb-6 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Reported Speech Interview</h2>
+                <p class="mt-1 text-stone-600 max-w-none">
+                    Work in pairs. Interview each other asking 5–6 questions from the list. Take notes and write about your partner (5–6 sentences) in <strong class="target-vocab">reported speech</strong>, using a variety of reporting verbs and making sure to adjust tenses, pronouns, and time expressions. Now change partners and share the information. Correct each other if necessary.
+                </p>
+            </div>
+
+            <!-- Main 2-column layout so questions & verbs are visible together without scrolling -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                <!-- Left Column: Questions + Single Notes/Reported Speech Box -->
+                <div class="xl:col-span-7 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <article class="bg-white rounded-2xl p-4 border border-coral-200 shadow-sm">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">1</span>
+                                <h3 class="font-display text-lg font-bold text-stone-900 uppercase">Personal Experiences</h3>
+                            </div>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-stone-800 list-disc list-inside">
+                                <li>What's the strangest place you've ever visited?</li>
+                                <li>Have you ever made a decision that completely changed your life?</li>
+                                <li>What's something you've always regretted not doing?</li>
+                            </ul>
+                        </article>
+
+                        <article class="bg-[#fff5f5] rounded-2xl p-4 border border-coral-200 shadow-sm">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="w-6 h-6 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">2</span>
+                                <h3 class="font-display text-lg font-bold text-stone-900 uppercase">Imagination &amp; Hypotheticals</h3>
+                            </div>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-stone-800 list-disc list-inside">
+                                <li>If you could relive one year of your life, which would it be and why?</li>
+                                <li>If you could meet any historical figure, who would you choose?</li>
+                                <li>What would you do if you suddenly had unlimited money for one week?</li>
+                            </ul>
+                        </article>
+
+                        <article class="bg-[#fff5f5] rounded-2xl p-4 border border-coral-200 shadow-sm">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="w-6 h-6 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">3</span>
+                                <h3 class="font-display text-lg font-bold text-stone-900 uppercase">Opinions &amp; Beliefs</h3>
+                            </div>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-stone-800 list-disc list-inside">
+                                <li>Do you believe technology makes us more connected or more isolated?</li>
+                                <li>Do you think success depends more on luck or effort?</li>
+                                <li>Is there a rule you think should be abolished?</li>
+                            </ul>
+                        </article>
+
+                        <article class="bg-white rounded-2xl p-4 border border-coral-200 shadow-sm">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">4</span>
+                                <h3 class="font-display text-lg font-bold text-stone-900 uppercase">Future &amp; Ambitions</h3>
+                            </div>
+                            <ul class="space-y-1.5 text-xs sm:text-sm text-stone-800 list-disc list-inside">
+                                <li>What challenge do you want to take on in the next five years?</li>
+                                <li>Do you think you'll ever live abroad? Why or why not?</li>
+                                <li>What kind of lifestyle do you hope to have when you retire?</li>
+                            </ul>
+                        </article>
+                    </div>
+
+                    <!-- Single combined notes + reported speech workspace -->
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-3xl p-5">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="font-display text-xl font-bold text-stone-900 uppercase">Partner Notes &amp; Reported Speech</h3>
+                            <button type="button" onclick="clearBox('partner-notes-input')" class="px-3.5 py-1.5 rounded-full bg-white text-stone-600 border border-stone-200 text-xs font-bold uppercase tracking-wider hover:bg-stone-50 transition cursor-pointer shrink-0">
+                                Clear
+                            </button>
+                        </div>
+                        <p class="text-xs text-stone-600 mb-3">Jot down your partner's ideas and turn them into 5–6 sentences in reported speech.</p>
+                        <textarea id="partner-notes-input" rows="6" class="note-input bg-white" placeholder="Write your notes and your 5–6 reported sentences here (adjusting tenses, pronouns, and time expressions)..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Right Column: Sticky Useful Reporting Verbs Bank -->
+                <aside class="xl:col-span-5 bg-white border border-coral-200 rounded-3xl p-5 shadow-sm xl:sticky xl:top-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-coral-100">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-stone-900 uppercase leading-tight">Useful Reporting Verbs</h3>
+                            <p class="text-[11px] text-stone-500 mt-0.5">Click verbs to mark the ones you use.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="bg-[#fff5f5] border border-coral-200 px-2.5 py-1 rounded-full text-[11px] font-extrabold text-rosewood-700 whitespace-nowrap">
+                                Selected: <span id="verb-selected-count">0</span> / <span id="verb-total-count">85</span>
+                            </span>
+                            <button type="button" onclick="clearSelectedVerbs()" class="text-[11px] font-bold text-rosewood-600 hover:text-rosewood-700 underline cursor-pointer">
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5" id="reporting-verbs-bank">
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Exclaimed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Advised</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Commented</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Informed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Requested</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Wished</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Proposed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Complained</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Told</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Blessed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Suggested</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Greeted</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Thanked</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Apologized</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Replied</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Explained</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Praised</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Persuaded</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Opposed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Admired</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Refused</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Threatened</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Begged</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Offered</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Reported</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Announced</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Insisted</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Inquired</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Instructed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Commanded</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Wondered</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Ordered</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Admitted</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Reminded</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Argued</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Pleaded</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Repeated</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Answered</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Agreed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Claimed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Considered</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Confirmed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Estimated</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Doubted</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Mentioned</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Remembered</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Remarked</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Observed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Revealed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Supposed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Expected</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Decided</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Guaranteed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Recommended</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Demanded</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Believed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Responded</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Criticized</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Blamed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Accused</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Recognized</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Acknowledged</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Developed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Conceded</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Concluded</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Discovered</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Assumed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Disagreed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Asked</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Allowed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Denied</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Accepted</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Said</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Invited</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Feared</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Inferred</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Added</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Warned</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Stated</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Prayed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Urged</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Guessed</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Promised</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Boasted</button>
+                        <button type="button" class="vocab-chip" onclick="toggleVerbChip(this)">Alleged</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 03: A FULL REPORT                                 -->
+        <!-- ========================================================= -->
+        <section id="section-03" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">A Full Report</h2>
+                <p class="mt-1 text-stone-600 max-w-none">
+                    Work in pairs. Make notes about a topic you choose (distribute the info into the different sections: factual info, opinions, etc.). Then, talk to your partner about it. Make notes about your partner's topic. Work with somebody else. Report what your partner said using different <strong class="target-vocab">reporting verbs</strong> and <strong class="target-vocab">collocations</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <div id="speaker-1-card" class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden flex flex-col h-full">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-4 flex items-center justify-between gap-3">
+                        <h3 class="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide truncate">Notes About My Topic</h3>
+                        <button type="button" onclick="clearCardInputs('speaker-1-card')" class="px-3.5 py-1.5 rounded-full bg-white text-stone-700 text-xs font-bold uppercase tracking-wider hover:bg-stone-50 transition cursor-pointer shrink-0">
+                            Clear
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col">
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Topic</label>
+                            <input type="text" class="note-input bg-white font-semibold" placeholder="Enter your chosen topic...">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Factual Information</label>
+                                <textarea rows="4" class="note-input bg-white flex-1" placeholder="Key facts, dates, context..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Opinions</label>
+                                <textarea rows="4" class="note-input bg-white flex-1" placeholder="Your views, arguments, stance..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Feelings</label>
+                                <textarea rows="4" class="note-input bg-white flex-1" placeholder="How you feel about this topic..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Questions</label>
+                                <textarea rows="4" class="note-input bg-white flex-1" placeholder="Questions to ask or explore..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="speaker-2-card" class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden flex flex-col h-full">
+                    <div class="bg-rosewood-600 text-white px-6 py-4 flex items-center justify-between gap-3">
+                        <h3 class="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide truncate">Notes About My Partner's Topic</h3>
+                        <button type="button" onclick="clearCardInputs('speaker-2-card')" class="px-3.5 py-1.5 rounded-full bg-white text-stone-700 text-xs font-bold uppercase tracking-wider hover:bg-stone-50 transition cursor-pointer shrink-0">
+                            Clear
+                        </button>
+                    </div>
+                    <div class="p-6 space-y-4 flex-1 flex flex-col">
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Topic</label>
+                            <input type="text" class="note-input bg-white font-semibold" placeholder="Enter your partner's topic...">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Factual Information</label>
+                                <textarea rows="4" class="note-input bg-white flex-1" placeholder="Facts your partner stated/explained..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Opinions</label>
+                                <textarea rows="4" class="note-input bg-white flex-1" placeholder="What your partner argued/claimed..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Feelings</label>
+                                <textarea rows="4" class="note-input bg-white flex-1" placeholder="Feelings your partner expressed..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-1.5">Questions</label>
+                                <textarea rows="4" class="note-input bg-white flex-1" placeholder="Questions your partner asked/wondered..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const PRACTICE_ITEMS = [
+            { n: 1, quote: '"I didn\'t take your book, I swear!"', verb: 'deny', key: 'She denied taking my book.' },
+            { n: 2, quote: '"You must come to the meeting tomorrow."', verb: 'insist', key: 'She insisted that I come to the meeting the next day.' },
+            { n: 3, quote: '"I can\'t believe he said that about you."', verb: 'complain', key: 'She complained that she couldn\'t believe what had been said about me.' },
+            { n: 4, quote: '"I\'ll help you with your project if you want."', verb: 'offer', key: 'She offered to help me with my project.' },
+            { n: 5, quote: '"You really should try the new restaurant."', verb: 'recommend', key: 'She recommended that I try the new restaurant in town.' },
+            { n: 6, quote: '"I\'ve already finished my homework."', verb: 'claim', key: 'She claimed that she had already finished her homework.' },
+            { n: 7, quote: '"I don\'t want to go out tonight."', verb: 'refuse', key: 'She refused to go out that night.' },
+            { n: 8, quote: '"Please be careful when crossing the street."', verb: 'warn', key: 'She warned me to be careful when crossing the street.' },
+            { n: 9, quote: '"I\'m sorry I forgot your birthday."', verb: 'apologize', key: 'She apologized for forgetting my birthday.' },
+            { n: 10, quote: '"I know who broke the vase."', verb: 'admit', key: 'She admitted that she knew who had broken the vase.' },
+            { n: 11, quote: '"We should leave before it starts raining."', verb: 'suggest', key: 'She suggested leaving before it started raining.' },
+            { n: 12, quote: '"I can\'t find my wallet anywhere!"', verb: 'complain', key: 'She complained that she couldn\'t find her wallet anywhere.' },
+            { n: 13, quote: '"You mustn\'t tell anyone what I just said."', verb: 'forbid', key: 'She forbade me from telling anyone what she had just said.' },
+            { n: 14, quote: '"I\'m not going to the party, no matter what."', verb: 'insist', key: 'She insisted that she wasn\'t going to the party.' },
+            { n: 15, quote: '"I think you\'re making a mistake."', verb: 'warn', key: 'She warned me that I might be making a mistake.' },
+            { n: 16, quote: '"I never received your email."', verb: 'deny', key: 'She denied ever receiving my email.' },
+            { n: 17, quote: '"I promise I\'ll return your money tomorrow."', verb: 'promise', key: 'She promised to return my money the next day.' },
+            { n: 18, quote: '"I\'ve always wanted to learn how to play the guitar."', verb: 'admit', key: 'She admitted that she had always wanted to learn to play the guitar.' },
+            { n: 19, quote: '"Don\'t touch that, it\'s dangerous!"', verb: 'warn', key: 'She warned me not to touch it because it was dangerous.' },
+            { n: 20, quote: '"I didn\'t mean to hurt your feelings."', verb: 'apologize', key: 'She apologized for hurting my feelings.' },
+            { n: 21, quote: '"We have to finish this report by Friday."', verb: 'insist', key: 'She insisted that we finish the report by Friday.' },
+            { n: 22, quote: '"I believe she\'s telling the truth."', verb: 'claim', key: 'She claimed that the other person was telling the truth.' },
+            { n: 23, quote: '"I can\'t swim very well."', verb: 'admit', key: 'She admitted that she couldn\'t swim very well.' },
+            { n: 24, quote: '"You should take a break; you look exhausted."', verb: 'advise', key: 'She advised me to take a break because I looked exhausted.' },
+            { n: 25, quote: '"I didn\'t expect you to arrive so early."', verb: 'express surprise', key: 'She expressed surprise that I had arrived so early.' }
+        ];
+
+        const STORAGE_KEY = 'reported_speech_workshop_v1';
+
+        function saveState() {
+            const inputs = [];
+            document.querySelectorAll('.note-input').forEach((el, idx) => {
+                inputs.push({ idx, value: el.value });
+            });
+            const selectedVerbs = [];
+            document.querySelectorAll('#reporting-verbs-bank .vocab-chip').forEach((chip, idx) => {
+                if (chip.classList.contains('selected')) selectedVerbs.push(idx);
+            });
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ inputs, selectedVerbs }));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (Array.isArray(data.inputs)) {
+                    const els = document.querySelectorAll('.note-input');
+                    data.inputs.forEach(item => {
+                        if (els[item.idx]) els[item.idx].value = item.value || '';
+                    });
+                }
+                if (Array.isArray(data.selectedVerbs)) {
+                    const chips = document.querySelectorAll('#reporting-verbs-bank .vocab-chip');
+                    data.selectedVerbs.forEach(idx => {
+                        if (chips[idx]) chips[idx].classList.add('selected');
+                    });
+                    const countEl = document.getElementById('verb-selected-count');
+                    if (countEl) {
+                        countEl.textContent = document.querySelectorAll('#reporting-verbs-bank .vocab-chip.selected').length;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function clearBox(id) {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+            saveState();
+        }
+
+        function clearCardInputs(cardId) {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+            card.querySelectorAll('.note-input').forEach(el => {
+                el.value = '';
+            });
+            saveState();
+        }
+
+        function renderOralPairViews() {
+            const groupA = PRACTICE_ITEMS.filter(item => item.n <= 13);
+            const groupB = PRACTICE_ITEMS.filter(item => item.n > 13);
+
+            const makePromptCard = (item, idx) => {
+                const bgClass = idx % 2 === 0 ? 'bg-[#fff5f5]' : 'bg-white';
+                const badgeClass = idx % 2 === 0 ? 'bg-coral-200' : 'bg-coral-100';
+                return `
+                    <div class="${bgClass} border border-coral-200 rounded-2xl p-3.5 flex items-center gap-3 text-sm text-stone-800">
+                        <span class="w-6 h-6 rounded-full ${badgeClass} text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">${item.n}</span>
+                        <span>${item.quote} <strong class="target-vocab">(${item.verb})</strong></span>
+                    </div>
+                `;
+            };
+
+            const makeKeyCard = (item) => `
+                <div class="bg-white p-3 rounded-xl border border-coral-200">
+                    <strong class="text-rosewood-700">${item.n}.</strong> ${item.key}
+                </div>
+            `;
+
+            document.getElementById('student-a-prompts').innerHTML = groupA.map(makePromptCard).join('');
+            document.getElementById('key-for-a-list').innerHTML = groupB.map(makeKeyCard).join('');
+
+            document.getElementById('student-b-prompts').innerHTML = groupB.map(makePromptCard).join('');
+            document.getElementById('key-for-b-list').innerHTML = groupA.map(makeKeyCard).join('');
+        }
+
+        function toggleStudentRole(role) {
+            const viewA = document.getElementById('student-a-view');
+            const viewB = document.getElementById('student-b-view');
+            const btnA = document.getElementById('role-btn-a');
+            const btnB = document.getElementById('role-btn-b');
+
+            if (role === 'A') {
+                const willOpen = viewA.classList.contains('hidden');
+                viewA.classList.toggle('hidden', !willOpen);
+                viewB.classList.add('hidden');
+                btnA.classList.toggle('active', willOpen);
+                btnA.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                btnB.classList.remove('active');
+                btnB.setAttribute('aria-expanded', 'false');
+            } else {
+                const willOpen = viewB.classList.contains('hidden');
+                viewB.classList.toggle('hidden', !willOpen);
+                viewA.classList.add('hidden');
+                btnB.classList.toggle('active', willOpen);
+                btnB.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                btnA.classList.remove('active');
+                btnA.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(section => {
+                section.classList.toggle('hidden', section.id !== sectionId);
+            });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function toggleVerbChip(btn) {
+            btn.classList.toggle('selected');
+            const count = document.querySelectorAll('#reporting-verbs-bank .vocab-chip.selected').length;
+            document.getElementById('verb-selected-count').textContent = count;
+            saveState();
+        }
+
+        function clearSelectedVerbs() {
+            document.querySelectorAll('#reporting-verbs-bank .vocab-chip.selected').forEach(c => c.classList.remove('selected'));
+            document.getElementById('verb-selected-count').textContent = '0';
+            saveState();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderOralPairViews();
+            const totalVerbs = document.querySelectorAll('#reporting-verbs-bank .vocab-chip').length;
+            const totalEl = document.getElementById('verb-total-count');
+            if (totalEl) totalEl.textContent = totalVerbs;
+            loadState();
+            document.querySelectorAll('.note-input').forEach(el => {
+                el.addEventListener('input', saveState);
+            });
+            showSection('section-01');
+        });
+    </script>
+</body>
+</html>

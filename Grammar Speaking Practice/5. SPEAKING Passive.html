@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passive - Advanced Grammar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+
+        /* Main 3-part navigation tabs */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: .75rem;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .9rem 1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .95rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 640px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        /* Target grammar & vocabulary styling */
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            text-decoration: none;
+            border-bottom: 0;
+            padding: 0.08em 0.3em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        /* Clean rounded pill-box gap-fill inputs (no red underline) */
+        .gap-input {
+            border: 1.5px solid #e7d5d5;
+            background: #ffffff;
+            color: #3f2729;
+            font-weight: 600;
+            padding: .3rem .75rem;
+            border-radius: .65rem;
+            min-width: 175px;
+            font-size: .92rem;
+            outline: none;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+            transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+        }
+        .gap-input::placeholder {
+            color: #a89698;
+            font-weight: 500;
+        }
+        .gap-input:focus {
+            background: #fffafa;
+            border-color: #8a4c4c;
+            box-shadow: 0 0 0 3px rgba(138, 76, 76, 0.12);
+        }
+        .gap-input.correct {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #065f46;
+            font-weight: 700;
+        }
+        .gap-input.incorrect {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #991b1b;
+            font-weight: 700;
+        }
+
+        /* Clean notes/rewrite inputs */
+        .note-input {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #ffc9c9;
+            border-radius: .75rem;
+            padding: .5rem .75rem;
+            font-size: .875rem;
+            line-height: 1.4;
+            color: #1b1e2b;
+            outline: none;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .note-input:focus {
+            border-color: #783f45;
+            box-shadow: 0 0 0 3px rgba(120, 63, 69, .1);
+        }
+
+        /* Follow-up discussion prompt inside debate cards */
+        .followup-box {
+            background: #ffffff;
+            border-left: 3px solid #ffc9c9;
+            border-radius: 0 .65rem .65rem 0;
+            padding: .55rem .8rem;
+            font-size: .82rem;
+            color: #57534e;
+            line-height: 1.45;
+        }
+    </style>
+</head>
+<body class="bg-[#fdf8f7] text-stone-800 font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <!-- Banner -->
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack · Advanced Grammar</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Passive</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Domínguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <!-- Primary 3-Section Navigation -->
+        <nav class="nav-tabs" role="tablist" aria-label="Passive speaking sections">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Passive - Overview</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>Distancing</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-03" aria-selected="false" onclick="showSection('section-03')">
+                <span class="tab-badge">03</span><span>Have Something Done</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 01: PASSIVE - OVERVIEW                            -->
+        <!-- ========================================================= -->
+        <section id="section-01" class="page-view">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 pb-4 border-b border-coral-200">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Passive: Do you think...</h2>
+                    <p class="mt-1 text-stone-600 max-w-none">
+                        Work in pairs/groups. Complete each prompt with the correct passive verb form in the tense given. Then, take turns to ask each other the full question (starting with <strong class="target-vocab">Do you think...?</strong>). Discuss your opinions in detail.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" onclick="checkPassiveAnswers()" class="px-4 py-2 rounded-full bg-[#783f45] text-white text-xs font-extrabold uppercase tracking-wider hover:bg-[#5f2f34] transition cursor-pointer">
+                        Check Answers
+                    </button>
+                    <button type="button" onclick="resetPassiveInputs()" class="px-3.5 py-2 rounded-full bg-white text-stone-600 border border-stone-200 text-xs font-bold uppercase tracking-wider hover:bg-stone-50 transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div id="passive-score-banner" class="hidden mb-5 p-4 rounded-2xl bg-[#fff5f5] border border-coral-200 text-sm font-bold text-rosewood-700"></div>
+
+            <div class="space-y-3" id="passive-exercises">
+                <!-- 1 -->
+                <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">1</span>
+                        <span>Do you think social media <input type="text" class="gap-input" data-answers="is being overused" placeholder="(overuse)"> by young people?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-white border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Continuous</span>
+                </div>
+
+                <!-- 2 -->
+                <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">2</span>
+                        <span>Do you think climate change <input type="text" class="gap-input" data-answers="is caused" placeholder="(cause)"> by human activity?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-[#fff5f5] border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Simple</span>
+                </div>
+
+                <!-- 3 -->
+                <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">3</span>
+                        <span>Do you think too much money <input type="text" class="gap-input" data-answers="is spent" placeholder="(spend)"> on space exploration?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-white border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Simple</span>
+                </div>
+
+                <!-- 4 -->
+                <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">4</span>
+                        <span>Do you think enough action <input type="text" class="gap-input" data-answers="has been taken" placeholder="(take)"> to protect the environment?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-[#fff5f5] border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Perfect</span>
+                </div>
+
+                <!-- 5 -->
+                <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">5</span>
+                        <span>Do you think stricter laws <input type="text" class="gap-input" data-answers="will be introduced" placeholder="(introduce)"> to control artificial intelligence?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-white border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Future Simple</span>
+                </div>
+
+                <!-- 6 -->
+                <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">6</span>
+                        <span>Do you think privacy <input type="text" class="gap-input" data-answers="has been invaded" placeholder="(invade)"> by modern technology?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-[#fff5f5] border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Perfect</span>
+                </div>
+
+                <!-- 7 -->
+                <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">7</span>
+                        <span>Do you think art <input type="text" class="gap-input" data-answers="is valued" placeholder="(value)"> properly by society today?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-white border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Simple</span>
+                </div>
+
+                <!-- 8 -->
+                <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">8</span>
+                        <span>Do you think traditional cultures <input type="text" class="gap-input" data-answers="is being lost|are being lost" placeholder="(lose)"> because of globalization?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-[#fff5f5] border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Continuous</span>
+                </div>
+
+                <!-- 9 -->
+                <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">9</span>
+                        <span>Do you think healthcare <input type="text" class="gap-input" data-answers="is funded" placeholder="(fund)"> adequately by the government?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-white border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Simple</span>
+                </div>
+
+                <!-- 10 -->
+                <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">10</span>
+                        <span>Do you think endangered species <input type="text" class="gap-input" data-answers="has been protected|have been protected" placeholder="(protect)"> enough by international laws?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-[#fff5f5] border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Perfect</span>
+                </div>
+
+                <!-- 11 -->
+                <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">11</span>
+                        <span>Do you think public transport <input type="text" class="gap-input" data-answers="has been developed" placeholder="(develop)"> sufficiently in major cities?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-white border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Perfect</span>
+                </div>
+
+                <!-- 12 -->
+                <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-2.5 flex-wrap text-sm sm:text-base text-stone-800">
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">12</span>
+                        <span>Do you think renewable energy <input type="text" class="gap-input" data-answers="is being used" placeholder="(use)"> widely in your country?</span>
+                    </div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider bg-[#fff5f5] border border-coral-200 text-rosewood-700 px-3 py-1 rounded-full shrink-0">Present Continuous</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 02: DISTANCING                                    -->
+        <!-- ========================================================= -->
+        <section id="section-02" class="page-view hidden">
+            <div class="sub-panel" id="s2-act2" data-group="s2">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 pb-4 border-b border-coral-200">
+                    <div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Distancing: Academic Panel Debate</h2>
+                        <p class="mt-1 text-stone-600 max-w-none">
+                            Rewrite the following statements in the passive voice, incorporating one of the suggested reporting verbs. Afterwards, use the follow-up questions to debate the ideas presented.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="toggleElement('debate-answer-key', this, 'Show Answer Key', 'Hide Answer Key')" class="px-4 py-2 rounded-full bg-[#ffe3e3] text-[#783f45] border border-coral-300 text-xs font-extrabold uppercase tracking-wider hover:bg-coral-200 transition cursor-pointer">
+                            Show Answer Key
+                        </button>
+                        <button type="button" onclick="clearDebateInputs()" class="px-3.5 py-2 rounded-full bg-white text-stone-600 border border-stone-200 text-xs font-bold uppercase tracking-wider hover:bg-stone-50 transition cursor-pointer">
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Model Example -->
+                <div class="bg-[#fff5f5] border-l-4 border-[#c6535c] rounded-r-2xl p-4 mb-6 text-sm text-stone-700">
+                    <p class="font-bold text-stone-900 mb-1">Example: Exercise improves mental health (<strong class="target-vocab">say</strong>)</p>
+                    <p class="italic"><strong class="text-rosewood-700">It is said that</strong> exercise improves mental health. / Exercise <strong class="text-rosewood-700">is said to improve</strong> mental health.</p>
+                </div>
+
+                <!-- 12 Rewrite Cards with Follow-Up Speaking Questions -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="debate-cards">
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">1.</strong> Social media harms young people's self-esteem (<strong class="target-vocab">warn</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            Should there be a minimum age limit for using social media, or is digital education a better solution?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">2.</strong> Climate change is accelerating (<strong class="target-vocab">believe</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            Who bears more responsibility for slowing it down: individual consumers or large corporations and governments?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">3.</strong> Learning a second language boosts career opportunities (<strong class="target-vocab">claim</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            With AI translation tools improving so quickly, do you think foreign language skills will remain just as valuable in ten years?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">4.</strong> Technology is making us less creative (<strong class="target-vocab">argue</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            Can you think of a way technology has actually made people <em>more</em> creative rather than less?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">5.</strong> Happiness is more important than success in life (<strong class="target-vocab">say</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            To what extent do you think modern society encourages people to confuse success with happiness?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">6.</strong> Reality TV negatively influences society (<strong class="target-vocab">think</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            Why do you think reality shows remain so popular despite all the criticism they receive?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">7.</strong> Social media sometimes improves relationships (<strong class="target-vocab">maintain</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            In your own experience, has staying in touch online strengthened real friendships or replaced deeper conversations?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">8.</strong> Smartphones shortened people's attention spans over the last decade (<strong class="target-vocab">maintain</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            Have you noticed this effect in your own reading, studying, or movie-watching habits?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">9.</strong> Consumer culture has made people less satisfied with what they have. (<strong class="target-vocab">think</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            Is minimalism a realistic alternative for most people, or is it a luxury trend?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">10.</strong> Influencer culture encouraged materialism among teenagers. (<strong class="target-vocab">suspect</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            Should influencers be held to stricter advertising rules than traditional celebrities?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">11.</strong> Modern parenting styles have made children less independent. (<strong class="target-vocab">argue</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            How much freedom did you have growing up compared to children today? Was it better or worse?
+                        </div>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                        <p class="text-stone-800 font-semibold leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">12.</strong> Smartphones reduced face-to-face communication within families in recent years (<strong class="target-vocab">claim</strong>)</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite using passive distancing..."></textarea>
+                        <div class="followup-box">
+                            <span class="font-extrabold uppercase tracking-wider text-rosewood-700 text-[10px] block mb-0.5">Follow-up question</span>
+                            Do you think families should set strict "no-phone" rules during meals and weekends?
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Answer Key -->
+                <div id="debate-answer-key" class="hidden mt-8 bg-[#fff5f5] border-2 border-coral-300 rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-display text-2xl font-bold text-rosewood-700 uppercase">Answer Key — Academic Panel Debate</h4>
+                        <span class="badge-pill m-0">Official Answers</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">1. Social media / self-esteem (warn)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is warned that social media harms young people's self-esteem.</li>
+                                <li>Social media is warned to harm young people's self-esteem.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">2. Climate change (believe)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is believed that climate change is accelerating.</li>
+                                <li>Climate change is believed to be accelerating.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">3. Second language (claim)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is claimed that learning a second language boosts career opportunities.</li>
+                                <li>Learning a second language is claimed to boost career opportunities.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">4. Technology / creative (argue)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is argued that technology is making us less creative.</li>
+                                <li>Technology is argued to be making us less creative.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">5. Happiness / success (say)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is said that happiness is more important than success in life.</li>
+                                <li>Happiness is said to be more important than success in life.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">6. Reality TV (think)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is thought that reality TV negatively influences society.</li>
+                                <li>Reality TV is thought to negatively influence society.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">7. Social media / relationships (maintain)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is maintained that social media sometimes improves relationships.</li>
+                                <li>Social media is maintained to sometimes improve relationships.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">8. Smartphones / attention spans (maintain)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is maintained that smartphones shortened people's attention spans over the last decade.</li>
+                                <li>Smartphones are maintained to have shortened people's attention spans over the last decade.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">9. Consumer culture (think)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is thought that consumer culture has made people less satisfied with what they have.</li>
+                                <li>Consumer culture is thought to have made people less satisfied with what they have.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">10. Influencer culture (suspect)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is suspected that influencer culture encouraged materialism among teenagers.</li>
+                                <li>Influencer culture is suspected to have encouraged materialism among teenagers.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">11. Modern parenting styles (argue)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is argued that modern parenting styles have made children less independent.</li>
+                                <li>Modern parenting styles are argued to have made children less independent.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-xl border border-coral-200">
+                            <p class="font-bold text-rosewood-700 mb-1">12. Smartphones / communication (claim)</p>
+                            <ul class="list-disc list-inside text-stone-700 space-y-0.5">
+                                <li>It is claimed that smartphones reduced face-to-face communication within families in recent years.</li>
+                                <li>Smartphones are claimed to have reduced face-to-face communication within families in recent years.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 03: HAVE SOMETHING DONE                           -->
+        <!-- ========================================================= -->
+        <section id="section-03" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Have / Get Something Done: Interview</h2>
+                <p class="mt-1 text-stone-600 max-w-none">
+                    Work in pairs/groups. Take turns to ask each other the following questions. You need to use the <strong class="target-vocab">target structure</strong> in your answers.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Everyday life -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-3.5">
+                        <h3 class="font-display text-xl font-bold uppercase tracking-wide">Everyday Life</h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">When was the last time you <strong class="target-vocab">had your hair cut</strong>? Did you like the result?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">Have you ever <strong class="target-vocab">got your phone repaired</strong> instead of buying a new one? What happened?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">What do you usually <strong class="target-vocab">have done</strong> at the dentist's? How often?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">When did you last <strong class="target-vocab">get your house/apartment cleaned</strong> professionally? Was it worth it?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Past experiences -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-rosewood-600 text-white px-6 py-3.5">
+                        <h3 class="font-display text-xl font-bold uppercase tracking-wide">Past Experiences</h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">Have you ever <strong class="target-vocab">had your photo taken</strong> for something official or professional?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">Have you ever <strong class="target-vocab">got something stolen</strong> and had to <strong class="target-vocab">get it replaced</strong>?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">What's the most expensive thing you've ever <strong class="target-vocab">had repaired</strong>?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Future plans -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-coral-300 text-stone-900 px-6 py-3.5">
+                        <h3 class="font-display text-xl font-bold uppercase tracking-wide">Future Plans</h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">If money weren't an issue, what three things would you <strong class="target-vocab">get done</strong> for you every week?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">Do you think you'll <strong class="target-vocab">have any renovations done</strong> in your home in the near future?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Hypotheticals / opinions -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="bg-rosewood-600 text-white px-6 py-3.5">
+                        <h3 class="font-display text-xl font-bold uppercase tracking-wide">Hypotheticals / Opinions</h3>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">Some people <strong class="target-vocab">get cosmetic surgery done</strong>. What's your opinion about this?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-100 rounded-2xl p-4">
+                            <p class="text-stone-800 text-sm sm:text-base leading-relaxed">Would you rather <strong class="target-vocab">get your shopping delivered</strong> or always do it yourself? Why?</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(section => {
+                section.classList.toggle('hidden', section.id !== sectionId);
+            });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function toggleElement(id, btn, showLabel, hideLabel) {
+            const el = document.getElementById(id);
+            const isHidden = el.classList.toggle('hidden');
+            btn.textContent = isHidden ? showLabel : hideLabel;
+        }
+
+        function normalizeAnswer(str) {
+            return str.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        const STORAGE_KEY = 'passive_workshop_responses_v1';
+
+        function saveAllInputs() {
+            const data = { gaps: [], notes: [] };
+            document.querySelectorAll('#passive-exercises .gap-input').forEach((input, idx) => {
+                data.gaps.push({ idx, value: input.value });
+            });
+            document.querySelectorAll('textarea.note-input').forEach((ta, idx) => {
+                data.notes.push({ idx, value: ta.value });
+            });
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function loadAllInputs() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (Array.isArray(data.gaps)) {
+                    const gaps = document.querySelectorAll('#passive-exercises .gap-input');
+                    data.gaps.forEach(item => {
+                        if (gaps[item.idx]) gaps[item.idx].value = item.value || '';
+                    });
+                }
+                if (Array.isArray(data.notes)) {
+                    const notes = document.querySelectorAll('textarea.note-input');
+                    data.notes.forEach(item => {
+                        if (notes[item.idx]) notes[item.idx].value = item.value || '';
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function checkPassiveAnswers() {
+            const inputs = document.querySelectorAll('#passive-exercises .gap-input');
+            let correctCount = 0;
+            let emptyOrWrongCount = 0;
+            inputs.forEach(input => {
+                const userVal = normalizeAnswer(input.value);
+                const rawValid = input.dataset.answers.split('|');
+                const validAnswers = rawValid.map(normalizeAnswer);
+                const primaryAnswer = rawValid[0];
+
+                const alreadyRevealedEmpty = input.classList.contains('incorrect') && input.dataset.revealedEmpty === 'true' && userVal === normalizeAnswer(primaryAnswer);
+
+                input.classList.remove('correct', 'incorrect');
+                if (userVal === '') {
+                    input.value = primaryAnswer;
+                    input.dataset.revealedEmpty = 'true';
+                    input.classList.add('incorrect');
+                    emptyOrWrongCount++;
+                } else if (alreadyRevealedEmpty) {
+                    input.classList.add('incorrect');
+                    emptyOrWrongCount++;
+                } else if (validAnswers.includes(userVal)) {
+                    delete input.dataset.revealedEmpty;
+                    input.classList.add('correct');
+                    correctCount++;
+                } else {
+                    delete input.dataset.revealedEmpty;
+                    input.classList.add('incorrect');
+                    emptyOrWrongCount++;
+                }
+            });
+            saveAllInputs();
+            const banner = document.getElementById('passive-score-banner');
+            banner.classList.remove('hidden');
+            banner.textContent = `Score: ${correctCount} / ${inputs.length} correct (${emptyOrWrongCount} empty or incorrect answer(s) shown in red).`;
+        }
+
+        function resetPassiveInputs() {
+            document.querySelectorAll('#passive-exercises .gap-input').forEach(input => {
+                input.value = '';
+                delete input.dataset.revealedEmpty;
+                input.classList.remove('correct', 'incorrect');
+            });
+            document.getElementById('passive-score-banner').classList.add('hidden');
+            saveAllInputs();
+        }
+
+        function clearDebateInputs() {
+            document.querySelectorAll('#debate-cards textarea.note-input').forEach(ta => {
+                ta.value = '';
+            });
+            saveAllInputs();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAllInputs();
+            document.querySelectorAll('#passive-exercises .gap-input, textarea.note-input').forEach(el => {
+                el.addEventListener('input', saveAllInputs);
+            });
+            showSection('section-01');
+        });
+    </script>
+</body>
+</html>

@@ -308,7 +308,7 @@
             <blockquote class="sarah-quote mb-4">
                 "Everyone in town thought Sarah was poor, struggling to pay her bills, but the truth was far more surprising..."
             </blockquote>
-            <textarea rows="4" class="w-full rounded-2xl border border-coral-200 bg-white p-4 text-sm focus:outline-none focus:border-rosewood-600" placeholder="Write your pair story notes here..."></textarea>
+            <textarea id="secret-millionaire-notes" rows="4" class="w-full rounded-2xl border border-coral-200 bg-white p-4 text-sm focus:outline-none focus:border-rosewood-600" placeholder="Write your pair story notes here..."></textarea>
         </section>
 
         <!-- 03 Idioms related to money -->
@@ -459,6 +459,8 @@
     </main>
 
     <script>
+        const STORY_STORAGE_KEY = 'secretMillionaireStoryNotes';
+
         function showSection(sectionId) {
             document.querySelectorAll('main .page-view').forEach(s => s.classList.toggle('hidden', s.id !== sectionId));
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
@@ -468,10 +470,25 @@
             });
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
+
         function toggleChip(el) {
             el.classList.toggle('is-selected');
         }
-        document.addEventListener('DOMContentLoaded', () => showSection('section-01'));
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('section-01');
+
+            const storyBox = document.getElementById('secret-millionaire-notes');
+            if (storyBox) {
+                const savedNotes = localStorage.getItem(STORY_STORAGE_KEY);
+                if (savedNotes !== null) {
+                    storyBox.value = savedNotes;
+                }
+                storyBox.addEventListener('input', () => {
+                    localStorage.setItem(STORY_STORAGE_KEY, storyBox.value);
+                });
+            }
+        });
     </script>
 </body>
 </html>

@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparisons - Advanced Grammar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+
+        /* Main 2-part navigation tabs */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .75rem;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .9rem 1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .95rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 640px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        /* Sub-navigation pills */
+        .sub-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .55rem;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #ffe3e3;
+        }
+        .sub-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .55rem 1rem;
+            border-radius: 9999px;
+            border: 1.5px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .18s ease;
+        }
+        .sub-tab-btn:hover { border-color: #c6535c; background: #ffe3e3; }
+        .sub-tab-btn.active { background: #783f45; border-color: #783f45; color: #fff; box-shadow: 0 4px 12px rgba(120, 63, 69, .22); }
+
+        /* Target vocabulary pill */
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            text-decoration: none;
+            border-bottom: 0;
+            padding: 0.08em 0.3em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        /* Selectable vocabulary checklist chips */
+        .vocab-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .35rem .7rem;
+            border-radius: 9999px;
+            border: 1.5px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-size: .8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .16s ease;
+        }
+        .vocab-chip.checked {
+            background: #783f45;
+            border-color: #783f45;
+            color: #fff;
+        }
+
+        /* Clean inputs */
+        .note-input {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #ffc9c9;
+            border-radius: .75rem;
+            padding: .55rem .75rem;
+            font-size: .875rem;
+            line-height: 1.45;
+            color: #1b1e2b;
+            outline: none;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .note-input:focus {
+            border-color: #783f45;
+            box-shadow: 0 0 0 3px rgba(120, 63, 69, .1);
+        }
+
+        /* Match select */
+        .match-select {
+            background: #fff5f5;
+            border: 1.5px solid #ffc9c9;
+            color: #783f45;
+            font-weight: 700;
+            border-radius: .65rem;
+            padding: .35rem .6rem;
+            font-size: .85rem;
+            outline: none;
+            cursor: pointer;
+        }
+        .match-select.correct { background: #ecfdf5; border-color: #059669; color: #065f46; }
+        .match-select.incorrect { background: #fee2e2; border: 2px solid #b91c1c; color: #7f1d1d; }
+    </style>
+</head>
+<body class="bg-[#fdf8f7] text-stone-800 font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <!-- Banner -->
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack · Advanced Grammar</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Comparisons</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Domínguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <!-- Primary 2-Section Navigation -->
+        <nav class="nav-tabs" role="tablist" aria-label="Comparisons speaking sections">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Modifiers in Comparisons</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>So &amp; Such</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 01: MODIFIERS IN COMPARISONS                      -->
+        <!-- ========================================================= -->
+        <section id="section-01" class="page-view">
+            <div class="mb-6 pb-4 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Modifiers in Comparisons</h2>
+            </div>
+
+            <!-- Sub-tabs -->
+            <div class="sub-nav" role="tablist" aria-label="Modifiers activities">
+                <button type="button" class="sub-tab-btn active" data-group="s1" data-sub="s1-as" onclick="showSubActivity('s1', 's1-as')">
+                    1 · As ... As Challenge
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s1" data-sub="s1-battle" onclick="showSubActivity('s1', 's1-battle')">
+                    2 · Battle of Opinions
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s1" data-sub="s1-rank" onclick="showSubActivity('s1', 's1-rank')">
+                    3 · The Ultimate Rankings
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s1" data-sub="s1-ref" onclick="showSubActivity('s1', 's1-ref')">
+                    4 · Activation
+                </button>
+            </div>
+
+            <!-- 1.1 Reference & Activation -->
+            <div id="s1-ref" class="sub-panel hidden" data-group="s1">
+                <!-- Modifiers Reference Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <h3 class="font-display text-lg font-bold text-rosewood-700 uppercase mb-2">As ... As</h3>
+                        <ul class="list-disc list-inside text-sm text-stone-700 space-y-1">
+                            <li>easily, equally, almost, just, nearly, not quite</li>
+                            <li>nowhere near, not nearly</li>
+                            <li>half, twice, three times, etc.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <h3 class="font-display text-lg font-bold text-rosewood-700 uppercase mb-2">Like</h3>
+                        <p class="text-sm text-stone-700">a bit, a little, somewhat, rather, a lot, nothing, etc.</p>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <h3 class="font-display text-lg font-bold text-rosewood-700 uppercase mb-2">Superlatives</h3>
+                        <ul class="list-disc list-inside text-sm text-stone-700 space-y-1">
+                            <li><strong>by far / easily</strong> for a big difference</li>
+                            <li><strong>nearly / almost / just about</strong> for a small difference</li>
+                        </ul>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <h3 class="font-display text-lg font-bold text-rosewood-700 uppercase mb-2">The ... The</h3>
+                        <p class="text-sm text-stone-700">Correlative comparative structures (e.g., <em>the more gadgets people have, the happier...</em>).</p>
+                    </div>
+                </div>
+
+                <!-- Activation Task 1 -->
+                <div class="bg-white border border-coral-200 rounded-3xl p-6 mb-6">
+                    <span class="badge-pill">Activation · Task 1</span>
+                    <p class="text-sm text-stone-600 mb-4">Choose one item from the list and write four sentences. Discuss your answers. Give reasons for your opinions.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-sm">
+                        <div class="bg-[#fff5f5] p-4 rounded-2xl border border-coral-100">
+                            <p class="font-bold text-rosewood-700 mb-1">Three types of dance</p>
+                            <p class="text-stone-700">e.g. salsa, tango, ballet; fast/slow, easy/hard, cheap/expensive</p>
+                        </div>
+                        <div class="bg-[#fff5f5] p-4 rounded-2xl border border-coral-100">
+                            <p class="font-bold text-rosewood-700 mb-1">Three types of music</p>
+                            <p class="text-stone-700">e.g. rap, jazz, opera; interesting/boring, noisy/quiet</p>
+                        </div>
+                        <div class="bg-[#fff5f5] p-4 rounded-2xl border border-coral-100">
+                            <p class="font-bold text-rosewood-700 mb-1">Three types of food</p>
+                            <p class="text-stone-700">e.g. Italian, French, Chinese; spicy/mild, tasty/bland, light/heavy</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rosewood-700">Your Sentences</span>
+                        <button type="button" onclick="clearBox('activation-task-1')" class="px-3 py-1 rounded-full bg-[#fff5f5] text-[#783f45] border border-coral-200 text-xs font-bold hover:bg-coral-100 transition cursor-pointer">
+                            Clear
+                        </button>
+                    </div>
+                    <textarea id="activation-task-1" rows="4" class="note-input persist-input" placeholder="Write your four comparative sentences here..."></textarea>
+                </div>
+
+                <!-- Activation Task 2 -->
+                <div class="bg-white border border-coral-200 rounded-3xl p-6">
+                    <span class="badge-pill">Activation · Task 2</span>
+                    <p class="text-sm text-stone-600 mb-3">
+                        Write a short paragraph comparing the lifestyles of people in your country nowadays and when your grandparents were young. Use different comparative structures.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4 text-xs font-semibold text-rosewood-700">
+                        <span class="bg-[#fff5f5] border border-coral-200 px-3 py-1 rounded-full">education and jobs</span>
+                        <span class="bg-[#fff5f5] border border-coral-200 px-3 py-1 rounded-full">free time</span>
+                        <span class="bg-[#fff5f5] border border-coral-200 px-3 py-1 rounded-full">transport</span>
+                        <span class="bg-[#fff5f5] border border-coral-200 px-3 py-1 rounded-full">entertainment</span>
+                        <span class="bg-[#fff5f5] border border-coral-200 px-3 py-1 rounded-full">family life</span>
+                        <span class="bg-[#fff5f5] border border-coral-200 px-3 py-1 rounded-full">life expectancy and health</span>
+                    </div>
+                    <div class="bg-[#fff5f5] border-l-4 border-[#c6535c] rounded-r-2xl p-4 mb-4 text-sm text-stone-700 italic">
+                        "When my grandparents were young, most people had a much harder life than they do now, because they didn't have nearly as many technological devices as our generation, for instance cars and washing machines which make life a lot easier. However, it's not necessarily true that the more gadgets people have, the happier they become. For example..."
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rosewood-700">Your Paragraph</span>
+                        <button type="button" onclick="clearBox('activation-task-2')" class="px-3 py-1 rounded-full bg-[#fff5f5] text-[#783f45] border border-coral-200 text-xs font-bold hover:bg-coral-100 transition cursor-pointer">
+                            Clear
+                        </button>
+                    </div>
+                    <textarea id="activation-task-2" rows="5" class="note-input persist-input" placeholder="Draft your comparison paragraph..."></textarea>
+                </div>
+            </div>
+
+            <!-- 1.2 Battle of Opinions -->
+            <div id="s1-battle" class="sub-panel hidden" data-group="s1">
+                <div class="mb-6">
+                    <span class="badge-pill">Comparatives + Intensifiers</span>
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Battle of Opinions</h3>
+                    <p class="mt-1 text-stone-600">
+                        Work in pairs or small groups. Choose one topic from the list below and argue your position using at least 3 different comparative structures. Challenge your partner's opinion with another comparison.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">1. City life vs. countryside life</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">2. Online learning vs. classroom learning</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">3. Summer holidays vs. winter holidays</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">4. AI vs. humans in the workplace</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">5. Watching TV series vs. watching films</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">6. Public transport vs. driving a car</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">7. Living alone vs. living with flatmates/family</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">8. Exercising at the gym vs. exercising outdoors</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">9. Early mornings vs. late nights</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">10. Online shopping vs. shopping in stores</div>
+                    </div>
+
+                    <div class="bg-white border border-coral-200 rounded-3xl overflow-hidden shadow-sm">
+                        <div class="bg-coral-300 text-stone-900 px-5 py-3">
+                            <h4 class="font-display text-lg font-bold uppercase">Target Structures</h4>
+                        </div>
+                        <div class="p-5 text-sm text-stone-700 space-y-3">
+                            <p><strong class="target-vocab">Modifiers with comparatives</strong> (far, much, a lot, slightly, a little, a bit, etc.)</p>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100 italic space-y-1.5">
+                                <p>"City life is much more stressful than living in the countryside."</p>
+                                <p>"Online learning is a lot more flexible than traditional lessons."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.3 As ... As Challenge -->
+            <div id="s1-as" class="sub-panel" data-group="s1">
+                <div class="mb-6">
+                    <span class="badge-pill">Equality</span>
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">As ... As Challenge</h3>
+                    <p class="mt-1 text-stone-600">
+                        Work in pairs/groups. Take turns describing one of the prompts below. You must compare it to something else using <strong class="target-vocab">as...as</strong> structures. Your partner must ask a follow-up question and keep the conversation going.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">Your last holiday</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">A teacher or boss you had</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">Your favourite meal</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">A film you recently watched</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">A sport you enjoy (or dislike)</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">A friend or family member</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">A city you've visited</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">A flight/train journey you remember</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">A film that disappointed you</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800">A TV series you binge-watched</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-medium text-stone-800 sm:col-span-2">A famous celebrity</div>
+                    </div>
+
+                    <div class="bg-white border border-coral-200 rounded-3xl overflow-hidden shadow-sm">
+                        <div class="bg-rosewood-600 text-white px-5 py-3">
+                            <h4 class="font-display text-lg font-bold uppercase">Target Checklist</h4>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-2">Modifiers with as...as</p>
+                                <div class="flex flex-wrap gap-1.5" id="as-chips">
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">easily</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">nowhere near</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">equally</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">almost</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">just</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">nearly</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">half</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">twice</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">three times</button>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-2">Modifiers with like</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">a bit</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">a little</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">somewhat</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">rather</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">a lot</button>
+                                    <button type="button" class="vocab-chip" onclick="toggleChip(this)">nothing</button>
+                                </div>
+                            </div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100 text-xs italic text-stone-700 space-y-1">
+                                <p>"My last holiday was nowhere near as relaxing as I hoped."</p>
+                                <p>"Really? Mine was equally as exhausting as work!"</p>
+                                <p>"The film is nothing like I had imagined."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.4 The Ultimate Rankings -->
+            <div id="s1-rank" class="sub-panel hidden" data-group="s1">
+                <div class="mb-6">
+                    <span class="badge-pill">Superlatives &amp; Degree Modifiers</span>
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">The Ultimate Rankings</h3>
+                    <p class="mt-1 text-stone-600">
+                        In groups, rank the items in the category. Defend your ranking using at least two different target structures. At the end, compare your ranking with another group and argue your case.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">The best inventions of the 20th century</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">The most overrated films/series</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">The most dangerous sports</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">The worst habits of modern life</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">The most useful apps</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">The most beautiful countries to visit</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">The most important historical figure</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800">The most influential artist/athlete</div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-3.5 text-sm font-semibold text-stone-800 sm:col-span-2">The worst chores at home</div>
+                    </div>
+
+                    <div class="bg-white border border-coral-200 rounded-3xl overflow-hidden shadow-sm">
+                        <div class="bg-coral-300 text-stone-900 px-5 py-3">
+                            <h4 class="font-display text-lg font-bold uppercase">Target Structures</h4>
+                        </div>
+                        <div class="p-5 text-sm text-stone-700 space-y-3">
+                            <p><strong class="target-vocab">Modifiers with superlatives</strong> (by far, easily, nearly, almost, etc.)</p>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100 italic">
+                                "The smartphone is by far the most revolutionary invention."
+                            </div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-rosewood-700">Top 3 Notes</span>
+                                <button type="button" onclick="clearBox('rank-notes')" class="px-2.5 py-0.5 rounded-full bg-[#fff5f5] text-[#783f45] border border-coral-200 text-[11px] font-bold hover:bg-coral-100 transition cursor-pointer">
+                                    Clear
+                                </button>
+                            </div>
+                            <textarea id="rank-notes" rows="4" class="note-input persist-input" placeholder="Jot down your group's top 3 ranking..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 02: SO & SUCH                                     -->
+        <!-- ========================================================= -->
+        <section id="section-02" class="page-view hidden">
+            <div class="mb-6 pb-4 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">So &amp; Such</h2>
+            </div>
+
+            <!-- Sub-tabs -->
+            <div class="sub-nav" role="tablist" aria-label="So and Such activities">
+                <button type="button" class="sub-tab-btn active" data-group="s2" data-sub="s2-match" onclick="showSubActivity('s2', 's2-match')">
+                    1 · Matching Questions
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s2" data-sub="s2-speak" onclick="showSubActivity('s2', 's2-speak')">
+                    2 · Story Prompts
+                </button>
+            </div>
+            <!-- 2.1 Matching Questions -->
+            <div id="s2-match" class="sub-panel" data-group="s2">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Complete &amp; Match the Questions</h3>
+                        <p class="mt-1 text-stone-600">Open each dropdown to choose the matching ending. Once completed, read the full questions aloud to discuss them with a partner.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button type="button" onclick="checkMatching()" class="px-4 py-2 rounded-full bg-[#783f45] text-white text-xs font-extrabold uppercase tracking-wider hover:bg-[#5f2f34] transition cursor-pointer">
+                            Check Answers
+                        </button>
+                        <button type="button" onclick="resetMatching()" class="px-4 py-2 rounded-full bg-white text-stone-700 border border-stone-300 text-xs font-extrabold uppercase tracking-wider hover:bg-stone-50 transition cursor-pointer">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div id="match-score" class="hidden mb-4 p-3.5 rounded-2xl bg-[#fff5f5] border border-coral-200 text-sm font-bold text-rosewood-700"></div>
+
+                <div class="space-y-3" id="match-rows">
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="text-sm font-semibold text-stone-800 md:w-1/2">1. Have you ever felt so</span>
+                        <select class="match-select flex-1" data-answer="h" aria-label="Ending for question 1">
+                            <option value="">Choose an ending...</option>
+                            <option value="a">a. massive salaries in comparison to other hard-working people?</option>
+                            <option value="b">b. popular in the short time since it was invented?</option>
+                            <option value="c">c. stressful that most people find it difficult to relax?</option>
+                            <option value="d">d. a big difference in TV coverage between men's sport and women's sport?</option>
+                            <option value="e">e. as politicians and TV stars make good role models for young people?</option>
+                            <option value="f">f. many people choose their partner by how they look?</option>
+                            <option value="g">g. much attention to the private lives of celebrities?</option>
+                            <option value="h">h. worried or excited about something that you couldn't sleep?</option>
+                        </select>
+                    </div>
+                    <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="text-sm font-semibold text-stone-800 md:w-1/2">2. Do you think it's fair that there's such</span>
+                        <select class="match-select flex-1" data-answer="d" aria-label="Ending for question 2">
+                            <option value="">Choose an ending...</option>
+                            <option value="a">a. massive salaries in comparison to other hard-working people?</option>
+                            <option value="b">b. popular in the short time since it was invented?</option>
+                            <option value="c">c. stressful that most people find it difficult to relax?</option>
+                            <option value="d">d. a big difference in TV coverage between men's sport and women's sport?</option>
+                            <option value="e">e. as politicians and TV stars make good role models for young people?</option>
+                            <option value="f">f. many people choose their partner by how they look?</option>
+                            <option value="g">g. much attention to the private lives of celebrities?</option>
+                            <option value="h">h. worried or excited about something that you couldn't sleep?</option>
+                        </select>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="text-sm font-semibold text-stone-800 md:w-1/2">3. Why do so</span>
+                        <select class="match-select flex-1" data-answer="f" aria-label="Ending for question 3">
+                            <option value="">Choose an ending...</option>
+                            <option value="a">a. massive salaries in comparison to other hard-working people?</option>
+                            <option value="b">b. popular in the short time since it was invented?</option>
+                            <option value="c">c. stressful that most people find it difficult to relax?</option>
+                            <option value="d">d. a big difference in TV coverage between men's sport and women's sport?</option>
+                            <option value="e">e. as politicians and TV stars make good role models for young people?</option>
+                            <option value="f">f. many people choose their partner by how they look?</option>
+                            <option value="g">g. much attention to the private lives of celebrities?</option>
+                            <option value="h">h. worried or excited about something that you couldn't sleep?</option>
+                        </select>
+                    </div>
+                    <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="text-sm font-semibold text-stone-800 md:w-1/2">4. Why has the Internet become so</span>
+                        <select class="match-select flex-1" data-answer="b" aria-label="Ending for question 4">
+                            <option value="">Choose an ending...</option>
+                            <option value="a">a. massive salaries in comparison to other hard-working people?</option>
+                            <option value="b">b. popular in the short time since it was invented?</option>
+                            <option value="c">c. stressful that most people find it difficult to relax?</option>
+                            <option value="d">d. a big difference in TV coverage between men's sport and women's sport?</option>
+                            <option value="e">e. as politicians and TV stars make good role models for young people?</option>
+                            <option value="f">f. many people choose their partner by how they look?</option>
+                            <option value="g">g. much attention to the private lives of celebrities?</option>
+                            <option value="h">h. worried or excited about something that you couldn't sleep?</option>
+                        </select>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="text-sm font-semibold text-stone-800 md:w-1/2">5. Why do the media pay so</span>
+                        <select class="match-select flex-1" data-answer="g" aria-label="Ending for question 5">
+                            <option value="">Choose an ending...</option>
+                            <option value="a">a. massive salaries in comparison to other hard-working people?</option>
+                            <option value="b">b. popular in the short time since it was invented?</option>
+                            <option value="c">c. stressful that most people find it difficult to relax?</option>
+                            <option value="d">d. a big difference in TV coverage between men's sport and women's sport?</option>
+                            <option value="e">e. as politicians and TV stars make good role models for young people?</option>
+                            <option value="f">f. many people choose their partner by how they look?</option>
+                            <option value="g">g. much attention to the private lives of celebrities?</option>
+                            <option value="h">h. worried or excited about something that you couldn't sleep?</option>
+                        </select>
+                    </div>
+                    <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="text-sm font-semibold text-stone-800 md:w-1/2">6. Is it right that some sportspeople receive such</span>
+                        <select class="match-select flex-1" data-answer="a" aria-label="Ending for question 6">
+                            <option value="">Choose an ending...</option>
+                            <option value="a">a. massive salaries in comparison to other hard-working people?</option>
+                            <option value="b">b. popular in the short time since it was invented?</option>
+                            <option value="c">c. stressful that most people find it difficult to relax?</option>
+                            <option value="d">d. a big difference in TV coverage between men's sport and women's sport?</option>
+                            <option value="e">e. as politicians and TV stars make good role models for young people?</option>
+                            <option value="f">f. many people choose their partner by how they look?</option>
+                            <option value="g">g. much attention to the private lives of celebrities?</option>
+                            <option value="h">h. worried or excited about something that you couldn't sleep?</option>
+                        </select>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="text-sm font-semibold text-stone-800 md:w-1/2">7. Do people such</span>
+                        <select class="match-select flex-1" data-answer="e" aria-label="Ending for question 7">
+                            <option value="">Choose an ending...</option>
+                            <option value="a">a. massive salaries in comparison to other hard-working people?</option>
+                            <option value="b">b. popular in the short time since it was invented?</option>
+                            <option value="c">c. stressful that most people find it difficult to relax?</option>
+                            <option value="d">d. a big difference in TV coverage between men's sport and women's sport?</option>
+                            <option value="e">e. as politicians and TV stars make good role models for young people?</option>
+                            <option value="f">f. many people choose their partner by how they look?</option>
+                            <option value="g">g. much attention to the private lives of celebrities?</option>
+                            <option value="h">h. worried or excited about something that you couldn't sleep?</option>
+                        </select>
+                    </div>
+                    <div class="bg-white border border-coral-200 rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-3">
+                        <span class="text-sm font-semibold text-stone-800 md:w-1/2">8. Do you agree that modern life is so</span>
+                        <select class="match-select flex-1" data-answer="c" aria-label="Ending for question 8">
+                            <option value="">Choose an ending...</option>
+                            <option value="a">a. massive salaries in comparison to other hard-working people?</option>
+                            <option value="b">b. popular in the short time since it was invented?</option>
+                            <option value="c">c. stressful that most people find it difficult to relax?</option>
+                            <option value="d">d. a big difference in TV coverage between men's sport and women's sport?</option>
+                            <option value="e">e. as politicians and TV stars make good role models for young people?</option>
+                            <option value="f">f. many people choose their partner by how they look?</option>
+                            <option value="g">g. much attention to the private lives of celebrities?</option>
+                            <option value="h">h. worried or excited about something that you couldn't sleep?</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.3 Speaking Activity -->
+            <div id="s2-speak" class="sub-panel hidden" data-group="s2">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">So &amp; Such: Story Prompts</h3>
+                    <p class="mt-1 text-stone-600">
+                        You are going to tell each other short anecdotes completing the prompts below. Take turns choosing one prompt at a time and speak for 1–2 minutes. Listen carefully to your partner and ask one follow-up question after each story.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">1</span>
+                        <p class="text-sm text-stone-800">I'll tell you about a holiday that was <strong class="target-vocab">so/such</strong> ...... that....</p>
+                    </div>
+                    <div class="bg-white border border-coral-200 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">2</span>
+                        <p class="text-sm text-stone-800">I'll tell you about a teacher or boss that I'll never forget because he/she was <strong class="target-vocab">so/such</strong>....</p>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">3</span>
+                        <p class="text-sm text-stone-800">I'll tell you about a place that completely exceeded expectations as it was <strong class="target-vocab">so/such</strong>...</p>
+                    </div>
+                    <div class="bg-white border border-coral-200 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">4</span>
+                        <p class="text-sm text-stone-800">I'll tell you about a film or series that was <strong class="target-vocab">so/such</strong>... that...</p>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">5</span>
+                        <p class="text-sm text-stone-800">I'll tell you about a situation was <strong class="target-vocab">so/such</strong>... that...</p>
+                    </div>
+                    <div class="bg-white border border-coral-200 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">6</span>
+                        <p class="text-sm text-stone-800">I'll tell you about a decision whose consequeneces were <strong class="target-vocab">so/such</strong>...</p>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-full bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">7</span>
+                        <p class="text-sm text-stone-800">I'll tell you about a performance that left me speechless becasue it was <strong class="target-vocab">so/such</strong>...</p>
+                    </div>
+                    <div class="bg-white border border-coral-200 rounded-2xl p-4 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">8</span>
+                        <p class="text-sm text-stone-800">I'll tell you about a meeting that was <strong class="target-vocab">so/such</strong>... that...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(section => {
+                section.classList.toggle('hidden', section.id !== sectionId);
+            });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function showSubActivity(group, subId) {
+            document.querySelectorAll(`.sub-panel[data-group="${group}"]`).forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== subId);
+            });
+            document.querySelectorAll(`.sub-tab-btn[data-group="${group}"]`).forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.sub === subId);
+            });
+        }
+
+        function toggleChip(btn) {
+            btn.classList.toggle('checked');
+        }
+
+        function toggleElement(id, btn, showLabel, hideLabel) {
+            const el = document.getElementById(id);
+            const isHidden = el.classList.toggle('hidden');
+            btn.textContent = isHidden ? showLabel : hideLabel;
+        }
+
+        function checkMatching() {
+            const selects = document.querySelectorAll('#match-rows .match-select');
+            let correct = 0;
+            let wrongOrEmpty = 0;
+            selects.forEach(sel => {
+                const expected = sel.dataset.answer;
+                const alreadyRevealedWrong = sel.classList.contains('incorrect') && sel.value === expected;
+                sel.classList.remove('correct', 'incorrect');
+                if (alreadyRevealedWrong) {
+                    sel.classList.add('incorrect');
+                    wrongOrEmpty++;
+                } else if (sel.value === expected) {
+                    sel.classList.add('correct');
+                    correct++;
+                } else {
+                    sel.value = expected;
+                    sel.classList.add('incorrect');
+                    wrongOrEmpty++;
+                }
+            });
+            const score = document.getElementById('match-score');
+            score.classList.remove('hidden');
+            score.textContent = `Score: ${correct} / ${selects.length} matched correctly. ${wrongOrEmpty} wrong or empty gap(s) are shown in red with the correct answer.`;
+        }
+
+        function showAnswersInGaps() {
+            const selects = document.querySelectorAll('#match-rows .match-select');
+            selects.forEach(sel => {
+                sel.value = sel.dataset.answer;
+                sel.classList.remove('incorrect');
+                sel.classList.add('correct');
+            });
+            const score = document.getElementById('match-score');
+            score.classList.remove('hidden');
+            score.textContent = `Showing all ${selects.length} answers. Read the full questions aloud to discuss.`;
+        }
+
+        function resetMatching() {
+            const selects = document.querySelectorAll('#match-rows .match-select');
+            selects.forEach(sel => {
+                sel.value = '';
+                sel.classList.remove('correct', 'incorrect');
+            });
+            const score = document.getElementById('match-score');
+            score.classList.add('hidden');
+            score.textContent = '';
+        }
+
+        const STORAGE_PREFIX = 'comparisons_workshop_v7_';
+
+        function clearBox(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.value = '';
+            try {
+                localStorage.removeItem(STORAGE_PREFIX + 'input_' + id);
+            } catch (e) {}
+        }
+
+        function saveState() {
+            try {
+                document.querySelectorAll('.persist-input').forEach(el => {
+                    if (el.id) {
+                        localStorage.setItem(STORAGE_PREFIX + 'input_' + el.id, el.value);
+                    }
+                });
+                const matchVals = Array.from(document.querySelectorAll('#match-rows .match-select')).map(sel => sel.value);
+                localStorage.setItem(STORAGE_PREFIX + 'match_vals', JSON.stringify(matchVals));
+
+                const chipStates = Array.from(document.querySelectorAll('.vocab-chip')).map(btn => btn.classList.contains('checked'));
+                localStorage.setItem(STORAGE_PREFIX + 'chip_states', JSON.stringify(chipStates));
+            } catch (e) {}
+        }
+
+        function restoreState() {
+            try {
+                document.querySelectorAll('.persist-input').forEach(el => {
+                    if (el.id) {
+                        const saved = localStorage.getItem(STORAGE_PREFIX + 'input_' + el.id);
+                        if (saved !== null) el.value = saved;
+                    }
+                });
+                const matchRaw = localStorage.getItem(STORAGE_PREFIX + 'match_vals');
+                if (matchRaw) {
+                    const vals = JSON.parse(matchRaw);
+                    document.querySelectorAll('#match-rows .match-select').forEach((sel, idx) => {
+                        if (vals[idx]) sel.value = vals[idx];
+                    });
+                }
+                const chipRaw = localStorage.getItem(STORAGE_PREFIX + 'chip_states');
+                if (chipRaw) {
+                    const states = JSON.parse(chipRaw);
+                    document.querySelectorAll('.vocab-chip').forEach((btn, idx) => {
+                        if (states[idx]) btn.classList.add('checked');
+                    });
+                }
+            } catch (e) {}
+        }
+
+        const origToggleChip = toggleChip;
+        toggleChip = function(btn) {
+            origToggleChip(btn);
+            saveState();
+        };
+
+        const origResetMatching = resetMatching;
+        resetMatching = function() {
+            origResetMatching();
+            saveState();
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('section-01');
+            restoreState();
+            document.querySelectorAll('.persist-input').forEach(el => {
+                el.addEventListener('input', saveState);
+            });
+            document.querySelectorAll('#match-rows .match-select').forEach(sel => {
+                sel.addEventListener('change', saveState);
+            });
+        });
+    </script>
+</body>
+</html>

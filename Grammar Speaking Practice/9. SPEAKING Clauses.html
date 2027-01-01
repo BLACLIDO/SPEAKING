@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clauses - Advanced Grammar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+
+        /* Main 2-part navigation tabs */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .75rem;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .9rem 1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .95rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 640px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        /* Sub-navigation pills */
+        .sub-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .55rem;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #ffe3e3;
+        }
+        .sub-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .55rem 1rem;
+            border-radius: 9999px;
+            border: 1.5px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .18s ease;
+        }
+        .sub-tab-btn:hover { border-color: #c6535c; background: #ffe3e3; }
+        .sub-tab-btn.active { background: #783f45; border-color: #783f45; color: #fff; box-shadow: 0 4px 12px rgba(120, 63, 69, .22); }
+
+        /* Target vocabulary pill */
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            text-decoration: none;
+            border-bottom: 0;
+            padding: 0.08em 0.3em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        /* Non-clickable highlighted vocabulary chips (no border) */
+        .vocab-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .35rem .75rem;
+            border-radius: 9999px;
+            border: none;
+            background: #ffe3e3;
+            color: #783f45;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        /* Highlighted vocabulary inside reference boxes (no border line, kept compact to fit on one line) */
+        .vocab-box-item {
+            display: inline-flex;
+            align-items: center;
+            padding: .28rem .55rem;
+            border-radius: .5rem;
+            background: #ffe3e3;
+            border: none;
+            color: #783f45;
+            font-size: .78rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Clean inputs */
+        .note-input {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #ffc9c9;
+            border-radius: .75rem;
+            padding: .55rem .75rem;
+            font-size: .875rem;
+            line-height: 1.45;
+            color: #1b1e2b;
+            outline: none;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .note-input:focus {
+            border-color: #783f45;
+            box-shadow: 0 0 0 3px rgba(120, 63, 69, .1);
+        }
+
+        .clear-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .42rem .9rem;
+            border-radius: 9999px;
+            border: 1.5px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-size: .8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .18s ease;
+        }
+        .clear-btn:hover {
+            background: #ffe3e3;
+            border-color: #c6535c;
+        }
+    </style>
+</head>
+<body class="bg-[#fdf8f7] text-stone-800 font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <!-- Banner -->
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack · Advanced Grammar</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Clauses</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Domínguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <!-- Primary 2-Section Navigation -->
+        <nav class="nav-tabs" role="tablist" aria-label="Clauses speaking sections">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Linkers</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>This or That Debates</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 01: LINKERS                                       -->
+        <!-- ========================================================= -->
+        <section id="section-01" class="page-view">
+            <div class="mb-6 pb-4 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Linkers</h2>
+            </div>
+
+            <!-- Sub-tabs -->
+            <div class="sub-nav" role="tablist" aria-label="Linkers activities">
+                <button type="button" class="sub-tab-btn active" data-group="s1" data-sub="s1-ref" onclick="showSubActivity('s1', 's1-ref')">
+                    1 · Reference &amp; Activation
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s1" data-sub="s1-debates" onclick="showSubActivity('s1', 's1-debates')">
+                    2 · Clauses Debates (Prompts 1–5)
+                </button>
+            </div>
+
+            <!-- 1.1 Reference & Activation -->
+            <div id="s1-ref" class="sub-panel" data-group="s1">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <h3 class="font-display text-lg font-bold text-rosewood-700 uppercase mb-2">Purpose</h3>
+                        <div class="flex flex-wrap lg:flex-nowrap gap-1.5">
+                            <span class="vocab-box-item">to</span>
+                            <span class="vocab-box-item">in order (not) to</span>
+                            <span class="vocab-box-item">so as (not) to</span>
+                            <span class="vocab-box-item">so (that)</span>
+                            <span class="vocab-box-item">in case</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <h3 class="font-display text-lg font-bold text-rosewood-700 uppercase mb-2">Result</h3>
+                        <div class="flex flex-wrap lg:flex-nowrap gap-1.5">
+                            <span class="vocab-box-item">so</span>
+                            <span class="vocab-box-item">as a result</span>
+                            <span class="vocab-box-item">therefore</span>
+                            <span class="vocab-box-item">consequently</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <h3 class="font-display text-lg font-bold text-rosewood-700 uppercase mb-2">Reason</h3>
+                        <div class="flex flex-wrap lg:flex-nowrap gap-1.5">
+                            <span class="vocab-box-item">because (of)</span>
+                            <span class="vocab-box-item">as / since</span>
+                            <span class="vocab-box-item">seeing as / that</span>
+                            <span class="vocab-box-item">due to / owing to</span>
+                        </div>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <h3 class="font-display text-lg font-bold text-rosewood-700 uppercase mb-2">Contrast</h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="vocab-box-item">but</span>
+                            <span class="vocab-box-item">yet</span>
+                            <span class="vocab-box-item">however / nevertheless</span>
+                            <span class="vocab-box-item">although / (even) though</span>
+                            <span class="vocab-box-item">in spite of / despite</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activation -->
+                <div class="bg-white border border-coral-200 rounded-3xl p-6">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase mb-2">Overcoming a Challenge</h3>
+                    <p class="text-sm text-stone-600 mb-4">
+                        Write a paragraph about a challenging experience you have faced (work, studies, or family). Explain what the challenge was and how you overcame it. If you can't think of anything from your life, write about a friend or relative. Use at least <strong>five linkers</strong>.
+                    </p>
+                    <textarea id="challenge-paragraph" rows="5" class="note-input" placeholder="Draft your paragraph here..."></textarea>
+                    <div class="mt-3 flex items-center justify-end gap-3">
+                        <button type="button" class="clear-btn" onclick="clearChallengeText()">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 Clauses Debates -->
+            <div id="s1-debates" class="sub-panel hidden" data-group="s1">
+                <p class="mb-6 text-sm text-stone-700">
+                    Work in pairs or small groups to discuss the prompts expressing whether you agree or disagree. Each turn, choose one target clause structure and include it naturally. Respond using a different clause from the list, aiming to use all five per prompt.
+                </p>
+
+                <div class="space-y-6">
+                    <!-- Prompt 1 -->
+                    <article class="bg-white border border-coral-200 rounded-3xl p-6 shadow-sm">
+                        <span class="badge-pill">Prompt 1</span>
+                        <h3 class="font-display text-xl font-bold text-stone-900 mb-3">Technology makes our lives better.</h3>
+                        <ul class="list-disc list-inside text-sm text-stone-700 space-y-1 mb-4">
+                            <li>In what ways does technology improve daily life (communication, health, transport)?</li>
+                            <li>Has technology changed relationships between people? How?</li>
+                            <li>Do all age groups benefit equally from technology?</li>
+                            <li>Do you think we would be happier without smartphones?</li>
+                        </ul>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Not only...but also</strong> — "Technology has not only made communication faster, but also improved access to education worldwide."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">In order that / so that</strong> — "Technology is constantly evolving in order that our daily tasks become easier."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Despite</strong> — "Despite some negative effects, technology has greatly enhanced our quality of life."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">The (more/-er)...the (more/-er)</strong> — "It's also true that the more technology advances, the more people get hooked on it."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100 md:col-span-2"><strong class="target-vocab">Both...and</strong> — "Technology benefits both individuals and businesses by increasing efficiency and productivity."</div>
+                        </div>
+                    </article>
+
+                    <!-- Prompt 2 -->
+                    <article class="bg-white border border-coral-200 rounded-3xl p-6 shadow-sm">
+                        <span class="badge-pill">Prompt 2</span>
+                        <h3 class="font-display text-xl font-bold text-stone-900 mb-3">Working from home is better than working in an office.</h3>
+                        <ul class="list-disc list-inside text-sm text-stone-700 space-y-1 mb-4">
+                            <li>What are the main benefits of working from home (flexibility, comfort, time)?</li>
+                            <li>What are the disadvantages (isolation, distractions, lack of teamwork)?</li>
+                            <li>How does productivity compare between home and office work?</li>
+                            <li>Does the best option depend on the type of job?</li>
+                        </ul>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Either...or</strong> — "When employees can either work from home or go to the office, many prefer the flexibility of staying at home."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Rather than</strong> — "Many people choose to work from home rather than spend hours commuting to an office."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Whether...or not</strong> — "Whether employees have a busy schedule or not, working from home allows them to manage their time more efficiently."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Although</strong> — "Although working from home can be more comfortable and convenient, some people miss social interaction."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100 md:col-span-2"><strong class="target-vocab">Due to</strong> — "Due to the flexibility it offers, working from home has become more popular than working in an office."</div>
+                        </div>
+                    </article>
+
+                    <!-- Prompt 3 -->
+                    <article class="bg-white border border-coral-200 rounded-3xl p-6 shadow-sm">
+                        <span class="badge-pill">Prompt 3</span>
+                        <h3 class="font-display text-xl font-bold text-stone-900 mb-3">Students learn more from real-world experiences while travelling than from formal education.</h3>
+                        <ul class="list-disc list-inside text-sm text-stone-700 space-y-1 mb-4">
+                            <li>What are the strengths of classroom learning compared to travel?</li>
+                            <li>Can travelling replace structured education, or only complement it?</li>
+                            <li>What skills (social, cultural, practical) are developed while travelling?</li>
+                            <li>Does learning depend on the student's attitude rather than the method?</li>
+                        </ul>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Even if</strong> — "Even if travelling can be expensive, it often teaches people more practical skills than a classroom."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">In spite of</strong> — "In spite of the importance of travelling, formal education provides a safe environment where kids can socialise and establish a routine."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Due to</strong> — "Due to the exposure to different cultures, travelling can be more educational than studying in a classroom."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Since</strong> — "Since going to school allows children to make friends, it is more important for their development than travelling."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100 md:col-span-2"><strong class="target-vocab">Even though</strong> — "Even though classrooms offer structured knowledge, travelling helps people develop a deeper understanding of the world."</div>
+                        </div>
+                    </article>
+
+                    <!-- Prompt 4 -->
+                    <article class="bg-white border border-coral-200 rounded-3xl p-6 shadow-sm">
+                        <span class="badge-pill">Prompt 4</span>
+                        <h3 class="font-display text-xl font-bold text-stone-900 mb-3">Governments should take stronger action on climate change.</h3>
+                        <ul class="list-disc list-inside text-sm text-stone-700 space-y-1 mb-4">
+                            <li>What are the main causes of climate change that governments can control?</li>
+                            <li>What specific actions could governments take (laws, taxes, policies)?</li>
+                            <li>Are individuals or companies also responsible, or mainly governments?</li>
+                            <li>What are the consequences if governments do not act strongly enough?</li>
+                        </ul>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Due to</strong> — "Due to the rising frequency of extreme weather events, governments should take more action on climate change, especially in vulnerable coastal regions."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">So as to</strong> — "Governments should introduce stricter carbon regulations so as to encourage companies to reduce industrial pollution."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Whether...or not</strong> — "Governments must continue investing in renewable energy, whether it is immediately profitable or not."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">In order to</strong> — "In order to meet international climate targets, governments should reform transportation systems and promote electric vehicles."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100 md:col-span-2"><strong class="target-vocab">Neither...nor</strong> — "Neither individual efforts nor small policies are enough; governments should take more action on climate change."</div>
+                        </div>
+                    </article>
+
+                    <!-- Prompt 5 -->
+                    <article class="bg-white border border-coral-200 rounded-3xl p-6 shadow-sm">
+                        <span class="badge-pill">Prompt 5</span>
+                        <h3 class="font-display text-xl font-bold text-stone-900 mb-3">Living in a big city is better than living in a small town.</h3>
+                        <ul class="list-disc list-inside text-sm text-stone-700 space-y-1 mb-4">
+                            <li>What advantages do big cities offer in terms of jobs, education, and entertainment?</li>
+                            <li>What are the main disadvantages of city life (cost, stress, pollution)?</li>
+                            <li>Why might some people prefer small towns despite fewer opportunities?</li>
+                            <li>Does the "better" choice depend on a person's lifestyle or age?</li>
+                        </ul>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Not only...but also</strong> — "Living in a big city offers more opportunities, not only for work but also for fun."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">The (more/-er)...the (more/-er)</strong> — "The more people live in big cities, the more stress they tend to experience compared to those living in small towns."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Despite</strong> — "Despite the advantages that living in a city offers, living in a small town is much more peaceful."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100"><strong class="target-vocab">Owing to</strong> — "Owing to heavy traffic, high living costs, and fast-paced lifestyles, living in a big city is often more stressful than living in a small town."</div>
+                            <div class="bg-[#fff5f5] p-3 rounded-xl border border-coral-100 md:col-span-2"><strong class="target-vocab">Whereas</strong> — "Living in a big city is often associated with stress and a busy lifestyle, whereas small towns tend to offer a calmer and more relaxed environment."</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 02: THIS OR THAT DEBATES                          -->
+        <!-- ========================================================= -->
+        <section id="section-02" class="page-view hidden">
+            <div class="mb-6 pb-4 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">This or That Debates</h2>
+                <p class="mt-2 text-sm text-stone-700">
+                    Work in pairs or small groups. Choose topics from the cards below and discuss which option you prefer and why, using the <strong>target linkers</strong> naturally in your arguments.
+                </p>
+            </div>
+
+            <!-- Discourse Markers Bank -->
+            <div class="bg-[#fff5f5] border border-coral-200 rounded-3xl p-6 mb-8">
+                <div class="flex flex-wrap gap-2">
+                    <span class="vocab-chip">Talking of / Speaking of</span>
+                    <span class="vocab-chip">By the way / Incidentally</span>
+                    <span class="vocab-chip">Actually / In fact / As a matter of fact</span>
+                    <span class="vocab-chip">In any case / Anyway</span>
+                    <span class="vocab-chip">At least</span>
+                    <span class="vocab-chip">As I was saying</span>
+                    <span class="vocab-chip">On the whole</span>
+                    <span class="vocab-chip">All in all</span>
+                    <span class="vocab-chip">After all</span>
+                    <span class="vocab-chip">Besides</span>
+                    <span class="vocab-chip">Basically</span>
+                    <span class="vocab-chip">Obviously</span>
+                    <span class="vocab-chip">I mean</span>
+                    <span class="vocab-chip">In other words</span>
+                    <span class="vocab-chip">Otherwise</span>
+                    <span class="vocab-chip">As far as ... is concerned</span>
+                    <span class="vocab-chip">As regards / Regarding</span>
+                    <span class="vocab-chip">That is to say</span>
+                    <span class="vocab-chip">On the one hand</span>
+                    <span class="vocab-chip">On the other hand</span>
+                </div>
+            </div>
+
+            <!-- This or That Debates -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white border border-coral-200 rounded-3xl overflow-hidden shadow-sm">
+                    <div class="bg-coral-300 text-stone-900 px-5 py-3">
+                        <h4 class="font-display text-lg font-bold uppercase">Daily Life</h4>
+                    </div>
+                    <ul class="p-5 space-y-2.5 text-sm font-medium text-stone-800">
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Early bird vs. Night owl</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Plan ahead vs. Go with the flow</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Texting vs. Calling</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Staying in vs. Going out</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Summer vs. Winter</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border border-coral-200 rounded-3xl overflow-hidden shadow-sm">
+                    <div class="bg-[#cf4c5d] text-white px-5 py-3">
+                        <h4 class="font-display text-lg font-bold uppercase">Lifestyle</h4>
+                    </div>
+                    <ul class="p-5 space-y-2.5 text-sm font-medium text-stone-800">
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">City life vs. Country life</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Travel often vs. Save money</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Routine vs. Variety</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Being busy vs. Having free time</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Beach vs. Mountains</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border border-coral-200 rounded-3xl overflow-hidden shadow-sm">
+                    <div class="bg-[#b0385b] text-white px-5 py-3">
+                        <h4 class="font-display text-lg font-bold uppercase">Fun &amp; Entertainment</h4>
+                    </div>
+                    <ul class="p-5 space-y-2.5 text-sm font-medium text-stone-800">
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Movies at home vs. Movie theaters</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Comedy vs. Drama</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Rewatching favorites vs. Trying something new</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">E-books vs. Physical books</li>
+                        <li class="bg-[#fff5f5] p-3 rounded-xl">Social media vs. No social media</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const STORAGE_KEY = 'speaking_clauses_challenge_text_v1';
+
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(section => {
+                section.classList.toggle('hidden', section.id !== sectionId);
+            });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function showSubActivity(group, subId) {
+            document.querySelectorAll(`.sub-panel[data-group="${group}"]`).forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== subId);
+            });
+            document.querySelectorAll(`.sub-tab-btn[data-group="${group}"]`).forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.sub === subId);
+            });
+        }
+
+        function saveChallengeText(value) {
+            try {
+                localStorage.setItem(STORAGE_KEY, value);
+            } catch (_) {}
+        }
+
+        function clearChallengeText() {
+            const textarea = document.getElementById('challenge-paragraph');
+            if (!textarea) return;
+            textarea.value = '';
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (_) {}
+            textarea.focus();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('section-01');
+
+            const textarea = document.getElementById('challenge-paragraph');
+            if (textarea) {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved !== null) {
+                        textarea.value = saved;
+                    }
+                } catch (_) {}
+
+                textarea.addEventListener('input', (e) => {
+                    saveChallengeText(e.target.value);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

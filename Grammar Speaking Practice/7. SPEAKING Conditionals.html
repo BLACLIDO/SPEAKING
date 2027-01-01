@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditionals - Advanced Grammar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+
+        /* Main 2-part navigation tabs */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .75rem;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .9rem 1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .95rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 640px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        /* Sub-navigation pills */
+        .sub-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .55rem;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #ffe3e3;
+        }
+        .sub-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .55rem 1rem;
+            border-radius: 9999px;
+            border: 1.5px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .18s ease;
+        }
+        .sub-tab-btn:hover { border-color: #c6535c; background: #ffe3e3; }
+        .sub-tab-btn.active { background: #783f45; border-color: #783f45; color: #fff; box-shadow: 0 4px 12px rgba(120, 63, 69, .22); }
+
+        /* Target vocabulary pill */
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            text-decoration: none;
+            border-bottom: 0;
+            padding: 0.08em 0.3em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .mingle-table .target-vocab {
+            background: #f7c5c8;
+            color: #5d2830;
+        }
+        .inv-structure {
+            display: inline-block;
+            background: #f4b8be;
+            color: #6b2d37;
+            border: 1px solid #e29da4;
+            font-weight: 800;
+            padding: 0.12rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Gap-fill inputs (editorial pill-line box style) */
+        .gap-input {
+            border: 1.5px solid #e7d5d5;
+            background: #ffffff;
+            color: #3f2729;
+            font-weight: 700;
+            padding: .25rem .65rem;
+            border-radius: .65rem;
+            min-width: 165px;
+            font-size: .92rem;
+            outline: none;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+            transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+        }
+        .gap-input::placeholder {
+            color: #9e7e82;
+            font-weight: 500;
+        }
+        .gap-input:focus {
+            background: #fffafa;
+            border-color: #8a4c4c;
+            box-shadow: 0 0 0 3px rgba(138, 76, 76, 0.12);
+        }
+        .gap-input.correct {
+            background: #dcfce7;
+            border: 2px solid #15803d;
+            color: #14532d;
+            font-weight: 800;
+        }
+        .gap-input.incorrect {
+            background: #fee2e2;
+            border: 2px solid #b91c1c;
+            color: #7f1d1d;
+            font-weight: 800;
+        }
+
+        /* Selectable vocabulary checklist chips */
+        .vocab-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .35rem .7rem;
+            border-radius: 9999px;
+            border: none;
+            background: #f4b8be;
+            color: #5d2830;
+            font-size: .8rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all .16s ease;
+        }
+        .vocab-chip.checked {
+            background: #783f45;
+            color: #fff;
+        }
+
+        /* Clean inputs */
+        .note-input {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #ffc9c9;
+            border-radius: .75rem;
+            padding: .5rem .75rem;
+            font-size: .875rem;
+            line-height: 1.4;
+            color: #1b1e2b;
+            outline: none;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .note-input:focus {
+            border-color: #783f45;
+            box-shadow: 0 0 0 3px rgba(120, 63, 69, .1);
+        }
+
+        /* Table styling */
+        .mingle-table th {
+            background: #783f45;
+            color: #fff;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            font-size: .85rem;
+            padding: .75rem 1rem;
+            text-align: left;
+        }
+        .mingle-table td {
+            padding: .65rem .85rem;
+            border-bottom: 1px solid #ffe3e3;
+            vertical-align: middle;
+        }
+        .mingle-table tr:nth-child(even) td {
+            background: #fff5f5;
+        }
+    </style>
+</head>
+<body class="bg-[#fdf8f7] text-stone-800 font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <!-- Banner -->
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack · Advanced Grammar</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Conditionals</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Domínguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <!-- Primary 2-Section Navigation -->
+        <nav class="nav-tabs" role="tablist" aria-label="Conditionals speaking sections">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Conditionals</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>Advanced Conditionals</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 01: CONDITIONALS (IF... WHAT THEN?)               -->
+        <!-- ========================================================= -->
+        <section id="section-01" class="page-view">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 pb-4 border-b border-coral-200">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">If... What then?</h2>
+                    <p class="mt-1 text-stone-600 max-w-none">
+                        Complete the sentences using the correct conditional form. Then, discuss the prompts. Try to use conditional sentences when speaking.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" onclick="checkConditionals()" class="px-4 py-2 rounded-full bg-[#783f45] text-white text-xs font-extrabold uppercase tracking-wider hover:bg-[#5f2f34] transition cursor-pointer">
+                        Check Answers
+                    </button>
+                    <button type="button" onclick="resetConditionals()" class="px-3.5 py-2 rounded-full bg-white text-stone-600 border border-stone-200 text-xs font-bold uppercase tracking-wider hover:bg-stone-50 transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <div id="cond-score-banner" class="hidden mb-5 p-4 rounded-2xl bg-[#fff5f5] border border-coral-200 text-sm font-bold text-rosewood-700"></div>
+
+            <div class="space-y-4" id="cond-exercises">
+                <!-- 1 -->
+                <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-200 flex items-center justify-center font-display">1</span>
+                            2nd Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        If I <input type="text" class="gap-input" data-answers="won" placeholder="(win)"> a million euros tomorrow, I <input type="text" class="gap-input" data-answers="would do" placeholder="(do)"> something completely crazy.
+                    </p>
+                    <div class="bg-white border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> What would you actually do if you won a million euros? Would you really change your life completely?
+                    </div>
+                </article>
+
+                <!-- 2 -->
+                <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-100 flex items-center justify-center font-display">2</span>
+                            3rd Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        If she <input type="text" class="gap-input" data-answers="had not missed|hadn't missed" placeholder="(not/miss)"> the flight, she <input type="text" class="gap-input" data-answers="would have met" placeholder="(meet)"> her favorite actor.
+                    </p>
+                    <div class="bg-[#fff5f5] border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> Have you ever missed an important opportunity? How did it change things?
+                    </div>
+                </article>
+
+                <!-- 3 -->
+                <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-200 flex items-center justify-center font-display">3</span>
+                            Mixed Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        I <input type="text" class="gap-input" data-answers="would be" placeholder="(be)"> in a better position now if I <input type="text" class="gap-input" data-answers="had had" placeholder="(have)"> a different job in the past.
+                    </p>
+                    <div class="bg-white border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> What would your dream job be, and why? Would changing your job really make you happier?
+                    </div>
+                </article>
+
+                <!-- 4 -->
+                <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-100 flex items-center justify-center font-display">4</span>
+                            Mixed Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        If we <input type="text" class="gap-input" data-answers="could" placeholder="(can)"> travel back in time, we <input type="text" class="gap-input" data-answers="would have made" placeholder="(make)"> different decisions.
+                    </p>
+                    <div class="bg-[#fff5f5] border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> If you could go back in time, would you change anything in your life?
+                    </div>
+                </article>
+
+                <!-- 5 -->
+                <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-200 flex items-center justify-center font-display">5</span>
+                            Mixed Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        If I <input type="text" class="gap-input" data-answers="had learnt|had learned" placeholder="(learn)"> another language when I was younger, I <input type="text" class="gap-input" data-answers="would have" placeholder="(have)"> more opportunities now.
+                    </p>
+                    <div class="bg-white border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> If you took up another language, which one would you choose? Why?
+                    </div>
+                </article>
+
+                <!-- 6 -->
+                <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-100 flex items-center justify-center font-display">6</span>
+                            3rd Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        If I <input type="text" class="gap-input" data-answers="had known" placeholder="(know)"> that today would be so stressful, I <input type="text" class="gap-input" data-answers="would have stayed" placeholder="(stay)"> in bed.
+                    </p>
+                    <div class="bg-[#fff5f5] border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> Have you ever had a day that went completely wrong? How would you have changed it?
+                    </div>
+                </article>
+
+                <!-- 7 -->
+                <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-200 flex items-center justify-center font-display">7</span>
+                            Mixed Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        If people <input type="text" class="gap-input" data-answers="had taken" placeholder="(take)"> better care of the environment, our cities <input type="text" class="gap-input" data-answers="would look" placeholder="(look)"> very different now.
+                    </p>
+                    <div class="bg-white border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> What small or big actions could we take today to improve our environment?
+                    </div>
+                </article>
+
+                <!-- 8 -->
+                <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-100 flex items-center justify-center font-display">8</span>
+                            Mixed Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        You <input type="text" class="gap-input" data-answers="would have learned|would have learnt" placeholder="(learn)"> more about yourself if you <input type="text" class="gap-input" data-answers="took" placeholder="(take)"> time off to travel alone.
+                    </p>
+                    <div class="bg-[#fff5f5] border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> Do you prefer traveling alone or with friends/family? Why? Where would you like to go?
+                    </div>
+                </article>
+
+                <!-- 9 -->
+                <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-200 flex items-center justify-center font-display">9</span>
+                            Mixed Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        If governments <input type="text" class="gap-input" data-answers="had acted" placeholder="(act)"> sooner on climate change, the planet <input type="text" class="gap-input" data-answers="would be" placeholder="(be)"> in a much better state.
+                    </p>
+                    <div class="bg-white border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> How much responsibility should individuals vs. governments take for climate change?
+                    </div>
+                </article>
+
+                <!-- 10 -->
+                <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rosewood-700">
+                            <span class="w-6 h-6 rounded-full bg-coral-100 flex items-center justify-center font-display">10</span>
+                            3rd Conditional
+                        </span>
+                    </div>
+                    <p class="text-stone-800 text-sm sm:text-base leading-relaxed mb-3">
+                        I <input type="text" class="gap-input" data-answers="would have helped" placeholder="(help)"> you if I <input type="text" class="gap-input" data-answers="had realized|had realised" placeholder="(realize)"> how serious it was.
+                    </p>
+                    <div class="bg-[#fff5f5] border border-coral-100 rounded-xl px-4 py-2.5 text-sm text-stone-700">
+                        <strong class="text-rosewood-700">Discussion Prompt:</strong> Can you think of a time when you or someone else needed help? What did you do, and what happened?
+                    </div>
+                </article>
+            </div>
+
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 02: ADVANCED CONDITIONALS                         -->
+        <!-- ========================================================= -->
+        <section id="section-02" class="page-view hidden">
+            <div class="mb-6 pb-4 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Advanced Conditionals</h2>
+
+            </div>
+
+            <!-- Sub-tabs -->
+            <div class="sub-nav" role="tablist" aria-label="Advanced conditionals activities">
+                <button type="button" class="sub-tab-btn active" data-group="s2" data-sub="s2-act" onclick="showSubActivity('s2', 's2-act')">
+                    1 · Activation
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s2" data-sub="s2-alt" onclick="showSubActivity('s2', 's2-alt')">
+                    2 · Alternative Structures
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s2" data-sub="s2-inv" onclick="showSubActivity('s2', 's2-inv')">
+                    3 · Inverted Conditional Debate
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s2" data-sub="s2-hyp" onclick="showSubActivity('s2', 's2-hyp')">
+                    4 · Hypothetically...
+                </button>
+            </div>
+
+            <!-- 2.1 Activation -->
+            <div id="s2-act" class="sub-panel" data-group="s2">
+                <div id="complete-sentences-box" class="bg-white border border-coral-200 rounded-3xl p-6 mb-6">
+                    <span class="badge-pill">Activation · Task 1</span>
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Complete the Sentences</h3>
+                        <button type="button" onclick="clearCompleteSentences()" class="px-3.5 py-1.5 rounded-full bg-[#fff5f5] text-[#783f45] border border-coral-200 text-xs font-bold uppercase tracking-wider hover:bg-coral-100 transition cursor-pointer shrink-0">
+                            Clear
+                        </button>
+                    </div>
+                    <p class="text-sm text-stone-600 mb-4">Complete the sentences so that they are true for you. Then compare with a partner.</p>
+                    <div class="space-y-3">
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                            <p class="text-sm text-stone-800 mb-2"><strong>1.</strong> I could manage for a week without the internet, <strong class="target-vocab">provided that</strong>...</p>
+                            <input type="text" class="note-input mb-2" placeholder="Complete the sentence...">
+                            <p class="text-xs text-stone-600"><strong class="text-rosewood-700">Follow-up:</strong> What would be the hardest part of disconnecting for a few days?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                            <p class="text-sm text-stone-800 mb-2"><strong>2.</strong> I would only lend someone my car <strong class="target-vocab">on condition that</strong>...</p>
+                            <input type="text" class="note-input mb-2" placeholder="Complete the sentence...">
+                            <p class="text-xs text-stone-600"><strong class="text-rosewood-700">Follow-up:</strong> What personal belongings are you most protective of?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                            <p class="text-sm text-stone-800 mb-2"><strong>3.</strong> <strong class="target-vocab">Even if</strong> I had all the money in the world, I would never...</p>
+                            <input type="text" class="note-input mb-2" placeholder="Complete the sentence...">
+                            <p class="text-xs text-stone-600"><strong class="text-rosewood-700">Follow-up:</strong> Do you think money changes people's values over time?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                            <p class="text-sm text-stone-800 mb-2"><strong>4.</strong> <strong class="target-vocab">Had I not</strong> decided to learn English, I...</p>
+                            <input type="text" class="note-input mb-2" placeholder="Complete the sentence...">
+                            <p class="text-xs text-stone-600"><strong class="text-rosewood-700">Follow-up:</strong> Which past choice do you think has shaped your life the most?</p>
+                        </div>
+                        <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                            <p class="text-sm text-stone-800 mb-2"><strong>5.</strong> I'd be prepared to move abroad <strong class="target-vocab">as long as</strong>...</p>
+                            <input type="text" class="note-input mb-2" placeholder="Complete the sentence...">
+                            <p class="text-xs text-stone-600"><strong class="text-rosewood-700">Follow-up:</strong> What makes a new place feel like home quickly?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-coral-200 rounded-3xl p-6">
+                    <span class="badge-pill">Activation · Task 2</span>
+                    <div class="flex items-center justify-between gap-3 mb-2">
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Opinion Paragraph &amp; Pitch</h3>
+                        <button type="button" onclick="clearOpinionParagraph()" class="px-3.5 py-1.5 rounded-full bg-[#fff5f5] text-[#783f45] border border-coral-200 text-xs font-bold uppercase tracking-wider hover:bg-coral-100 transition cursor-pointer shrink-0">
+                            Clear
+                        </button>
+                    </div>
+                    <p class="text-sm text-stone-600 mb-3">Choose one topic, jot down a short paragraph or bullet points, and then deliver a <strong>1–2 minute speaking pitch</strong> to your partner. Your partner must challenge one point using a conditional sentence.</p>
+                    <ul class="list-disc list-inside text-sm text-stone-700 space-y-1.5 mb-4">
+                        <li>If everyone were forced to give up eating meat one day a week, what impact would this have?</li>
+                        <li>Do you agree that if people in the past had been more careful with our planet's resources, the environment would be in a better state today?</li>
+                        <li>Supposing everybody earned the same amount of money, do you think the world would be a happier place today?</li>
+                    </ul>
+                    <div class="bg-[#fff5f5] border-l-4 border-[#c6535c] rounded-r-xl p-3 mb-4 text-xs text-stone-700">
+                        <strong>Speaking Follow-up:</strong> Compare your stance → ask <em>"What would happen if...?"</em> → rebut using <em>"Even if..."</em> or <em>"Provided that..."</em>.
+                    </div>
+                    <textarea id="opinion-paragraph-input" rows="5" class="note-input" placeholder="Draft your paragraph or speaking notes here..."></textarea>
+                </div>
+            </div>
+
+            <!-- 2.2 Alternative Conditional Structures -->
+            <div id="s2-alt" class="sub-panel hidden" data-group="s2">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Alternative Conditional Structures</h3>
+                    <p class="mt-1 text-stone-600">Ask each other the following questions (use the follow-up questions to help you think of your answer).</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">1.</strong> <strong class="target-vocab">If it wasn't for</strong> smartphones, how would our daily lives be different?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>How would communication change?</li>
+                            <li>Would people spend more time outdoors or reading?</li>
+                        </ul>
+                    </article>
+
+                    <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">2.</strong> <strong class="target-vocab">If you were to</strong> change your career, what would you do instead?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>What skills would you need for that career?</li>
+                            <li>How would your daily routine change?</li>
+                        </ul>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">3.</strong> <strong class="target-vocab">Supposing</strong> you could live anywhere in the world, which city would you choose?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>What factors would influence your decision—climate, culture...?</li>
+                            <li>Would you prefer a big city or a smaller town?</li>
+                        </ul>
+                    </article>
+
+                    <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">4.</strong> <strong class="target-vocab">But for</strong> technology, would life today be easier or harder?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>Which area would be most affected—work, education, or leisure?</li>
+                            <li>Would people have more free time or less without technology?</li>
+                            <li>Are there negative aspects of relying on technology too much?</li>
+                        </ul>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">5.</strong> <strong class="target-vocab">Suppose</strong> money wasn't a problem, what would you do with your life?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>Would you still work or study? Why or why not?</li>
+                            <li>Would your relationships or lifestyle change?</li>
+                        </ul>
+                    </article>
+
+                    <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">6.</strong> Would you try extreme sports <strong class="target-vocab">as long as</strong> you were trained properly?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>Which extreme sports would you choose and why?</li>
+                            <li>Would you encourage others to try extreme sports?</li>
+                        </ul>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">7.</strong> Would you tell the truth to a friend <strong class="target-vocab">even if</strong> it might upset them?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>Are there situations when it's better to avoid the truth?</li>
+                            <li>How do you think your friend would react?</li>
+                        </ul>
+                    </article>
+
+                    <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">8.</strong> Should governments act on climate change <strong class="target-vocab">only if</strong> it benefits the economy?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>What could be the long-term effects of prioritizing the economy?</li>
+                            <li>Should governments act even if it temporarily harms the economy?</li>
+                        </ul>
+                    </article>
+
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">9.</strong> Would you share your personal experiences online <strong class="target-vocab">provided</strong> it helped others?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>What type of experiences would you share and why?</li>
+                            <li>Could sharing experiences have unexpected consequences?</li>
+                        </ul>
+                    </article>
+
+                    <article class="bg-white border border-coral-200 rounded-2xl p-5">
+                        <p class="text-stone-900 font-semibold text-sm sm:text-base mb-2"><strong class="text-rosewood-700 font-display mr-1">10.</strong> Should governments allow genetic modification <strong class="target-vocab">on condition that</strong> it prevents diseases?</p>
+                        <ul class="list-disc list-inside text-xs text-stone-700 space-y-1">
+                            <li>How should governments decide which modifications are acceptable?</li>
+                            <li>Could this lead to ethical issues or inequality?</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+
+            <!-- 2.3 Inverted Conditional Debate -->
+            <div id="s2-inv" class="sub-panel hidden" data-group="s2">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Inverted Conditional Debate</h3>
+                        <p class="mt-1 text-stone-600">
+                            Change the following questions into inverted conditional sentences. Use the structure with should only when required. Once rewritten, take turns asking the questions to each other.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="toggleElement('inv-answer-key', this, 'Show Answer Key', 'Hide Answer Key')" class="px-4 py-2 rounded-full bg-[#ffe3e3] text-[#783f45] border border-coral-300 text-xs font-extrabold uppercase tracking-wider hover:bg-coral-200 transition cursor-pointer">
+                            Show Answer Key
+                        </button>
+                        <button type="button" onclick="clearInvertedDebate()" class="px-3.5 py-2 rounded-full bg-white text-stone-600 border border-stone-200 text-xs font-bold uppercase tracking-wider hover:bg-stone-50 transition cursor-pointer">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Structure reminders -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 text-sm">
+                        <p><span class="inv-structure">Should you + infinitive...</span></p>
+                        <p class="text-stone-600 text-xs mt-2">→ advice or future possibility</p>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 text-sm">
+                        <p><span class="inv-structure">Were I + infinitive...</span></p>
+                        <p class="text-stone-600 text-xs mt-2">→ present/future hypothetical</p>
+                    </div>
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 text-sm">
+                        <p><span class="inv-structure">Had I + past participle...</span></p>
+                        <p class="text-stone-600 text-xs mt-2">→ past hypothetical</p>
+                    </div>
+                </div>
+
+                <div id="inverted-debate-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 space-y-2">
+                        <p class="text-sm font-semibold text-stone-800">1. If you met any historical figure, who would it be and what would you ask them?</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite as an inverted conditional..."></textarea>
+                    </article>
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 space-y-2">
+                        <p class="text-sm font-semibold text-stone-800">2. If you tried a new hobby, what would it be?</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite as an inverted conditional..."></textarea>
+                    </article>
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 space-y-2">
+                        <p class="text-sm font-semibold text-stone-800">3. If you had any superpower, which one would you choose and how would you use it?</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite as an inverted conditional..."></textarea>
+                    </article>
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 space-y-2">
+                        <p class="text-sm font-semibold text-stone-800">4. If you had taken a different path in a past decision, how would your life be today?</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite as an inverted conditional..."></textarea>
+                    </article>
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 space-y-2">
+                        <p class="text-sm font-semibold text-stone-800">5. If you could instantly learn any skill, what skill would you choose?</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite as an inverted conditional..."></textarea>
+                    </article>
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 space-y-2">
+                        <p class="text-sm font-semibold text-stone-800">6. If you met someone famous in the future, what would you ask them?</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite as an inverted conditional..."></textarea>
+                    </article>
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 space-y-2">
+                        <p class="text-sm font-semibold text-stone-800">7. If you had taken a gap year, what would you have learned or experienced?</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite as an inverted conditional..."></textarea>
+                    </article>
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 space-y-2">
+                        <p class="text-sm font-semibold text-stone-800">8. If you redesigned education in your country, what would you change?</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite as an inverted conditional..."></textarea>
+                    </article>
+                    <article class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 space-y-2 md:col-span-2">
+                        <p class="text-sm font-semibold text-stone-800">9. If you had been more adventurous last year, what would you have done?</p>
+                        <textarea rows="2" class="note-input" placeholder="Rewrite as an inverted conditional..."></textarea>
+                    </article>
+                </div>
+
+                <!-- Answer Key -->
+                <div id="inv-answer-key" class="hidden mt-8 bg-[#fff5f5] border-2 border-coral-300 rounded-3xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-display text-2xl font-bold text-rosewood-700 uppercase">Answer Key — Inverted Conditionals in Action</h4>
+                        <span class="badge-pill m-0">Official Answers</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-stone-800">
+                        <li class="bg-white p-3 rounded-xl border border-coral-200"><strong>1.</strong> Were you to meet any historical figure, who would it be and what would you ask them? <em>(Should you meet...)</em></li>
+                        <li class="bg-white p-3 rounded-xl border border-coral-200"><strong>2.</strong> Were you to try a new hobby, what would it be? <em>(Should you try...)</em></li>
+                        <li class="bg-white p-3 rounded-xl border border-coral-200"><strong>3.</strong> Were you to have any superpower, which one would you choose and how would you use it? <em>(Should you have...)</em></li>
+                        <li class="bg-white p-3 rounded-xl border border-coral-200"><strong>4.</strong> Had you taken a different path in a past decision, how would your life be today?</li>
+                        <li class="bg-white p-3 rounded-xl border border-coral-200"><strong>5.</strong> Were you to instantly learn any skill, what skill would you choose? <em>(Should you instantly learn...)</em></li>
+                        <li class="bg-white p-3 rounded-xl border border-coral-200"><strong>6.</strong> Were you to meet someone famous in the future, what would you ask them? <em>(Should you meet...)</em></li>
+                        <li class="bg-white p-3 rounded-xl border border-coral-200"><strong>7.</strong> Had you taken a gap year, what would you have learned or experienced?</li>
+                        <li class="bg-white p-3 rounded-xl border border-coral-200"><strong>8.</strong> Were you to redesign education in your country, what would you change? <em>(Should you redesign...)</em></li>
+                        <li class="bg-white p-3 rounded-xl border border-coral-200"><strong>9.</strong> Had you been more adventurous last year, what would you have done?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2.4 Hypothetically... -->
+            <div id="s2-hyp" class="sub-panel hidden" data-group="s2">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Hypothetically...</h3>
+                    <p class="mt-1 text-stone-600">
+                        Ask these questions to your classmates. When someone answers "yes," write their name in the <strong>Name</strong> column and add extra information in the <strong>Details</strong> column by asking a follow-up question (ex. why, where, or how...). When answering the questions, try to use the expressions in the box below.
+                    </p>
+                </div>
+
+                <!-- Target Expressions Checklist -->
+                <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4 mb-6">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-2">Expressions Checklist (Click to tick off as you use them)</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">Provided that ...</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">As long as I ...</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">If I were to</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">Should I..., ...</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">Had I ...</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">Whether or not</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">If it weren't for</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">Providing that</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">Unless I...</button>
+                        <button type="button" class="vocab-chip" onclick="toggleChip(this)">Even if</button>
+                    </div>
+                </div>
+
+                <!-- Mingle Table -->
+                <div class="overflow-x-auto rounded-2xl border border-coral-200">
+                    <table class="w-full mingle-table border-collapse text-sm">
+                        <thead>
+                            <tr>
+                                <th class="w-10">#</th>
+                                <th class="w-5/12">Question</th>
+                                <th class="w-2/12">Name</th>
+                                <th class="w-4/12">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="font-bold text-rosewood-700">1</td><td>Would you like to learn an ancient language?</td><td><input type="text" class="note-input" placeholder="Name..."></td><td><input type="text" class="note-input" placeholder="Follow-up details..."></td></tr>
+                            <tr><td class="font-bold text-rosewood-700">2</td><td>Would you have liked to have grown up anywhere else?</td><td><input type="text" class="note-input" placeholder="Name..."></td><td><input type="text" class="note-input" placeholder="Follow-up details..."></td></tr>
+                            <tr><td class="font-bold text-rosewood-700">3</td><td>Would you consider living in a tiny home?</td><td><input type="text" class="note-input" placeholder="Name..."></td><td><input type="text" class="note-input" placeholder="Follow-up details..."></td></tr>
+                            <tr><td class="font-bold text-rosewood-700">4</td><td>Would you like to have been born in a different era?</td><td><input type="text" class="note-input" placeholder="Name..."></td><td><input type="text" class="note-input" placeholder="Follow-up details..."></td></tr>
+                            <tr><td class="font-bold text-rosewood-700">5</td><td>Would you like to spend more time in the outdoors?</td><td><input type="text" class="note-input" placeholder="Name..."></td><td><input type="text" class="note-input" placeholder="Follow-up details..."></td></tr>
+                            <tr><td class="font-bold text-rosewood-700">6</td><td>Would you join a TV cooking show?</td><td><input type="text" class="note-input" placeholder="Name..."></td><td><input type="text" class="note-input" placeholder="Follow-up details..."></td></tr>
+                            <tr><td class="font-bold text-rosewood-700">7</td><td>When you were younger, would you have changed any of your school rules if you could have?</td><td><input type="text" class="note-input" placeholder="Name..."></td><td><input type="text" class="note-input" placeholder="Follow-up details..."></td></tr>
+                            <tr><td class="font-bold text-rosewood-700">8</td><td>Would you consider travelling to space?</td><td><input type="text" class="note-input" placeholder="Name..."></td><td><input type="text" class="note-input" placeholder="Follow-up details..."></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(section => {
+                section.classList.toggle('hidden', section.id !== sectionId);
+            });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function showSubActivity(group, subId) {
+            document.querySelectorAll(`.sub-panel[data-group="${group}"]`).forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== subId);
+            });
+            document.querySelectorAll(`.sub-tab-btn[data-group="${group}"]`).forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.sub === subId);
+            });
+        }
+
+        function toggleChip(btn) {
+            btn.classList.toggle('checked');
+        }
+
+        function toggleElement(id, btn, showLabel, hideLabel) {
+            const el = document.getElementById(id);
+            const isHidden = el.classList.toggle('hidden');
+            btn.textContent = isHidden ? showLabel : hideLabel;
+        }
+
+        function normalizeAnswer(str) {
+            return str.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function checkConditionals() {
+            const inputs = document.querySelectorAll('#cond-exercises .gap-input');
+            let correctCount = 0;
+            let emptyOrWrongCount = 0;
+            inputs.forEach(input => {
+                const userVal = normalizeAnswer(input.value);
+                const rawValid = input.dataset.answers.split('|');
+                const validAnswers = rawValid.map(normalizeAnswer);
+                const primaryAnswer = rawValid[0];
+
+                const alreadyRevealedEmpty = input.dataset.revealedEmpty === 'true' && userVal === normalizeAnswer(primaryAnswer);
+
+                input.classList.remove('correct', 'incorrect');
+                if (userVal === '') {
+                    input.value = primaryAnswer;
+                    input.dataset.revealedEmpty = 'true';
+                    input.classList.add('incorrect');
+                    emptyOrWrongCount++;
+                } else if (alreadyRevealedEmpty) {
+                    input.classList.add('incorrect');
+                    emptyOrWrongCount++;
+                } else if (validAnswers.includes(userVal)) {
+                    delete input.dataset.revealedEmpty;
+                    input.classList.add('correct');
+                    correctCount++;
+                } else {
+                    delete input.dataset.revealedEmpty;
+                    input.classList.add('incorrect');
+                    emptyOrWrongCount++;
+                }
+            });
+            saveAllInputs();
+            const banner = document.getElementById('cond-score-banner');
+            banner.classList.remove('hidden');
+            banner.textContent = `Score: ${correctCount} / ${inputs.length} correct (${emptyOrWrongCount} empty or incorrect answer(s) shown in red).`;
+        }
+
+        function resetConditionals() {
+            document.querySelectorAll('#cond-exercises .gap-input').forEach(input => {
+                input.value = '';
+                delete input.dataset.revealedEmpty;
+                input.classList.remove('correct', 'incorrect');
+            });
+            document.getElementById('cond-score-banner').classList.add('hidden');
+            saveAllInputs();
+        }
+
+        function clearCompleteSentences() {
+            document.querySelectorAll('#complete-sentences-box input.note-input').forEach(input => {
+                input.value = '';
+            });
+            saveAllInputs();
+        }
+
+        function clearOpinionParagraph() {
+            const ta = document.getElementById('opinion-paragraph-input');
+            if (ta) ta.value = '';
+            saveAllInputs();
+        }
+
+        const STORAGE_KEY = 'conditionals_workshop_responses_v1';
+
+        function saveAllInputs() {
+            const data = { gaps: [], notes: [], chips: [], revealedEmpty: [] };
+            document.querySelectorAll('#cond-exercises .gap-input').forEach((input, idx) => {
+                data.gaps.push({ idx, value: input.value });
+                if (input.dataset.revealedEmpty === 'true') data.revealedEmpty.push(idx);
+            });
+            document.querySelectorAll('input.note-input, textarea.note-input').forEach((el, idx) => {
+                data.notes.push({ idx, value: el.value });
+            });
+            document.querySelectorAll('#s2-hyp .vocab-chip').forEach((chip, idx) => {
+                data.chips.push({ idx, checked: chip.classList.contains('checked') });
+            });
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function loadAllInputs() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                const gaps = document.querySelectorAll('#cond-exercises .gap-input');
+                if (Array.isArray(data.gaps)) {
+                    data.gaps.forEach(item => {
+                        if (gaps[item.idx]) gaps[item.idx].value = item.value || '';
+                    });
+                }
+                if (Array.isArray(data.revealedEmpty)) {
+                    data.revealedEmpty.forEach(idx => {
+                        if (gaps[idx]) {
+                            gaps[idx].dataset.revealedEmpty = 'true';
+                            gaps[idx].classList.add('incorrect');
+                        }
+                    });
+                }
+                const notes = document.querySelectorAll('input.note-input, textarea.note-input');
+                if (Array.isArray(data.notes)) {
+                    data.notes.forEach(item => {
+                        if (notes[item.idx]) notes[item.idx].value = item.value || '';
+                    });
+                }
+                const chips = document.querySelectorAll('#s2-hyp .vocab-chip');
+                if (Array.isArray(data.chips)) {
+                    data.chips.forEach(item => {
+                        if (chips[item.idx]) chips[item.idx].classList.toggle('checked', Boolean(item.checked));
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function clearInvertedDebate() {
+            document.querySelectorAll('#inverted-debate-grid textarea.note-input').forEach(ta => {
+                ta.value = '';
+            });
+            saveAllInputs();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAllInputs();
+            document.querySelectorAll('#cond-exercises .gap-input, input.note-input, textarea.note-input').forEach(el => {
+                el.addEventListener('input', saveAllInputs);
+            });
+            document.querySelectorAll('#s2-hyp .vocab-chip').forEach(chip => {
+                chip.addEventListener('click', saveAllInputs);
+            });
+            showSection('section-01');
+        });
+    </script>
+</body>
+</html>

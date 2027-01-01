@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenses - Advanced Grammar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+
+        /* Main 4-part navigation tabs */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: .75rem;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .9rem 1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .95rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 920px) { .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        /* Sub-navigation pills inside multi-activity parts */
+        .sub-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .55rem;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid #ffe3e3;
+        }
+        .sub-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .55rem 1rem;
+            border-radius: 9999px;
+            border: 1.5px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .18s ease;
+        }
+        .sub-tab-btn:hover {
+            border-color: #c6535c;
+            background: #ffe3e3;
+        }
+        .sub-tab-btn.active {
+            background: #783f45;
+            border-color: #783f45;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(120, 63, 69, .22);
+        }
+
+        /* Target grammar & vocabulary styling */
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            text-decoration: none;
+            border-bottom: 0;
+            padding: 0.08em 0.3em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .target-expression {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.35rem 0.78rem;
+            border-radius: 9999px;
+            background: #ffe3e3;
+            color: #783f45;
+            border: 1px solid #f4a3a3;
+            font-weight: 800;
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        /* Clickable topic & vocabulary chips */
+        .vocab-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .55rem .95rem;
+            border-radius: 9999px;
+            border: 1.5px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-weight: 700;
+            font-size: .9rem;
+            cursor: pointer;
+            transition: all .18s ease;
+            user-select: none;
+        }
+        .vocab-chip:hover {
+            border-color: #c6535c;
+            transform: translateY(-1px);
+        }
+        .vocab-chip.selected {
+            background: #783f45;
+            border-color: #783f45;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(120, 63, 69, .2);
+        }
+
+        .childhood-chip {
+            background: #ffd9d9;
+            border-color: #d97b7b;
+            color: #5c1f29;
+        }
+        .childhood-chip:hover {
+            background: #ffc9c9;
+            border-color: #a6434d;
+        }
+        .childhood-chip.selected {
+            background: #783f45;
+            border-color: #783f45;
+            color: #fff;
+        }
+        .feeling-chip {
+            background: #ffffff;
+        }
+        .feeling-chip.selected {
+            background: #783f45;
+            border-color: #783f45;
+            color: #fff;
+        }
+
+
+        .fsw-card {
+            background: #fff5f5;
+            border: 1.5px solid #ffc9c9;
+        }
+        .fsw-q-input {
+            width: 100%;
+            min-height: 68px;
+            resize: vertical;
+            background: #ffffff;
+            border: 1.5px solid #d97b7b;
+            border-radius: .75rem;
+            padding: .55rem .75rem;
+            font-size: .875rem;
+            line-height: 1.4;
+            color: #1b1e2b;
+            outline: none;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .fsw-q-input:focus {
+            border-color: #783f45;
+            box-shadow: 0 0 0 3px rgba(120, 63, 69, .12);
+        }
+        .fsw-name-input {
+            width: 100%;
+            background: #ffe3e3;
+            border: 1px solid #f4a3a3;
+            border-radius: .65rem;
+            padding: .45rem .7rem;
+            font-size: .85rem;
+            color: #5c1f29;
+            font-weight: 600;
+            outline: none;
+            transition: border-color .18s ease, background .18s ease;
+        }
+        .fsw-name-input::placeholder {
+            color: #8a4c4c;
+            font-weight: 500;
+        }
+        .fsw-name-input:focus {
+            border-color: #783f45;
+            background: #ffd6d6;
+        }
+
+        /* Gap-fill inputs */
+        .gap-input {
+            border: none;
+            border-bottom: 2px solid #c6535c;
+            background: #fff5f5;
+            color: #783f45;
+            font-weight: 700;
+            padding: .25rem .55rem;
+            border-radius: .35rem .35rem 0 0;
+            min-width: 190px;
+            font-size: .93rem;
+            outline: none;
+            transition: all .18s ease;
+        }
+        .gap-input:focus {
+            background: #ffe3e3;
+            border-bottom-color: #783f45;
+        }
+        .gap-input.correct {
+            background: #ecfdf5;
+            border-bottom-color: #059669;
+            color: #065f46;
+        }
+        .gap-input.incorrect {
+            background: #fef2f2;
+            border-bottom-color: #dc2626;
+            color: #991b1b;
+        }
+
+        /* Clean notes inputs inside cards */
+        .note-input {
+            width: 100%;
+            background: #fff5f5;
+            border: 1px solid #ffc9c9;
+            border-radius: .65rem;
+            padding: .45rem .7rem;
+            font-size: .85rem;
+            color: #1b1e2b;
+            outline: none;
+            transition: border-color .18s ease;
+        }
+        .note-input:focus {
+            border-color: #c6535c;
+            background: #fff;
+        }
+    </style>
+</head>
+<body class="bg-[#fdf8f7] text-stone-800 font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <!-- Banner -->
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack · Advanced Grammar</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Tenses</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Domínguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <!-- Primary 4-Section Navigation -->
+        <nav class="nav-tabs" role="tablist" aria-label="Grammar speaking sections">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Present Tenses</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>Past Tenses</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-03" aria-selected="false" onclick="showSection('section-03')">
+                <span class="tab-badge">03</span><span>Future Tenses</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-04" aria-selected="false" onclick="showSection('section-04')">
+                <span class="tab-badge">04</span><span>Continuous &amp; Perfect</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 01: PRESENT TENSES                                -->
+        <!-- ========================================================= -->
+        <section id="section-01" class="page-view">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-coral-200">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Present Tenses</h2>
+                    <p class="mt-1 text-stone-600 max-w-none">Practice present simple, present continuous, present perfect simple, and present perfect continuous.</p>
+                </div>
+            </div>
+
+            <!-- Sub-tabs for Present Tenses -->
+            <div class="sub-nav" role="tablist" aria-label="Present tenses activities">
+                <button type="button" class="sub-tab-btn active" data-group="s1" data-sub="s1-act1" onclick="showSubActivity('s1', 's1-act1')">
+                    1 · Find Someone Who
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s1" data-sub="s1-act2" onclick="showSubActivity('s1', 's1-act2')">
+                    2 · Two Truths &amp; a Lie
+                </button>
+            </div>
+
+            <!-- Activity 1: Find Someone Who -->
+            <div id="s1-act1" class="sub-panel" data-group="s1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Present Tenses: Find Someone Who</h3>
+                        <p class="mt-1 text-stone-600">
+                            Ask questions in the present tense and find someone who fits each description. Write their name and one interesting detail.
+                        </p>
+                    </div>
+                    <button type="button" onclick="clearActivityInputs('s1-act1')" class="self-start sm:self-center shrink-0 px-4 py-2 rounded-full bg-white text-stone-600 border border-stone-200 text-xs font-bold uppercase tracking-wider hover:bg-coral-50 hover:text-rosewood-700 hover:border-coral-300 transition cursor-pointer">
+                        Clear
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">1</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Perfect Simple</span>
+                            </div>
+                            <p class="text-stone-800 font-medium leading-relaxed">...<strong class="target-vocab">has read</strong> a book this month.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-coral-100 space-y-2">
+                            <input type="text" class="note-input" placeholder="Classmate's name...">
+                            <input type="text" class="note-input" placeholder="One interesting detail...">
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">2</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Simple</span>
+                            </div>
+                            <p class="text-stone-800 font-medium leading-relaxed">...usually <strong class="target-vocab">works or studies</strong> in the morning.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-coral-100 space-y-2">
+                            <input type="text" class="note-input" placeholder="Classmate's name...">
+                            <input type="text" class="note-input" placeholder="One interesting detail...">
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">3</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Perfect Continuous</span>
+                            </div>
+                            <p class="text-stone-800 font-medium leading-relaxed">...<strong class="target-vocab">has been working</strong> on a long-term goal recently.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-coral-100 space-y-2">
+                            <input type="text" class="note-input" placeholder="Classmate's name...">
+                            <input type="text" class="note-input" placeholder="One interesting detail...">
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">4</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Perfect Simple</span>
+                            </div>
+                            <p class="text-stone-800 font-medium leading-relaxed">...<strong class="target-vocab">has lived</strong> in more than two cities.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-coral-100 space-y-2">
+                            <input type="text" class="note-input" placeholder="Classmate's name...">
+                            <input type="text" class="note-input" placeholder="One interesting detail...">
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">5</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Perfect Continuous</span>
+                            </div>
+                            <p class="text-stone-800 font-medium leading-relaxed">...<strong class="target-vocab">has been using</strong> the same phone for over a year.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-coral-100 space-y-2">
+                            <input type="text" class="note-input" placeholder="Classmate's name...">
+                            <input type="text" class="note-input" placeholder="One interesting detail...">
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">6</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Perfect Simple</span>
+                            </div>
+                            <p class="text-stone-800 font-medium leading-relaxed">...<strong class="target-vocab">has lost</strong> their phone before.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-coral-100 space-y-2">
+                            <input type="text" class="note-input" placeholder="Classmate's name...">
+                            <input type="text" class="note-input" placeholder="One interesting detail...">
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">7</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Perfect Simple</span>
+                            </div>
+                            <p class="text-stone-800 font-medium leading-relaxed">...<strong class="target-vocab">has recently changed</strong> a habit.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-coral-100 space-y-2">
+                            <input type="text" class="note-input" placeholder="Classmate's name...">
+                            <input type="text" class="note-input" placeholder="One interesting detail...">
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">8</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Simple</span>
+                            </div>
+                            <p class="text-stone-800 font-medium leading-relaxed">...often <strong class="target-vocab">forgets</strong> important dates.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-coral-100 space-y-2">
+                            <input type="text" class="note-input" placeholder="Classmate's name...">
+                            <input type="text" class="note-input" placeholder="One interesting detail...">
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">9</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Continuous</span>
+                            </div>
+                            <p class="text-stone-800 font-medium leading-relaxed">...<strong class="target-vocab">is currently learning</strong> a new skill.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-coral-100 space-y-2">
+                            <input type="text" class="note-input" placeholder="Classmate's name...">
+                            <input type="text" class="note-input" placeholder="One interesting detail...">
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2.5 mb-2">
+                                    <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">10</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-rosewood-600">Present Perfect Continuous</span>
+                                </div>
+                                <p class="text-stone-800 font-medium leading-relaxed">...<strong class="target-vocab">has been watching</strong> a series they'd recommend.</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2.5 sm:w-1/2">
+                                <input type="text" class="note-input" placeholder="Classmate's name...">
+                                <input type="text" class="note-input" placeholder="One interesting detail...">
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Activity 2: Present Perfect Two Truths & a Lie -->
+            <div id="s1-act2" class="sub-panel hidden" data-group="s1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Present Perfect: Two Truths &amp; a Lie</h3>
+                        <p class="mt-1 text-stone-600">
+                            Fill in the boxes with two truths about yourself and one lie. Use <strong class="target-vocab">present perfect simple</strong> and/or <strong class="target-vocab">continuous</strong>. Share them. Classmates guess and justify which one is the lie.
+                        </p>
+                    </div>
+                    <button type="button" onclick="clearActivityInputs('s1-act2')" class="self-start sm:self-center shrink-0 px-4 py-2 rounded-full bg-white text-stone-600 border border-stone-200 text-xs font-bold uppercase tracking-wider hover:bg-coral-50 hover:text-rosewood-700 hover:border-coral-300 transition cursor-pointer">
+                        Clear
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Student A -->
+                    <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                        <div class="bg-coral-300 text-stone-900 px-6 py-4 flex items-center justify-between">
+                            <h4 class="font-display text-2xl font-bold uppercase tracking-wide">Student A</h4>
+                            <span class="text-xs font-semibold uppercase tracking-widest bg-white/70 px-3 py-1 rounded-full">3 Statements</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-2">Statement 1</label>
+                                <textarea rows="2" class="note-input bg-white" placeholder="Write a truth or a lie using present perfect simple / continuous..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-2">Statement 2</label>
+                                <textarea rows="2" class="note-input bg-white" placeholder="Write a truth or a lie using present perfect simple / continuous..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-2">Statement 3</label>
+                                <textarea rows="2" class="note-input bg-white" placeholder="Write a truth or a lie using present perfect simple / continuous..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student B -->
+                    <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                        <div class="bg-rosewood-600 text-white px-6 py-4 flex items-center justify-between">
+                            <h4 class="font-display text-2xl font-bold uppercase tracking-wide">Student B</h4>
+                            <span class="text-xs font-semibold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full">3 Statements</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-2">Statement 1</label>
+                                <textarea rows="2" class="note-input bg-white" placeholder="Write a truth or a lie using present perfect simple / continuous..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-2">Statement 2</label>
+                                <textarea rows="2" class="note-input bg-white" placeholder="Write a truth or a lie using present perfect simple / continuous..."></textarea>
+                            </div>
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <label class="block text-xs font-extrabold uppercase tracking-wider text-rosewood-700 mb-2">Statement 3</label>
+                                <textarea rows="2" class="note-input bg-white" placeholder="Write a truth or a lie using present perfect simple / continuous..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 02: PAST TENSES                                   -->
+        <!-- ========================================================= -->
+        <section id="section-02" class="page-view hidden">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-coral-200">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Past Tenses</h2>
+                    <p class="mt-1 text-stone-600 max-w-none">Practice narrative tenses and habitual past with <strong class="target-vocab">used to</strong> / <strong class="target-vocab">would</strong></p>
+                </div>
+            </div>
+
+            <!-- Sub-tabs for Past Tenses -->
+            <div class="sub-nav" role="tablist" aria-label="Past tenses activities">
+                <button type="button" class="sub-tab-btn active" data-group="s2" data-sub="s2-act1" onclick="showSubActivity('s2', 's2-act1')">
+                    1 · Habitual &amp; Specific Events
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s2" data-sub="s2-act2" onclick="showSubActivity('s2', 's2-act2')">
+                    2 · Role Plays (Student A / B)
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s2" data-sub="s2-act3" onclick="showSubActivity('s2', 's2-act3')">
+                    3 · Past Tenses: Memories
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s2" data-sub="s2-act4" onclick="showSubActivity('s2', 's2-act4')">
+                    4 · Story Prompt Cards
+                </button>
+            </div>
+
+            <!-- Sub-activity 2.1: Habitual Events & Specific Events -->
+            <div id="s2-act1" class="sub-panel" data-group="s2">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">The Past: Habitual Events &amp; Specific Events</h3>
+                </div>
+
+                <!-- Part 1: Habitual Events -->
+                <div class="mb-8">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="badge-pill mb-0">Part 1 · Habitual Events</span>
+                    </div>
+                    <p class="text-stone-700 font-medium mb-4">
+                        With a partner, choose two of the topics below and talk about things you habitually did or felt in your childhood.
+                    </p>
+                    <div class="bg-[#fff5f5] border-l-4 border-[#c6535c] rounded-r-2xl p-4 mb-6 text-stone-700 italic">
+                        "When I was little, I <strong class="target-vocab">used to be</strong> terrified of the dark, and I<strong class="target-vocab">'d always sleep</strong> with the light on..."
+                    </div>
+
+                    <!-- Childhood Topic Tags (display only, non-selectable) -->
+                    <div class="flex flex-wrap gap-3" id="childhood-topics">
+                        <span class="vocab-chip childhood-chip cursor-default">things I used to be afraid of</span>
+                        <span class="vocab-chip childhood-chip cursor-default">my primary school</span>
+                        <span class="vocab-chip childhood-chip cursor-default">places we would go to for family holidays</span>
+                        <span class="vocab-chip childhood-chip cursor-default">food and drink I used to love (or hate)</span>
+                        <span class="vocab-chip childhood-chip cursor-default">Christmas or a special celebration</span>
+                        <span class="vocab-chip childhood-chip cursor-default">being ill</span>
+                        <span class="vocab-chip childhood-chip cursor-default">toys and games I used to love</span>
+                        <span class="vocab-chip childhood-chip cursor-default">birthdays</span>
+                        <span class="vocab-chip childhood-chip cursor-default">nightmares I used to have</span>
+                    </div>
+                </div>
+
+                <!-- Part 2: Specific Events (parallel style, no outer box) -->
+                <div class="pt-6 border-t border-coral-200">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="badge-pill mb-0">Part 2 · Specific Events</span>
+                    </div>
+                    <p class="text-stone-700 font-medium mb-4">
+                        Now take turns to choose one of the topics and talk about a time in your childhood when you did something wrong or when a specific incident happened.
+                    </p>
+                    <div class="bg-[#fff5f5] border-l-4 border-[#c6535c] rounded-r-2xl p-4 text-stone-700 italic">
+                        "I remember the time when we <strong class="target-vocab">went</strong> on our first family holiday abroad..."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-activity 2.2: Role Plays -->
+            <div id="s2-act2" class="sub-panel hidden" data-group="s2">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Role Plays</h3>
+                    <p class="mt-1 text-stone-600">
+                        Work in pairs. Roleplay these situations by asking and answering questions using <strong class="target-vocab">narrative tenses</strong>. Add details.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Student A Roleplays -->
+                    <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                        <div class="bg-coral-300 text-stone-900 px-6 py-4 flex items-center justify-between">
+                            <h4 class="font-display text-2xl font-bold uppercase tracking-wide">Student A</h4>
+                            <span class="text-xs font-semibold uppercase tracking-widest bg-white/70 px-3 py-1 rounded-full">4 Situations</span>
+                        </div>
+                        <div class="p-6 space-y-5">
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Situation 1</span>
+                                <p class="font-bold text-stone-900 mt-1">You arrived 40 minutes late to class.</p>
+                                <p class="text-xs font-bold uppercase text-rosewood-600 mt-2">Reasons:</p>
+                                <ul class="list-disc list-inside text-sm text-stone-700 mt-1 space-y-0.5">
+                                    <li>late night</li>
+                                    <li>forgot to set alarm</li>
+                                    <li>missed bus</li>
+                                </ul>
+                                <p class="text-sm font-semibold text-rosewood-700 mt-2.5">Class has just finished. Answer Student B's questions.</p>
+                            </div>
+
+                            <div class="bg-white border border-coral-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Situation 2</span>
+                                <p class="text-sm text-stone-800 mt-1 leading-relaxed">
+                                    Student B has recently returned from a trip. Find out how it went and how it was different to what they expected.
+                                </p>
+                            </div>
+
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Situation 3</span>
+                                <p class="font-bold text-stone-900 mt-1">You gave a presentation at work yesterday — it was a great success.</p>
+                                <p class="text-xs font-bold uppercase text-rosewood-600 mt-2">Beforehand:</p>
+                                <ul class="list-disc list-inside text-sm text-stone-700 mt-1 space-y-0.5">
+                                    <li>spent hours doing research</li>
+                                    <li>practising over and over</li>
+                                    <li>couldn't sleep</li>
+                                </ul>
+                                <p class="text-sm font-semibold text-rosewood-700 mt-2.5">Answer Student B's questions.</p>
+                            </div>
+
+                            <div class="bg-white border border-coral-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Situation 4</span>
+                                <p class="text-sm text-stone-800 mt-1 leading-relaxed">
+                                    Something surprising happened to Student B last night. Find out what they'd been doing and what happened!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student B Roleplays -->
+                    <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                        <div class="bg-rosewood-600 text-white px-6 py-4 flex items-center justify-between">
+                            <h4 class="font-display text-2xl font-bold uppercase tracking-wide">Student B</h4>
+                            <span class="text-xs font-semibold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full">4 Situations</span>
+                        </div>
+                        <div class="p-6 space-y-5">
+                            <div class="bg-white border border-coral-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Situation 1</span>
+                                <p class="text-sm text-stone-800 mt-1 leading-relaxed">
+                                    Student A arrived very late to class. The class has just finished. Find out why Student A was late.
+                                </p>
+                            </div>
+
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Situation 2</span>
+                                <p class="font-bold text-stone-900 mt-1">You had a terrible stay at a hotel, which involved dirty pillows, a cold shower and no internet.</p>
+                                <p class="text-xs font-bold uppercase text-rosewood-600 mt-2">Before you went:</p>
+                                <ul class="list-disc list-inside text-sm text-stone-700 mt-1 space-y-0.5">
+                                    <li>good reviews online</li>
+                                    <li>beautiful photos</li>
+                                    <li>feeling excited</li>
+                                </ul>
+                                <p class="text-sm font-semibold text-rosewood-700 mt-2.5">Answer Student A's questions.</p>
+                            </div>
+
+                            <div class="bg-white border border-coral-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Situation 3</span>
+                                <p class="text-sm text-stone-800 mt-1 leading-relaxed">
+                                    Student A gave a presentation at work yesterday. Find out about their preparation and how it went.
+                                </p>
+                            </div>
+
+                            <div class="bg-[#fff5f5] border border-coral-200 rounded-2xl p-4">
+                                <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">Situation 4</span>
+                                <p class="font-bold text-stone-900 mt-1">Last night you were having a quiet evening at home. Someone arrived with twenty pizzas at your door. They had the wrong address.</p>
+                                <p class="text-xs font-bold uppercase text-rosewood-600 mt-2">Beforehand:</p>
+                                <ul class="list-disc list-inside text-sm text-stone-700 mt-1 space-y-0.5">
+                                    <li>relaxing</li>
+                                    <li>deciding what to have for dinner</li>
+                                    <li>thinking about pizza</li>
+                                </ul>
+                                <p class="text-sm font-semibold text-rosewood-700 mt-2.5">Answer Student A's questions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-activity 2.3: Past Tenses: Memories -->
+            <div id="s2-act3" class="sub-panel hidden" data-group="s2">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Past Tenses: Memories</h3>
+                    <p class="mt-1 text-stone-600">
+                        In small groups, choose either a feeling or an event below and tell each other about your memories. Try to explain what happened, how you felt and why. Use all past tenses (<strong class="target-vocab">past simple</strong>, <strong class="target-vocab">past continuous</strong>, <strong class="target-vocab">past perfect</strong> and <strong class="target-vocab">past perfect continuous</strong>), <strong class="target-vocab">used to</strong> and/or <strong class="target-vocab">would</strong>.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Feelings Column -->
+                    <div class="bg-[#fff5f5] border border-coral-200 rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-display text-2xl font-bold text-rosewood-700 uppercase">Feelings</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">surprise</button>
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">shock</button>
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">disappointment</button>
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">sadness</button>
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">excitement</button>
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">amazement</button>
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">embarrassment</button>
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">frustration</button>
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">happiness</button>
+                            <button type="button" class="vocab-chip feeling-chip" onclick="this.classList.toggle('selected')">pain</button>
+                        </div>
+                    </div>
+
+                    <!-- Events Column -->
+                    <div class="bg-white border border-coral-200 rounded-3xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-display text-2xl font-bold text-stone-900 uppercase">Events</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" class="vocab-chip" onclick="this.classList.toggle('selected')">the birth of somebody in your family</button>
+                            <button type="button" class="vocab-chip" onclick="this.classList.toggle('selected')">a day out</button>
+                            <button type="button" class="vocab-chip" onclick="this.classList.toggle('selected')">winning or losing something</button>
+                            <button type="button" class="vocab-chip" onclick="this.classList.toggle('selected')">a festival or celebration</button>
+                            <button type="button" class="vocab-chip" onclick="this.classList.toggle('selected')">the death of a pet</button>
+                            <button type="button" class="vocab-chip" onclick="this.classList.toggle('selected')">moving house</button>
+                            <button type="button" class="vocab-chip" onclick="this.classList.toggle('selected')">managing to do something for the first time</button>
+                            <button type="button" class="vocab-chip" onclick="this.classList.toggle('selected')">getting a wonderful or disappointing present</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-activity 2.4: Story Prompt Cards -->
+            <div id="s2-act4" class="sub-panel hidden" data-group="s2">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Past Tenses: Story Prompt Cards</h3>
+                    <p class="mt-1 text-stone-600">
+                        Work in groups. Make up a story using past tenses (<strong class="target-vocab">past simple</strong>, <strong class="target-vocab">past continuous</strong>, <strong class="target-vocab">past perfect</strong> &amp; <strong class="target-vocab">past perfect continuous</strong>), <strong class="target-vocab">used to</strong> and <strong class="target-vocab">would</strong> and the information from your prompt card:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Team A -->
+                    <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-coral-300 text-stone-900 px-5 py-3 flex items-center justify-between">
+                                <span class="font-display text-lg font-bold uppercase tracking-wide">Team A</span>
+                                <span class="text-xs font-extrabold uppercase bg-white/75 px-2.5 py-0.5 rounded-full">The Island</span>
+                            </div>
+                            <div class="p-5 space-y-2.5 text-sm">
+                                <p><strong class="text-rosewood-700">Topic:</strong> Lost on a Deserted Island</p>
+                                <p><strong class="text-rosewood-700">Characters:</strong> A ship captain, a cook, and a stowaway teenager</p>
+                                <p><strong class="text-rosewood-700">Backstory:</strong> They survived a storm and washed up on an island.</p>
+                                <div>
+                                    <p class="font-bold text-rosewood-700">Key Elements:</p>
+                                    <ul class="list-disc list-inside text-stone-700 mt-1 space-y-1">
+                                        <li>They <strong class="target-vocab">had been sailing</strong> for weeks.</li>
+                                        <li>The captain <strong class="target-vocab">had made</strong> a terrible navigation mistake.</li>
+                                        <li>They <strong class="target-vocab">were building</strong> a shelter and saw someone else was already there.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-[#fff5f5] px-5 py-3 border-t border-coral-200 text-sm">
+                            <strong class="text-rosewood-700 uppercase text-xs tracking-wider">Twist:</strong>
+                            <p class="text-stone-800 font-medium mt-0.5">One of them had a secret they'd kept from the others.</p>
+                        </div>
+                    </article>
+
+                    <!-- Team B -->
+                    <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-rosewood-600 text-white px-5 py-3 flex items-center justify-between">
+                                <span class="font-display text-lg font-bold uppercase tracking-wide">Team B</span>
+                                <span class="text-xs font-extrabold uppercase bg-white/20 px-2.5 py-0.5 rounded-full">The Heist</span>
+                            </div>
+                            <div class="p-5 space-y-2.5 text-sm">
+                                <p><strong class="text-rosewood-700">Topic:</strong> Museum Robbery</p>
+                                <p><strong class="text-rosewood-700">Characters:</strong> A security guard, an ex-thief, and an art student</p>
+                                <p><strong class="text-rosewood-700">Backstory:</strong> A priceless sculpture disappeared during a gala event.</p>
+                                <div>
+                                    <p class="font-bold text-rosewood-700">Key Elements:</p>
+                                    <ul class="list-disc list-inside text-stone-700 mt-1 space-y-1">
+                                        <li>Someone <strong class="target-vocab">had cut</strong> the power.</li>
+                                        <li>The student <strong class="target-vocab">had been studying</strong> the sculpture for weeks.</li>
+                                        <li>The guard <strong class="target-vocab">was patrolling</strong> when he heard a noise.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-[#fff5f5] px-5 py-3 border-t border-coral-200 text-sm">
+                            <strong class="text-rosewood-700 uppercase text-xs tracking-wider">Twist:</strong>
+                            <p class="text-stone-800 font-medium mt-0.5">One of them wasn't supposed to be there at all.</p>
+                        </div>
+                    </article>
+
+                    <!-- Team C -->
+                    <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-coral-300 text-stone-900 px-5 py-3 flex items-center justify-between">
+                                <span class="font-display text-lg font-bold uppercase tracking-wide">Team C</span>
+                                <span class="text-xs font-extrabold uppercase bg-white/75 px-2.5 py-0.5 rounded-full">The Airport Mix-Up</span>
+                            </div>
+                            <div class="p-5 space-y-2.5 text-sm">
+                                <p><strong class="text-rosewood-700">Topic:</strong> Missed Flight - or Not?</p>
+                                <p><strong class="text-rosewood-700">Characters:</strong> A businesswoman, a tourist, and a mysterious stranger</p>
+                                <p><strong class="text-rosewood-700">Backstory:</strong> They ended up in the wrong city after a flight mix-up.</p>
+                                <div>
+                                    <p class="font-bold text-rosewood-700">Key Elements:</p>
+                                    <ul class="list-disc list-inside text-stone-700 mt-1 space-y-1">
+                                        <li>The airline <strong class="target-vocab">had changed</strong> the gate last minute.</li>
+                                        <li>The businesswoman <strong class="target-vocab">had been preparing</strong> for a big meeting.</li>
+                                        <li>The stranger <strong class="target-vocab">was acting</strong> suspicious.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-[#fff5f5] px-5 py-3 border-t border-coral-200 text-sm">
+                            <strong class="text-rosewood-700 uppercase text-xs tracking-wider">Twist:</strong>
+                            <p class="text-stone-800 font-medium mt-0.5">One of them had mistaken identity papers.</p>
+                        </div>
+                    </article>
+
+                    <!-- Team D -->
+                    <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-rosewood-600 text-white px-5 py-3 flex items-center justify-between">
+                                <span class="font-display text-lg font-bold uppercase tracking-wide">Team D</span>
+                                <span class="text-xs font-extrabold uppercase bg-white/20 px-2.5 py-0.5 rounded-full">The Haunted House</span>
+                            </div>
+                            <div class="p-5 space-y-2.5 text-sm">
+                                <p><strong class="text-rosewood-700">Topic:</strong> Paranormal Investigation</p>
+                                <p><strong class="text-rosewood-700">Characters:</strong> A curious teenager, a skeptic friend, and a ghost hunter</p>
+                                <p><strong class="text-rosewood-700">Backstory:</strong> They entered a local abandoned mansion at night.</p>
+                                <div>
+                                    <p class="font-bold text-rosewood-700">Key Elements:</p>
+                                    <ul class="list-disc list-inside text-stone-700 mt-1 space-y-1">
+                                        <li>The ghost hunter <strong class="target-vocab">had been researching</strong> the house for years.</li>
+                                        <li>The friends <strong class="target-vocab">had never believed</strong> the stories.</li>
+                                        <li>They <strong class="target-vocab">were exploring</strong> the attic when the lights flickered.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-[#fff5f5] px-5 py-3 border-t border-coral-200 text-sm">
+                            <strong class="text-rosewood-700 uppercase text-xs tracking-wider">Twist:</strong>
+                            <p class="text-stone-800 font-medium mt-0.5">One of them had been there before and hadn't told the others.</p>
+                        </div>
+                    </article>
+
+                    <!-- Team E -->
+                    <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-coral-300 text-stone-900 px-5 py-3 flex items-center justify-between">
+                                <span class="font-display text-lg font-bold uppercase tracking-wide">Team E</span>
+                                <span class="text-xs font-extrabold uppercase bg-white/75 px-2.5 py-0.5 rounded-full">The Time Capsule</span>
+                            </div>
+                            <div class="p-5 space-y-2.5 text-sm">
+                                <p><strong class="text-rosewood-700">Topic:</strong> Discovery from the Past</p>
+                                <p><strong class="text-rosewood-700">Characters:</strong> Two siblings and their grandmother</p>
+                                <p><strong class="text-rosewood-700">Backstory:</strong> They found an old box while cleaning the attic.</p>
+                                <div>
+                                    <p class="font-bold text-rosewood-700">Key Elements:</p>
+                                    <ul class="list-disc list-inside text-stone-700 mt-1 space-y-1">
+                                        <li>It <strong class="target-vocab">had been hidden</strong> for over 40 years.</li>
+                                        <li>Their grandmother <strong class="target-vocab">had been writing</strong> letters to her lost love.</li>
+                                        <li>They <strong class="target-vocab">were reading</strong> the letters when someone knocked on the door.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-[#fff5f5] px-5 py-3 border-t border-coral-200 text-sm">
+                            <strong class="text-rosewood-700 uppercase text-xs tracking-wider">Twist:</strong>
+                            <p class="text-stone-800 font-medium mt-0.5">The letters revealed a family secret.</p>
+                        </div>
+                    </article>
+
+                    <!-- Team F -->
+                    <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="bg-rosewood-600 text-white px-5 py-3 flex items-center justify-between">
+                                <span class="font-display text-lg font-bold uppercase tracking-wide">Team F</span>
+                                <span class="text-xs font-extrabold uppercase bg-white/20 px-2.5 py-0.5 rounded-full">The Roadtrip</span>
+                            </div>
+                            <div class="p-5 space-y-2.5 text-sm">
+                                <p><strong class="text-rosewood-700">Topic:</strong> A Journey Gone Wrong</p>
+                                <p><strong class="text-rosewood-700">Characters:</strong> Three college friends</p>
+                                <p><strong class="text-rosewood-700">Backstory:</strong> They planned a road trip that took a dramatic turn.</p>
+                                <div>
+                                    <p class="font-bold text-rosewood-700">Key Elements:</p>
+                                    <ul class="list-disc list-inside text-stone-700 mt-1 space-y-1">
+                                        <li>They <strong class="target-vocab">had been saving</strong> for months.</li>
+                                        <li>They <strong class="target-vocab">were driving</strong> through the mountains when the car broke down.</li>
+                                        <li>They <strong class="target-vocab">had already missed</strong> the concert.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-[#fff5f5] px-5 py-3 border-t border-coral-200 text-sm">
+                            <strong class="text-rosewood-700 uppercase text-xs tracking-wider">Twist:</strong>
+                            <p class="text-stone-800 font-medium mt-0.5">One friend had lied about something important.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 03: FUTURE TENSES                                 -->
+        <!-- ========================================================= -->
+        <section id="section-03" class="page-view hidden">
+            <div class="mb-8 pb-5 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Future Perfect &amp; Future Continuous</h2>
+                <p class="mt-1 text-stone-600 max-w-none">
+                    Use future tenses, focusing especially on the <strong class="target-vocab">future perfect</strong> and <strong class="target-vocab">future continuous</strong> to express your predictions.
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Prompt 1 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">1</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                By the time today's teenagers retire, most people <strong class="target-vocab">will be interacting</strong> in augmented and virtual reality spaces rather than on traditional social media.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">What advantages will people be enjoying? How will this affect mental health?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Will traditional social media continue to evolve and remain popular? Will face-to-face interactions still be valued?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prompt 2 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">2</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                In ten year's time, most people <strong class="target-vocab">will be using</strong> automated home assistants that do the housework.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">What tasks will they be doing? How will family life change as a result? Who might be negatively affected (ex. certain jobs)?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Will people still prefer doing certain tasks themselves? Will it be too expensive or unreliable?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prompt 3 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">3</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                Most households <strong class="target-vocab">will have switched</strong> to online subscription services for groceries and essentials before 2030.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Why this change? Will local shops have disappeared? How will shopping habits evolve?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Why will physical supermarkets still be popular? Will delivery services have become unsustainable?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prompt 4 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">4</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                By the next generation, privacy <strong class="target-vocab">will have become</strong> a luxury.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">What will have caused this situation? How will governments and companies be using personal data?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Will society have drawn clear ethical boundaries? How will social attitudes toward sharing personal information evolve?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prompt 5 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">5</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                Before 2050, governments <strong class="target-vocab">will have solved</strong> the climate crisis.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">What will have been done to achieve this? Will individuals have made big lifestyle changes?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">What obstacles will have prevented real change? How will climate disasters be affecting daily life?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prompt 6 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">6</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                Most people <strong class="target-vocab">will have reduced</strong> meat consumption for environmental reasons by the time I'm 70.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">What will have encouraged people to change their diets? What will the environmental consequences be?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Why will people still choose to eat meat? What will the environmental consequences be?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prompt 7 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">7</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                In twenty years, people <strong class="target-vocab">will be spending</strong> more time in virtual spaces than in physical ones.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">What activities will be done virtually (work, education, shopping, etc)? Will this improve or harm mental health?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Why will physical experiences still be essential? How will communities be encouraging real-world interaction?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prompt 8 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">8</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                Within the next twenty years, more people <strong class="target-vocab">will be studying</strong> through online platforms instead of attending traditional universities.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Will education have become more accesible globally? Why will traditional universities lose students?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Why will traditional universities still be attractive? Will face-to-face learning have remained more effective?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prompt 9 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">9</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                Most people <strong class="target-vocab">will be having</strong> short-term relationships rather than getting married in ten year's time.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">What will have caused this shift? How will family structures change?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">What problems will short-term relationships have created? Why will marriage still be important?</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Prompt 10 -->
+                <article class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                    <div class="p-6 pb-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm shrink-0 mt-0.5">10</span>
+                            <p class="text-lg font-bold text-stone-900 leading-snug">
+                                By 2045, politicians <strong class="target-vocab">will have become</strong> unnecessary.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-coral-100">
+                        <div class="p-5 bg-[#fff5f5] border-b md:border-b-0 md:border-r border-coral-100">
+                            <span class="text-xs font-black uppercase tracking-wider text-rosewood-700">If You Agree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Will technology be managing decision-making? Will citizens be participating more directly?</p>
+                        </div>
+                        <div class="p-5 bg-white">
+                            <span class="text-xs font-black uppercase tracking-wider text-stone-600">If You Disagree</span>
+                            <p class="text-sm text-stone-700 mt-1.5 leading-relaxed">Will technology have failed to replace human judgement? How will politicians' roles evolve?</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 04: CONTINUOUS & PERFECT ASPECT                   -->
+        <!-- ========================================================= -->
+        <section id="section-04" class="page-view hidden">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-coral-200">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Continuous &amp; Perfect Aspect</h2>
+                </div>
+            </div>
+
+            <!-- Sub-tabs for Continuous & Perfect Aspect -->
+            <div class="sub-nav" role="tablist" aria-label="Continuous and perfect aspect activities">
+                <button type="button" class="sub-tab-btn active" data-group="s4" data-sub="s4-act2" onclick="showSubActivity('s4', 's4-act2')">
+                    Find Someone Who
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s4" data-sub="s4-act3" onclick="showSubActivity('s4', 's4-act3')">
+                    Mingle and Talk
+                </button>
+            </div>
+
+            <!-- Sub-activity 4.2: Find Someone Who -->
+            <div id="s4-act2" class="sub-panel" data-group="s4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Find Someone Who</h3>
+                        <p class="mt-1 text-stone-600">
+                            Write the correct question in each box using continuous or perfect forms, then mingle with your classmates and record the name of someone who matches each prompt.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button" onclick="checkFswAnswers()" class="px-4 py-2 rounded-full bg-[#783f45] text-white text-xs font-extrabold uppercase tracking-wider hover:bg-[#5f2f34] transition cursor-pointer">
+                            Check Answers
+                        </button>
+                        <button type="button" onclick="resetFswInputs()" class="px-3.5 py-2 rounded-full bg-white text-stone-600 border border-stone-200 text-xs font-bold uppercase tracking-wider hover:bg-stone-50 transition cursor-pointer">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="fsw-grid">
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">1.</strong> ...hopes <strong class="target-vocab">(learn)</strong> something new by the end of the year.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Do you hope to have learnt something new by the end of the year?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">2.</strong> ...<strong class="target-vocab">(meet)</strong> a famous person.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Have you ever met a famous person?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">3.</strong> ...<strong class="target-vocab">(think)</strong> about what he/she was going to have for dinner tonight when he/she started this activity.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Had you been thinking about what you were going to have for dinner tonight when you started this activity?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">4.</strong> ...<strong class="target-vocab">(meet)</strong> the teacher before he/she joined this class.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Had you met the teacher before you joined this class?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">5.</strong> ...<strong class="target-vocab">(work)</strong> for 20 years by 2050.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Will you have been working / have worked for 20 years by 2050?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">6.</strong> ...<strong class="target-vocab">(finish)</strong> reading a book by the end of the month.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Will you have finished reading a book by the end of the month?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">7.</strong> ...<strong class="target-vocab">(work)</strong> really hard recently.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Have you been working / worked really hard recently?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">8.</strong> ...<strong class="target-vocab">(learn)</strong> a lot of new vocabulary this week.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Have you learnt a lot of new vocabulary this week?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">9.</strong> ...<strong class="target-vocab">(dream)</strong> about something nice when they woke up this morning.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Had you been dreaming about something nice when you woke up this morning?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">10.</strong> ...<strong class="target-vocab">(study)</strong> English for more than ten years by the end of this year.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Will you have been studying English for more than ten years by the end of this year?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">11.</strong> ...expects <strong class="target-vocab">(achieve)</strong> something important by the end of next year.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Do you expect to have achieved something important by the end of next year?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">12.</strong> ...<strong class="target-vocab">(just, eat)</strong> something when the class started today.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Had you just eaten something when the class started today?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">13.</strong> ...<strong class="target-vocab">(think)</strong> about the future a lot recently.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Have you been thinking about the future a lot recently?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">14.</strong> ...<strong class="target-vocab">(make)</strong> more than five phone calls by the end of the day.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Will you have made more than five phone calls by the end of the day?</p>
+                        </div>
+                    </article>
+                    <article class="fsw-card rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+                        <p class="text-stone-800 text-sm leading-relaxed"><strong class="text-rosewood-700 font-display mr-1">15.</strong> ...<strong class="target-vocab">(know)</strong> their best friend since they were very young.</p>
+                        <div class="mt-4 space-y-2">
+                            <textarea rows="2" class="fsw-q-input" placeholder="Write the question..."></textarea>
+                            <input type="text" class="fsw-name-input" placeholder="Classmate's name...">
+                            <p class="fsw-answer hidden text-xs font-bold text-rosewood-700 bg-[#fff5f5] border border-coral-200 rounded-lg px-2.5 py-1.5">Answer: Have you known your best friend since you were very young?</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Sub-activity 4.3: Mingle and Talk -->
+            <div id="s4-act3" class="sub-panel hidden" data-group="s4">
+                <div class="mb-6">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Mingle and Talk</h3>
+                    <p class="mt-1 text-stone-600">
+                        Work in groups. Choose a question and ask your classmates. Answer their questions.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <p class="text-stone-800 leading-relaxed">What <strong class="target-vocab">will you be doing</strong> exactly a month from now?</p>
+                        <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">1</span></div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <p class="text-stone-800 leading-relaxed">What do you hope <strong class="target-vocab">to have achieved</strong> by this time next year?</p>
+                        <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">2</span></div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <p class="text-stone-800 leading-relaxed">Tell the story of a time something unexpected <strong class="target-vocab">happened</strong> to you.</p>
+                        <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">3</span></div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <p class="text-stone-800 leading-relaxed">Before this class started, <strong class="target-vocab">had you met</strong> any of your classmates before?</p>
+                        <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">4</span></div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <p class="text-stone-800 leading-relaxed">What <strong class="target-vocab">were you doing</strong> at this time last year?</p>
+                        <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">5</span></div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <p class="text-stone-800 leading-relaxed">What are some things you<strong class="target-vocab">'ve been thinking</strong> about lately?</p>
+                        <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">6</span></div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <p class="text-stone-800 leading-relaxed">Talk about how you <strong class="target-vocab">met</strong> someone who <strong class="target-vocab">has influenced</strong> you, like a good friend or a colleague.</p>
+                        <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">7</span></div>
+                    </article>
+
+                    <article class="bg-white rounded-2xl p-6 border border-coral-100 shadow-sm hover:shadow-md hover:border-coral-300 transition-all flex flex-col justify-between">
+                        <p class="text-stone-800 leading-relaxed">How much <strong class="target-vocab">had you been using</strong> English in your day-to-day life prior to joining this course?</p>
+                        <div class="mt-4 flex justify-end"><span class="w-8 h-8 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">8</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const STORAGE_PREFIX = 'tensesSpeakingPack_field_';
+
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(section => {
+                section.classList.toggle('hidden', section.id !== sectionId);
+            });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function showSubActivity(group, subId) {
+            document.querySelectorAll(`.sub-panel[data-group="${group}"]`).forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== subId);
+            });
+            document.querySelectorAll(`.sub-tab-btn[data-group="${group}"]`).forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.sub === subId);
+            });
+        }
+
+        function toggleChip(btn, counterId) {
+            btn.classList.toggle('selected');
+            const container = btn.parentElement;
+            const selectedCount = container.querySelectorAll('.vocab-chip.selected').length;
+            const counterEl = document.getElementById(counterId);
+            if (counterEl) counterEl.textContent = selectedCount;
+        }
+
+        function normalizeAnswer(str) {
+            return str.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function checkAspectAnswers() {
+            const inputs = document.querySelectorAll('#aspect-exercises .gap-input');
+            let correctCount = 0;
+            inputs.forEach(input => {
+                const userVal = normalizeAnswer(input.value);
+                const validAnswers = input.dataset.answers.split('|').map(normalizeAnswer);
+                input.classList.remove('correct', 'incorrect');
+                if (userVal !== '' && validAnswers.includes(userVal)) {
+                    input.classList.add('correct');
+                    correctCount++;
+                } else if (userVal !== '') {
+                    input.classList.add('incorrect');
+                }
+            });
+            const banner = document.getElementById('aspect-score-banner');
+            banner.classList.remove('hidden');
+            banner.textContent = `Score: ${correctCount} / ${inputs.length} correct verb conjugations.`;
+        }
+
+        function toggleAnswerKey() {
+            const keyBox = document.getElementById('aspect-answer-key');
+            const btn = document.getElementById('toggle-key-btn');
+            const isHidden = keyBox.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'Show Answer Key' : 'Hide Answer Key';
+        }
+
+        function resetAspectInputs() {
+            document.querySelectorAll('#aspect-exercises .gap-input').forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'incorrect');
+                if (input.dataset.storageKey) {
+                    localStorage.removeItem(input.dataset.storageKey);
+                }
+            });
+            const banner = document.getElementById('aspect-score-banner');
+            banner.classList.add('hidden');
+        }
+
+
+        function checkFswAnswers() {
+            document.querySelectorAll('#fsw-grid .fsw-answer').forEach(el => {
+                el.classList.toggle('hidden');
+            });
+        }
+
+        function clearActivityInputs(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.querySelectorAll('input[type="text"], textarea').forEach(field => {
+                field.value = '';
+                if (field.dataset.storageKey) {
+                    localStorage.removeItem(field.dataset.storageKey);
+                }
+            });
+        }
+
+        function resetFswInputs() {
+            document.querySelectorAll('#fsw-grid input, #fsw-grid textarea').forEach(input => {
+                input.value = '';
+                if (input.dataset.storageKey) {
+                    localStorage.removeItem(input.dataset.storageKey);
+                }
+            });
+            document.querySelectorAll('#fsw-grid .fsw-answer').forEach(el => {
+                el.classList.add('hidden');
+            });
+        }
+
+        function initPersistentFields() {
+            const fields = document.querySelectorAll('input[type="text"], textarea');
+            fields.forEach((field, index) => {
+                const key = field.id ? `${STORAGE_PREFIX}${field.id}` : `${STORAGE_PREFIX}${index}`;
+                field.dataset.storageKey = key;
+
+                const savedValue = localStorage.getItem(key);
+                if (savedValue !== null) {
+                    field.value = savedValue;
+                }
+
+                field.addEventListener('input', () => {
+                    localStorage.setItem(key, field.value);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('section-01');
+            initPersistentFields();
+        });
+    </script>
+</body>
+</html>

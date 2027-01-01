@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verb Patterns - Advanced Grammar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        coral: {
+                            50: '#fff5f5',
+                            100: '#ffe3e3',
+                            200: '#ffc9c9',
+                            300: '#ff9e9e',
+                            400: '#ff8a8a',
+                            500: '#f87171',
+                        },
+                        rosewood: {
+                            600: '#a65e5e',
+                            700: '#8a4c4c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .workshop-header {
+            background: linear-gradient(125deg, #7a2e43 0%, #b0385b 52%, #cf4c5d 100%);
+            color: #fff;
+            padding: 3rem 1.5rem 3.1rem;
+            box-shadow: 0 10px 30px rgba(122, 46, 67, 0.28);
+        }
+        .header-container {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; flex-direction: column; align-items: flex-start;
+            gap: .55rem;
+        }
+        .workshop-header h1 { line-height: 1.2; margin-top: .25rem; }
+        .workshop-header p { margin-top: .35rem; color: #ffe4e8; }
+        .badge-pill {
+            display: inline-block; background: #ffe3e3; color: #783f45;
+            font-size: .75rem; font-weight: 900; letter-spacing: .09em;
+            text-transform: uppercase; padding: .28rem .8rem;
+            border-radius: 999px; margin-bottom: .55rem;
+        }
+        .main-shell { max-width: 1120px; margin: 2rem auto 4rem; padding: 0 1.25rem; }
+        .page-view {
+            background: #fff;
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: 0 12px 32px rgba(120, 63, 69, .09);
+            border-top: 6px solid #c6535c;
+            animation: fadeIn .22s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 640px) { .page-view { padding: 1.1rem; } }
+
+        /* Main 3-part navigation tabs matching Index 01, 02, 03 */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: .75rem;
+            margin-bottom: 1.5rem;
+        }
+        .nav-tab-btn {
+            display: flex; align-items: center; gap: .65rem; padding: .95rem 1.1rem;
+            border-radius: 16px; border: 2.5px solid transparent; background: #fff;
+            color: #1b1e2b; font-family: inherit; font-size: .95rem; font-weight: 800;
+            text-align: left; cursor: pointer; box-shadow: 0 6px 18px rgba(27,30,43,.06);
+            transition: all .2s ease;
+        }
+        .nav-tab-btn:hover { transform: translateY(-2px); border-color: #fda4af; }
+        .tab-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px; border-radius: 10px;
+            color: #783f45; background: #ffc9c9; font-size: .85rem; font-weight: 900; flex-shrink: 0;
+        }
+        .nav-tab-btn.active { background: linear-gradient(135deg,#fff5f5,#ffe3e3); border-color: #f4a3a3; color: #783f45; }
+        @media (max-width: 820px) { .nav-tabs { grid-template-columns: 1fr; } }
+
+        /* Sub-navigation pills inside multi-activity parts */
+        .sub-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .55rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #ffe3e3;
+        }
+        .sub-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .55rem 1rem;
+            border-radius: 9999px;
+            border: 1.5px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .18s ease;
+        }
+        .sub-tab-btn:hover {
+            border-color: #c6535c;
+            background: #ffe3e3;
+        }
+        .sub-tab-btn.active {
+            background: #783f45;
+            border-color: #783f45;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(120, 63, 69, .22);
+        }
+
+        /* Target grammar & vocabulary styling */
+        .target-vocab {
+            display: inline;
+            color: #783f45;
+            font-weight: 800;
+            background: #ffe3e3;
+            text-decoration: none;
+            border-bottom: 0;
+            padding: 0.08em 0.3em;
+            border-radius: 0.35em;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        /* Clean inline gap-fill inputs (no heavy underline/box) */
+        .gap-input {
+            display: inline-block;
+            border: 1px dashed #e2a6ac;
+            background: #fff;
+            color: #783f45;
+            font-weight: 700;
+            padding: .1rem .45rem;
+            border-radius: .45rem;
+            width: 11.5rem;
+            max-width: 100%;
+            font-size: .86rem;
+            line-height: 1.35;
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+            transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+            vertical-align: baseline;
+        }
+        .gap-input::placeholder {
+            color: #b88b90;
+            font-weight: 500;
+        }
+        .gap-input:focus {
+            border-style: solid;
+            border-color: #c6535c;
+            background: #fffdfd;
+            box-shadow: 0 0 0 3px rgba(198, 83, 92, .12);
+        }
+
+        /* Role selector buttons matching workshop style */
+        .role-selector-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .75rem;
+            padding: 1rem 1.4rem;
+            border-radius: 16px;
+            border: 2px solid #ffc9c9;
+            background: #fff5f5;
+            color: #783f45;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all .2s ease;
+            box-shadow: 0 4px 12px rgba(120, 63, 69, .06);
+        }
+        .role-selector-btn:hover {
+            border-color: #c6535c;
+            background: #ffe3e3;
+            transform: translateY(-1px);
+        }
+        .role-selector-btn.active {
+            background: #783f45;
+            border-color: #783f45;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(120, 63, 69, .24);
+        }
+        .role-chevron {
+            font-family: 'Inter', sans-serif;
+            font-size: .85rem;
+            transition: transform .2s ease;
+        }
+        .role-selector-btn.active .role-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Polarity badges (+ / -) */
+        .polarity-pos {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #047857;
+            font-weight: 900;
+            font-size: .8rem;
+            flex-shrink: 0;
+        }
+        .polarity-neg {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #b91c1c;
+            font-weight: 900;
+            font-size: .8rem;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="bg-[#fdf8f7] text-stone-800 font-sans antialiased selection:bg-coral-200 selection:text-stone-900">
+
+    <!-- Banner -->
+    <header class="workshop-header">
+        <div class="header-container">
+            <span class="badge-pill">Speaking Activity Pack · Advanced Grammar</span>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white m-0">Verb Patterns</h1>
+            <p class="text-rose-100 font-semibold text-sm sm:text-base mt-1 mb-0">Blanca Climent Domínguez</p>
+        </div>
+    </header>
+
+    <main id="content-main" class="main-shell">
+        <!-- Primary 3-Section Navigation -->
+        <nav class="nav-tabs" role="tablist" aria-label="Verb patterns speaking sections">
+            <button type="button" class="nav-tab-btn active" data-nav="section-01" aria-selected="true" onclick="showSection('section-01')">
+                <span class="tab-badge">01</span><span>Verb Patterns - Activation</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-02" aria-selected="false" onclick="showSection('section-02')">
+                <span class="tab-badge">02</span><span>Advanced Gerunds &amp; Infinitives</span>
+            </button>
+            <button type="button" class="nav-tab-btn" data-nav="section-03" aria-selected="false" onclick="showSection('section-03')">
+                <span class="tab-badge">03</span><span>Verb Patterns - Questions</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 01: VERB PATTERNS (ACTIVATION)                    -->
+        <!-- ========================================================= -->
+        <section id="section-01" class="page-view">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-coral-200">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Verb Patterns — Activation</h2>
+                    <p class="mt-1 text-stone-600 max-w-none">Choose one of the questions and give your opinion. You can discuss them in pairs.</p>
+                </div>
+            </div>
+
+            <!-- 9 Discussion & Writing Questions -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800 leading-relaxed">
+                        Do you <strong class="target-vocab">mind</strong> buskers playing music on the street?
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">1</span>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800 leading-relaxed">
+                        Should we really <strong class="target-vocab">expect</strong> students to be responsible for their own learning?
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">2</span>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800 leading-relaxed">
+                        Should local governments <strong class="target-vocab">force</strong> people to use public transport in cities with traffic problems?
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">3</span>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800 leading-relaxed">
+                        How can governments <strong class="target-vocab">encourage</strong> people to respect the environment?
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">4</span>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800 leading-relaxed">
+                        Can you <strong class="target-vocab">imagine</strong> yourself living in another country for the rest of your life? How far or different from your country would you <strong class="target-vocab">prefer</strong> it to be?
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">5</span>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800 leading-relaxed">
+                        When you were a child, were you ever <strong class="target-vocab">made</strong> to eat something you really disliked? Why do you think your parents <strong class="target-vocab">tried</strong> to make you eat it?
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">6</span>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800 leading-relaxed">
+                        Do you ever <strong class="target-vocab">need</strong> to spend time catching up on things you haven't done, or do you always <strong class="target-vocab">try</strong> to keep on top of things?
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">7</span>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800 leading-relaxed">
+                        What kinds of things do you <strong class="target-vocab">dislike</strong> people helping you to do? Why would you <strong class="target-vocab">rather</strong> do them yourself?
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">8</span>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm flex flex-col justify-between">
+                    <p class="text-stone-800 leading-relaxed">
+                        Is there anything you would <strong class="target-vocab">prefer</strong> people not to do when they are invited to your house? What kinds of things do you <strong class="target-vocab">expect</strong> them to do?
+                    </p>
+                    <div class="mt-3 flex justify-end">
+                        <span class="w-7 h-7 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs">9</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 02: ADVANCED GERUNDS & INFINITIVES                -->
+        <!-- ========================================================= -->
+        <section id="section-02" class="page-view hidden">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-coral-200">
+                <div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Advanced Gerunds &amp; Infinitives</h2>
+                    <p class="mt-1 text-stone-600 max-w-none">Perfect, passive, and continuous gerund/infinitive forms.</p>
+                </div>
+            </div>
+
+            <!-- Sub-navigation -->
+            <div class="sub-nav" role="tablist" aria-label="Advanced gerunds and infinitives activities">
+                <button type="button" class="sub-tab-btn active" data-group="s2" data-sub="s2-act1" onclick="showSubActivity('s2', 's2-act1')">
+                    1 · Activation Discussion Prompts
+                </button>
+                <button type="button" class="sub-tab-btn" data-group="s2" data-sub="s2-act2" onclick="showSubActivity('s2', 's2-act2')">
+                    2 · Guess the Sentence (Student A &amp; B)
+                </button>
+            </div>
+
+            <!-- Sub-activity 2.1: Activation Questions -->
+            <div id="s2-act1" class="sub-panel" data-group="s2">
+                <div class="mb-4">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Advanced Gerunds &amp; Infinitives: Activation</h3>
+                    <p class="mt-1 text-stone-600">
+                        Discuss these questions in pairs or small groups, paying close attention to passive, perfect, and continuous gerunds and infinitives.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <article class="bg-white rounded-xl p-4 border border-coral-100 shadow-sm flex items-start justify-between gap-3">
+                        <p class="text-stone-800 text-sm leading-relaxed">How <strong class="target-vocab">easy is it for you to tell</strong> people how you really feel?</p>
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">1</span>
+                    </article>
+
+                    <article class="bg-white rounded-xl p-4 border border-coral-100 shadow-sm flex items-start justify-between gap-3">
+                        <p class="text-stone-800 text-sm leading-relaxed">Do you think <strong class="target-vocab">there is any point in regretting</strong> something after you've done it?</p>
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">2</span>
+                    </article>
+
+                    <article class="bg-white rounded-xl p-4 border border-coral-100 shadow-sm flex items-start justify-between gap-3">
+                        <p class="text-stone-800 text-sm leading-relaxed">What do you <strong class="target-vocab">hope to have achieved</strong> by the time you're 50?</p>
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">3</span>
+                    </article>
+
+                    <article class="bg-white rounded-xl p-4 border border-coral-100 shadow-sm flex items-start justify-between gap-3">
+                        <p class="text-stone-800 text-sm leading-relaxed">Do you think <strong class="target-vocab">telling</strong> a white lie is ever justifiable?</p>
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">4</span>
+                    </article>
+
+                    <article class="bg-white rounded-xl p-4 border border-coral-100 shadow-sm flex items-start justify-between gap-3">
+                        <p class="text-stone-800 text-sm leading-relaxed">What <strong class="target-vocab">would it have been like to have lived</strong> 100 years ago?</p>
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">5</span>
+                    </article>
+
+                    <article class="bg-white rounded-xl p-4 border border-coral-100 shadow-sm flex items-start justify-between gap-3">
+                        <p class="text-stone-800 text-sm leading-relaxed">Do you <strong class="target-vocab">mind being asked</strong> about your age?</p>
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">6</span>
+                    </article>
+
+                    <article class="bg-white rounded-xl p-4 border border-coral-100 shadow-sm flex items-start justify-between gap-3">
+                        <p class="text-stone-800 text-sm leading-relaxed">Would you admire someone for <strong class="target-vocab">dedicating</strong> their whole life to their career, but <strong class="target-vocab">neglecting</strong> their family?</p>
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">7</span>
+                    </article>
+
+                    <article class="bg-white rounded-xl p-4 border border-coral-100 shadow-sm flex items-start justify-between gap-3">
+                        <p class="text-stone-800 text-sm leading-relaxed">Would you <strong class="target-vocab">rather have gone</strong> to a different university?</p>
+                        <span class="w-6 h-6 rounded-full bg-coral-100 text-rosewood-700 font-display font-bold flex items-center justify-center text-xs shrink-0">8</span>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Sub-activity 2.2: Guess the Sentence (Student A / Student B) -->
+            <div id="s2-act2" class="sub-panel hidden" data-group="s2">
+                <div class="mb-4">
+                    <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Advanced Gerunds &amp; Infinitives: Guess the Sentence</h3>
+                    <p class="mt-1 text-stone-600">
+                        Select <strong>Student A</strong> or <strong>Student B</strong> to open your gapped sentences on the left and your partner's complete sentences on the right (<span class="polarity-pos">+</span> positive verb, <span class="polarity-neg">-</span> negative verb).
+                    </p>
+                </div>
+
+                <!-- Role tabs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                    <button type="button" id="vp-role-btn-a" class="role-selector-btn" aria-expanded="false" onclick="toggleVpRole('A')">
+                        <span>Student A</span>
+                        <span class="role-chevron" aria-hidden="true">▾</span>
+                    </button>
+                    <button type="button" id="vp-role-btn-b" class="role-selector-btn" aria-expanded="false" onclick="toggleVpRole('B')">
+                        <span>Student B</span>
+                        <span class="role-chevron" aria-hidden="true">▾</span>
+                    </button>
+                </div>
+
+                <!-- STUDENT A VIEW (2 columns side by side) -->
+                <div id="vp-student-a-view" class="hidden grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <!-- Column 1: Student A Gapped Sentences -->
+                    <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                        <div class="bg-coral-300 text-stone-900 px-5 py-3.5 flex items-center justify-between">
+                            <h4 class="font-display text-xl font-bold uppercase tracking-wide">Your Sentences to Guess</h4>
+                            <span class="badge-pill m-0">1–7</span>
+                        </div>
+                        <div class="p-4 space-y-2.5 text-sm text-stone-800" id="student-a-gaps">
+                            <div class="bg-[#fff5f5] p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">1.</span>
+                                <span class="flex-1 min-w-[220px]">I would love <input type="text" class="gap-input" placeholder="verb phrase"> your face when the doctor told you to join a gym.</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">2.</span>
+                                <span class="flex-1 min-w-[220px]">There's no point <input type="text" class="gap-input" placeholder="verb phrase">. He never goes to parties.</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-[#fff5f5] p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">3.</span>
+                                <span class="flex-1 min-w-[220px]">It's no good <input type="text" class="gap-input" placeholder="verb phrase"> lend you some money. She's completely broke.</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">4.</span>
+                                <span class="flex-1 min-w-[220px]">We'd rather <input type="text" class="gap-input" placeholder="verb phrase"> holiday in August, but we had to because of school holidays.</span>
+                                <span class="polarity-neg" title="Negative verb">-</span>
+                            </div>
+                            <div class="bg-[#fff5f5] p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">5.</span>
+                                <span class="flex-1 min-w-[220px]">I don't like <input type="text" class="gap-input" placeholder="verb phrase"> to do. I prefer to decide for myself.</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">6.</span>
+                                <span class="flex-1 min-w-[220px]">The pool wasn't warm enough for us <input type="text" class="gap-input" placeholder="verb phrase">.</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-[#fff5f5] p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">7.</span>
+                                <span class="flex-1 min-w-[220px]">I really hate <input type="text" class="gap-input" placeholder="verb phrase"> the truth.</span>
+                                <span class="polarity-neg" title="Negative verb">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Student B's Answer Key -->
+                    <div class="bg-[#fff5f5] border-2 border-coral-300 rounded-3xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-display text-xl font-bold text-rosewood-700 uppercase">Partner's Answers (Student B)</h4>
+                            <span class="badge-pill m-0">8–14</span>
+                        </div>
+                        <div class="space-y-2.5 text-sm text-stone-800">
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">8.</strong> Nursing is a very rewarding job that involves <strong class="target-vocab">working in</strong> a team.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">9.</strong> Lucy seems <strong class="target-vocab">to be seeing</strong> Dan a lot recently. Do you think they're going out together?</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">10.</strong> We hope <strong class="target-vocab">to have found</strong> a new flat by the end of the year.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">11.</strong> Our plan is <strong class="target-vocab">to fly to</strong> Las Vegas and then hire a car.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">12.</strong> There's absolutely <strong class="target-vocab">nothing to do</strong> in this town. There isn't even a cinema.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">13.</strong> My father was the first person in my family <strong class="target-vocab">to go to</strong> university.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">14.</strong> I really regret <strong class="target-vocab">not having known</strong> my grandfather. He died before I was born.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STUDENT B VIEW (2 columns side by side) -->
+                <div id="vp-student-b-view" class="hidden grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                    <!-- Column 1: Student B Gapped Sentences -->
+                    <div class="bg-white rounded-3xl border border-coral-200 shadow-sm overflow-hidden">
+                        <div class="bg-rosewood-600 text-white px-5 py-3.5 flex items-center justify-between">
+                            <h4 class="font-display text-xl font-bold uppercase tracking-wide">Your Sentences to Guess</h4>
+                            <span class="text-xs font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">8–14</span>
+                        </div>
+                        <div class="p-4 space-y-2.5 text-sm text-stone-800" id="student-b-gaps">
+                            <div class="bg-[#fff5f5] p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">8.</span>
+                                <span class="flex-1 min-w-[220px]">Nursing is a very rewarding job that involves <input type="text" class="gap-input" placeholder="verb phrase"> a team.</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">9.</span>
+                                <span class="flex-1 min-w-[220px]">Lucy seems <input type="text" class="gap-input" placeholder="verb phrase"> Dan a lot recently. Do you think they're going out together?</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-[#fff5f5] p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">10.</span>
+                                <span class="flex-1 min-w-[220px]">We hope <input type="text" class="gap-input" placeholder="verb phrase"> a new flat by the end of the year.</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">11.</span>
+                                <span class="flex-1 min-w-[220px]">Our plan is <input type="text" class="gap-input" placeholder="verb phrase"> Las Vegas and then hire a car.</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-[#fff5f5] p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">12.</span>
+                                <span class="flex-1 min-w-[220px]">There's absolutely <input type="text" class="gap-input" placeholder="verb phrase"> in this town. There isn't even a cinema.</span>
+                                <span class="polarity-neg" title="Negative verb">-</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">13.</span>
+                                <span class="flex-1 min-w-[220px]">My father was the first person in my family <input type="text" class="gap-input" placeholder="verb phrase"> university.</span>
+                                <span class="polarity-pos" title="Positive verb">+</span>
+                            </div>
+                            <div class="bg-[#fff5f5] p-3 rounded-2xl border border-coral-100 flex items-baseline gap-2.5 flex-wrap">
+                                <span class="font-display font-bold text-rosewood-700">14.</span>
+                                <span class="flex-1 min-w-[220px]">I really regret <input type="text" class="gap-input" placeholder="verb phrase"> my grandfather. He died before I was born.</span>
+                                <span class="polarity-neg" title="Negative verb">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Student A's Answer Key -->
+                    <div class="bg-[#fff5f5] border-2 border-coral-300 rounded-3xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-display text-xl font-bold text-rosewood-700 uppercase">Partner's Answers (Student A)</h4>
+                            <span class="badge-pill m-0">1–7</span>
+                        </div>
+                        <div class="space-y-2.5 text-sm text-stone-800">
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">1.</strong> I would love <strong class="target-vocab">to have seen</strong> your face when the doctor told you to join a gym.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">2.</strong> There's no point <strong class="target-vocab">inviting him</strong>. He never goes to parties.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">3.</strong> It's no good <strong class="target-vocab">asking her to</strong> lend you some money. She's completely broke.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">4.</strong> We'd rather <strong class="target-vocab">not have gone on</strong> holiday in August, but we had to because of school holidays.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">5.</strong> I don't like <strong class="target-vocab">being told what</strong> to do. I prefer to decide for myself.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">6.</strong> The pool wasn't warm enough for us <strong class="target-vocab">to go swimming</strong>.</div>
+                            <div class="bg-white p-3 rounded-xl border border-coral-200"><strong class="text-rosewood-700">7.</strong> I really hate <strong class="target-vocab">not being told</strong> the truth.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 03: VERB PATTERNS - SPEAKING ACTIVITY             -->
+        <!-- ========================================================= -->
+        <section id="section-03" class="page-view hidden">
+            <div class="mb-6 pb-4 border-b border-coral-200">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 uppercase mt-0.5">Verb Patterns — Questions</h2>
+                <p class="mt-1 text-stone-600 max-w-none">Ask each other the following questions to practise verb patterns across five grammar categories.</p>
+            </div>
+
+            <!-- Category filter pills -->
+            <div class="sub-nav" role="tablist" aria-label="Verb pattern categories">
+                <button type="button" class="sub-tab-btn active" onclick="filterPatternCategory('all', this)">All Categories (30)</button>
+                <button type="button" class="sub-tab-btn" onclick="filterPatternCategory('cat-1', this)">1 · Gerund vs Infinitive (10)</button>
+                <button type="button" class="sub-tab-btn" onclick="filterPatternCategory('cat-2', this)">2 · Verb + Object + Infinitive (5)</button>
+                <button type="button" class="sub-tab-btn" onclick="filterPatternCategory('cat-3', this)">3 · Verb + -ing (5)</button>
+                <button type="button" class="sub-tab-btn" onclick="filterPatternCategory('cat-4', this)">4 · Bare Infinitive (5)</button>
+                <button type="button" class="sub-tab-btn" onclick="filterPatternCategory('cat-5', this)">5 · Other Structures (5)</button>
+            </div>
+
+            <div class="space-y-8" id="pattern-categories-container">
+                <!-- Category 1: Gerund vs Infinitive (difference in meaning) -->
+                <div class="pattern-cat" data-cat="cat-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">1</span>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Gerund vs Infinitive (difference in meaning)</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Do you <strong class="target-vocab">remember learning</strong> to do something that took effort from you?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Do you always <strong class="target-vocab">remember to wish</strong> people a happy birthday?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">What do you think you'll never <strong class="target-vocab">stop wanting</strong> to improve about yourself?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Do you ever <strong class="target-vocab">stop to plan</strong> your day, or do you just go with the flow?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Is there anything you <strong class="target-vocab">regret not having done</strong> earlier in your life?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Is there something you would <strong class="target-vocab">regret to admit</strong> about yourself?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Have you ever <strong class="target-vocab">tried to change</strong> a habit but ended up giving up? What happened?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Have you ever <strong class="target-vocab">tried learning</strong> a musical instrument? Why/why not?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Is there something you'll never <strong class="target-vocab">forget meeting or doing</strong>, even though it seemed insignificant at the time?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Do you often <strong class="target-vocab">forget to do</strong> important things?</p>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Category 2: Verb + Object + Infinitive -->
+                <div class="pattern-cat" data-cat="cat-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">2</span>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Verb + Object + Infinitive</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Who has <strong class="target-vocab">influenced you most to become</strong> the person you are today?</p>
+                        </article>
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Has anyone ever <strong class="target-vocab">encouraged you to take</strong> a risk you wouldn't normally have taken?</p>
+                        </article>
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Have you ever been <strong class="target-vocab">warned not to do</strong> something and done it anyway? What happened?</p>
+                        </article>
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Has anyone ever <strong class="target-vocab">persuaded you to change</strong> your opinion on an important issue? How?</p>
+                        </article>
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm md:col-span-2">
+                            <p class="text-stone-800 leading-relaxed">Do you <strong class="target-vocab">expect technology to change</strong> the way you live or work in the future?</p>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Category 3: Verb + -ing -->
+                <div class="pattern-cat" data-cat="cat-3">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">3</span>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Verb + -ing</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">What do you <strong class="target-vocab">enjoy doing</strong> most when you have time to yourself?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">How do you <strong class="target-vocab">feel about sharing</strong> personal information online?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Have you ever <strong class="target-vocab">considered changing</strong> your career?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Is there something you're <strong class="target-vocab">proud of having achieved</strong>, even if others might not notice it?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm md:col-span-2">
+                            <p class="text-stone-800 leading-relaxed">What do you think you <strong class="target-vocab">spend too much time worrying</strong> about?</p>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Category 4: Bare Infinitive (let / make / help / perception verbs) -->
+                <div class="pattern-cat" data-cat="cat-4">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">4</span>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Bare Infinitive (let / make / help / perception verbs)</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Who/what has <strong class="target-vocab">helped you develop</strong> confidence in yourself? How?</p>
+                        </article>
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Can you remember <strong class="target-vocab">hearing someone say</strong> something that really stayed with you?</p>
+                        </article>
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Has somebody/something ever <strong class="target-vocab">made you reconsider</strong> your priorities in life?</p>
+                        </article>
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Has <strong class="target-vocab">watching someone else succeed</strong> ever motivated you to change your behaviour?</p>
+                        </article>
+                        <article class="bg-[#fff5f5] rounded-2xl p-5 border border-coral-200 shadow-sm md:col-span-2">
+                            <p class="text-stone-800 leading-relaxed">Who in your life really <strong class="target-vocab">lets you be</strong> yourself?</p>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Category 5: Other structures -->
+                <div class="pattern-cat" data-cat="cat-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-coral-200 text-rosewood-700 font-display font-bold flex items-center justify-center text-sm">5</span>
+                        <h3 class="font-display text-2xl font-bold text-stone-900 uppercase">Other Structures</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Is there something in your life where you feel <strong class="target-vocab">it's no use worrying</strong> anymore?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">When do you personally think <strong class="target-vocab">there's no point in arguing</strong>?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Are you <strong class="target-vocab">disciplined enough to stick</strong> to long-term goals?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm">
+                            <p class="text-stone-800 leading-relaxed">Who is the <strong class="target-vocab">best person to talk to</strong> when something good or bad happens?</p>
+                        </article>
+                        <article class="bg-white rounded-2xl p-5 border border-coral-100 shadow-sm md:col-span-2">
+                            <p class="text-stone-800 leading-relaxed">What's something you're still <strong class="target-vocab">learning how to do</strong> well?</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('main .page-view').forEach(section => {
+                section.classList.toggle('hidden', section.id !== sectionId);
+            });
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+                const active = btn.dataset.nav === sectionId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+
+        function showSubActivity(group, subId) {
+            document.querySelectorAll(`.sub-panel[data-group="${group}"]`).forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== subId);
+            });
+            document.querySelectorAll(`.sub-tab-btn[data-group="${group}"]`).forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.sub === subId);
+            });
+        }
+
+        function toggleVpRole(role) {
+            const viewA = document.getElementById('vp-student-a-view');
+            const viewB = document.getElementById('vp-student-b-view');
+            const btnA = document.getElementById('vp-role-btn-a');
+            const btnB = document.getElementById('vp-role-btn-b');
+
+            if (role === 'A') {
+                const willOpen = viewA.classList.contains('hidden');
+                viewA.classList.toggle('hidden', !willOpen);
+                viewA.classList.toggle('grid', willOpen);
+                viewB.classList.add('hidden');
+                viewB.classList.remove('grid');
+                btnA.classList.toggle('active', willOpen);
+                btnA.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                btnB.classList.remove('active');
+                btnB.setAttribute('aria-expanded', 'false');
+            } else {
+                const willOpen = viewB.classList.contains('hidden');
+                viewB.classList.toggle('hidden', !willOpen);
+                viewB.classList.toggle('grid', willOpen);
+                viewA.classList.add('hidden');
+                viewA.classList.remove('grid');
+                btnB.classList.toggle('active', willOpen);
+                btnB.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+                btnA.classList.remove('active');
+                btnA.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function filterPatternCategory(catId, btn) {
+            document.querySelectorAll('#section-03 .sub-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#pattern-categories-container .pattern-cat').forEach(section => {
+                if (catId === 'all' || section.dataset.cat === catId) {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+        }
+
+        const STORAGE_PREFIX = 'verbPatternsGuessSentence_';
+
+        function initPersistentFields() {
+            const fields = document.querySelectorAll('#s2-act2 input.gap-input');
+            fields.forEach((field, index) => {
+                const key = `${STORAGE_PREFIX}${index}`;
+                field.dataset.storageKey = key;
+
+                const savedValue = localStorage.getItem(key);
+                if (savedValue !== null) {
+                    field.value = savedValue;
+                }
+
+                field.addEventListener('input', () => {
+                    localStorage.setItem(key, field.value);
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('section-01');
+            initPersistentFields();
+        });
+    </script>
+</body>
+</html>
